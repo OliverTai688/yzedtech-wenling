@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# 三修（2026-12）起，服務與課程（offerings.ts）改由 scripts/build-offering-content-v3.py 產生；本腳本只保留 about／story 兩頁的歷史用途，
+# 執行前先註解掉寫入 offerings.ts 的部分，否則會用舊版文案集覆蓋三修內容。
 """把 docs/網站文案集.md 裡 8 項服務與 6 門課程的完整文案，逐字轉成結構化資料。
 
 用法：python3 scripts/build-offering-content.py
