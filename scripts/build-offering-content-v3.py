@@ -32,6 +32,11 @@ PROOF_LIMIT = {code: 3 for code in CODES if code.startswith('S')}
 # siteLinks（src/data.ts）的現行網址：docx 只寫「點此加入」而沒有網址的入口
 COMMUNITY = 'https://reurl.cc/8DDd1M'
 LINE = 'https://lin.ee/N7QHCND'
+# 確認稿原文的明顯錯字（2026-12-18 使用者決定修正）：先在讀進來的文字上替換，再解析與逐字比對
+TYPO_FIXES = [
+    ('精神精神醫療', '精神醫療'),
+    ('伴侶清單與與信念校準', '伴侶清單與信念校準'),
+]
 
 GROUPS = [  # 順序即判斷優先序
     ('proof', r'見證|轉化案例'),
@@ -209,7 +214,10 @@ def texts(o):
 
 
 def main():
-    deck = DECK.read_text(encoding='utf-8').split('\n')
+    text = DECK.read_text(encoding='utf-8')
+    for wrong, right in TYPO_FIXES:
+        text = text.replace(wrong, right)
+    deck = text.split('\n')
     marks = {}
     for i, l in enumerate(deck):
         m = re.match(r'^## ([A-Z]\d\d)｜', l)
