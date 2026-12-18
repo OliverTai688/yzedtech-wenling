@@ -7,7 +7,7 @@ import StickyCtaBar from '../StickyCtaBar';
 import JourneyNext from '../page/JourneyNext';
 import PageHero from '../page/PageHero';
 import { narrowWidth } from '../PageHeader';
-import { homeContent, offeringsContent, siteLinks } from '../../data';
+import { offeringsContent, siteLinks } from '../../data';
 import type { ContentGroup, OfferingContent } from '../../types';
 
 // 服務與課程共用的詳細頁（PLN-006 P3；提案見 proposals/pages-v2/service-detail、course-detail 的 PAGE.md）。
@@ -17,7 +17,7 @@ import type { ContentGroup, OfferingContent } from '../../types';
 //    （原生 <details name>，沒有 JavaScript 也能用）。docx 有名稱的三組（方案與費用、常見問題、注意事項）
 //    另外做成 chip，一點就跳到並展開那一段。
 // 3. 展開的段落裡再分頁（SectionDeck）：每頁不超過 140 字；表格是堆疊的列，問答一次一題。
-// 所有可見文字都是文案集原文；見證（proof）在客戶確認授權前不顯示（RPT-001 C1）。
+// 所有可見文字都是文案集原文。三修起段落照確認稿順序排列，見證依確認稿放入。
 const GROUP_ORDER: ContentGroup[] = ['intro', 'plans', 'process', 'faq', 'notes', 'proof'];
 const BODY_ID = 'offering-body';
 const SECTIONS_ID = 'offering-sections';
@@ -45,18 +45,15 @@ export default function OfferingDetail({ route, back, eyebrow, title, price, cta
   const lead = content?.lead ?? [];
   const first = lead[0]?.type === 'p' ? lead[0].text : undefined;
   const leadRest = first ? lead.slice(1) : lead;
-  const showProof = homeContent.testimonials.authorized;
-  // 第一組（intro）內，先放對象與課程內容，再放背景故事（決策順序，RES-002 §3）
-  const introRank = (heading: string) =>
-    /適合|你是否|卡關|困境|呼喚|聲音|曾感覺/.test(heading) ? 0 : /大綱|學到|學什麼|內容|轉變|效益|功效|收穫/.test(heading) ? 1 : /故事|導師|為什麼選擇/.test(heading) ? 3 : 2;
-  const groups = GROUP_ORDER.filter((g) => g !== 'proof' || showProof)
-    .map((group) => {
-      const sections = (content?.sections ?? []).filter((s) => s.group === group);
-      return { group, sections: group === 'intro' ? [...sections].sort((a, b) => introRank(a.title) - introRank(b.title)) : sections };
-    })
-    .filter((g) => g.sections.length > 0);
+  // 三修（2026-12）：確認稿要求「更新本頁文案與區塊順序」，段落照確認稿的順序排，不再依分組重排；
+  // 見證是確認稿提供、要求放入頁面的案例，所以顯示（首頁的精選見證仍由 testimonials.authorized 控制）。
+  const sections = content?.sections ?? [];
+  const groups = sections.length > 0 ? [{ group: 'all', sections }] : [];
   // 頁內小導覽：只有 docx 有名稱的分組；只有一組時不值得多一列
-  const named = groups.flatMap(({ group, sections }) => (labels.groups[group] ? [{ label: labels.groups[group] as string, id: sections[0].id }] : []));
+  const named = GROUP_ORDER.flatMap((group) => {
+    const first = sections.find((section) => section.group === group);
+    return labels.groups[group] && first ? [{ label: labels.groups[group] as string, id: first.id, at: sections.indexOf(first) }] : [];
+  }).sort((a, b) => a.at - b.at);
   const jumps = named.length > 1 ? named : [];
   const external = cta.href.startsWith('http');
   const externalProps = external ? ({ target: '_blank', rel: 'noopener noreferrer' } as const) : {};

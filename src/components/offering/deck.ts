@@ -13,6 +13,7 @@ type QaBlock = Extract<ContentBlock, { type: 'qa' }>;
 export type DeckItem =
   | { type: 'p'; text: string }
   | { type: 'list'; items: string[] }
+  | { type: 'link'; text: string; href: string }
   | { type: 'table'; block: TableBlock; mode: TableMode }
   | { type: 'qa'; block: QaBlock };
 
@@ -80,6 +81,8 @@ export function buildDeck(blocks: ContentBlock[]): DeckPage[] {
       heading = block.text;
     } else if (block.type === 'p') {
       for (const text of splitParagraph(block.text)) push({ type: 'p', text }, text.length);
+    } else if (block.type === 'link') {
+      push({ type: 'link', text: block.text, href: block.href }, block.text.length);
     } else if (block.type === 'list') {
       for (const text of block.items) push({ type: 'li', text }, text.length);
     } else if (block.type === 'table') {

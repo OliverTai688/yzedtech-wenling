@@ -81,7 +81,7 @@ export const primaryNavigation: NavGroup[] = [
 // - 一句話介紹在 serviceBlurbs（Home Block 3）；完整內容在 src/content/offerings.ts。
 // 舊版文案集（v1）的摘要、對象、時長與費用欄位已於 2026-10-05 移除：v2 docx 沒有對應的
 // 單句原文，詳細頁改由下方「方案與費用」等段落（docx 原文）呈現。
-// 主題工作坊的按鈕文案集填的是舊 LINE 網址，連結一律用 siteLinks.line。
+// 三修（2026-12）：主題工作坊依確認稿 W01「歸入培訓」，移到 workshopCourses（/training/workshop）。
 export const services: Service[] = [
   {
     id: 'personal-1on1',
@@ -116,15 +116,6 @@ export const services: Service[] = [
     ctaText: '立即加入', // 第 175 行
     ctaLink: 'https://booking.wenling.tw/activities/life-forward',
     iconName: 'Users',
-    category: 'energy-healing',
-    testimonialIds: []
-  },
-  {
-    id: 'workshop',
-    name: '能量身心靈主題工作坊',
-    ctaText: '加 LINE 報名', // 第 178 行
-    ctaLink: siteLinks.line,
-    iconName: 'Wind',
     category: 'energy-healing',
     testimonialIds: []
   },
@@ -174,7 +165,6 @@ export const thetaTrainingCourses: ThetaTrainingCourse[] = [
     name: '希塔療癒 基礎 DNA 課程 (ThetaHealing®)',
     // 第 1119、1122 行
     facts: ['上課形式： 實體 (台北松江南京捷運站附近) ＆ 線上 (Zoom) 同步開課'],
-    price: '課程費用： NT$ 20,000（含原廠教材、官方國際認證證書、中文書、精選乳香精油）',
     ctaLink: 'https://booking.wenling.tw/activities/basicDNA',
     category: 'theta-training',
     testimonialIds: []
@@ -185,7 +175,6 @@ export const thetaTrainingCourses: ThetaTrainingCourse[] = [
     name: '希塔療癒 進階 DNA 課程 (Advanced DNA)',
     // 第 1169、1172 行
     facts: ['上課形式： 實體 (台北松江南京捷運站附近) ＆ 線上 (Zoom) 同步開課'],
-    price: '課程費用： 單堂 NT$ 20,000',
     ctaLink: 'https://booking.wenling.tw/activities/advanced_DNA',
     category: 'theta-training',
     testimonialIds: []
@@ -200,7 +189,6 @@ export const thetaTrainingCourses: ThetaTrainingCourse[] = [
       '上課形式： 實體 (台北松江南京捷運站附近) ＆ 線上 (Zoom) 同步開課',
       '課程時間： 依進度共四到五日，10:00 - 16:00 (含午休 1 小時)',
     ],
-    price: '課程費用： 單堂 NT$ 20,000 (支持刷卡、分期，輕鬆投資你的大腦與能量！)',
     ctaLink: 'https://booking.wenling.tw/activities/digdeeper',
     category: 'theta-training',
     testimonialIds: []
@@ -229,7 +217,6 @@ export const certificationCourses: ReikiCourse[] = [
       '上課地點： 實體 (台北松江南京站工作室) ＋ 線上同步',
       '場次安排中，歡迎私訊約課！ (1 人即可彈性排課，三階可拆 2-4 次完成)',
     ],
-    price: '三階合報 (療癒師+大師+宗師)　NT$ 14,899 (一世發久久！) (原價 $18,000 / 完訓可授課)',
     ctaLink: 'https://booking.wenling.tw/activities/money-reikei',
     category: 'healer-certification',
     testimonialIds: []
@@ -241,7 +228,6 @@ export const certificationCourses: ReikiCourse[] = [
     name: '愛情靈氣證照課程 (鬱金香熱情靈氣導師班)',
     // 第 1405、1407、1411 行
     facts: ['上課形式： 實體 (台北松江南京站工作室) ＋ 線上同步開課', '課程時數： 8 小時'],
-    price: '初訓費用：NT$ 12,520 (含官方證書、課本、教材電子檔)',
     ctaLink: 'https://booking.wenling.tw/activities/love-reiki',
     category: 'healer-certification',
     testimonialIds: []
@@ -253,11 +239,16 @@ export const certificationCourses: ReikiCourse[] = [
     name: '人魚靈氣證照課程 (Mermaid Reiki)',
     // 第 1469、1470、1472 行（表格列）
     facts: ['課程時間　6-8小時，可拆兩次', '授課方式　線上同步直播 ＋ 實體課（同步進行）'],
-    price: '課程費用　NT$ 12,520 (支援刷卡/分期付款)',
     ctaLink: 'https://booking.wenling.tw/activities/mermaid-reiki',
     category: 'healer-certification',
     testimonialIds: []
   }
+];
+
+// 三修（2026-12）：主題工作坊依確認稿 W01「歸入培訓」，從服務項目移到培訓課程。名稱沿用既有原文，
+// 完整內容在 src/content/offerings.ts；報名用確認稿的「官方 LINE 約課」（siteLinks.line）。
+export const workshopCourses: { id: string; name: string; ctaLink: string }[] = [
+  { id: 'workshop', name: '能量身心靈主題工作坊', ctaLink: siteLinks.line },
 ];
 
 // 直覺力培訓：Home Block 5（第 208～212 行，文案集標註「⚠️ 待客戶補充」），不獨立成頁
@@ -982,7 +973,6 @@ export const serviceBlurbs: Record<string, string> = {
   "spiritual-reading": "人生指南針、靈魂伴侶、4+1 感知中心天賦挖掘，為迷惘與抉擇中的你點亮方向。",
   "spiritual-massage": "無需接觸的遠距能量 SPA，溫和清理 14 點脈輪氣場，找回身心和諧與流動。",
   "group-healing": "強效清理舊業力、斷捨離舊有模式，為生命騰出空間迎接新契機。",
-  "workshop": "3～4 小時輕量體驗，把能量工具帶回日常生活，零基礎即可上手。",
   "smoke-prayer": "古老的焚香上供下施法門，化解無形障礙，為自己與家人累積福報。",
   "abundance-reiki": "整合 8 種以上靈氣能量，全方位提升事業、財富與好運的顯化速度。",
   "five-elements-perfume": "依你的八字客製五行精油開運配方，精準補足流年運勢缺口。"
@@ -995,7 +985,9 @@ export const courseBlurbs: Record<string, string> = {
   "theta-dig-deeper": "10 大深度信念挖掘技術，徹底破除「鬼打牆」的人生迴圈。",
   "money-reiki-cert": "從清理金錢業力到療癒師創業，一階到三階完整培訓。",
   "love-reiki-cert": "8 小時完整實戰大綱，療癒心輪創傷、吸引正緣。",
-  "mermaid-reiki-cert": "喚醒深海魅力，重塑自愛與豐盛能量的覺醒之旅。"
+  "mermaid-reiki-cert": "喚醒深海魅力，重塑自愛與豐盛能量的覺醒之旅。",
+  // 原為服務項目的一句話（Home Block 3），三修移到培訓後沿用
+  "workshop": "3～4 小時輕量體驗，把能量工具帶回日常生活，零基礎即可上手。"
 };
 
 // 服務類型（/services 的類型切換）。歸類待客戶確認（RPT-001 C5）。
@@ -1005,7 +997,6 @@ export const serviceTypes: { id: string; label: string; serviceIds: string[] }[]
   { id: 'one-on-one', label: '一對一', serviceIds: ['personal-1on1', 'spiritual-reading', 'spiritual-massage'] },
   { id: 'group', label: '團體療癒', serviceIds: ['group-healing', 'abundance-reiki'] },
   { id: 'blessing', label: '祈福', serviceIds: ['smoke-prayer', 'five-elements-perfume'] },
-  { id: 'workshop', label: '工作坊', serviceIds: ['workshop'] },
 ];
 
 // PLN-004 階段 D2～D5：服務／課程的總覽頁與詳細頁（RES-002 §2～§5）。
@@ -1040,6 +1031,8 @@ export const offeringsContent = {
     description: '如果你渴望更深入地認識自己，甚至將能量療癒發展為第二專長，這裡是你的起點。',
     thetaTrack: '希塔療癒系列（ThetaHealing®）',
     reikiTrack: '靈氣認證系列',
+    // 三修：工作坊歸入培訓後的分頁名稱，沿用 serviceTypes 既有的「工作坊」
+    workshopTrack: '工作坊',
     intuitionTrack: '直覺力培訓',
     comingSoon: '即將推出',
     enrollLabel: uiLabels.enroll,

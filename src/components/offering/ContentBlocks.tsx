@@ -31,6 +31,14 @@ export default function ContentBlocks({ blocks, idPrefix }: { blocks: ContentBlo
         switch (block.type) {
           case 'p':
             return <p key={key}>{block.text}</p>;
+          case 'link':
+            return (
+              <p key={key}>
+                <a href={block.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent-foreground underline underline-offset-4">
+                  {block.text}
+                </a>
+              </p>
+            );
           case 'h':
             return (
               <h4 key={key} className="pt-2 font-sans text-base font-bold text-card-foreground">
