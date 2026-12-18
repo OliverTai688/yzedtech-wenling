@@ -42,7 +42,7 @@ export const uiLabels = {
 // 分組與文字逐字取自文案集「網站下方區塊調整」（第 274～293 行）的三個分組，
 // 與頁尾的 footerNavigation 一致（2026-10-05：原「關於我們／客戶見證／更多」等自訂名稱
 // 不在 docx 內，已改掉；路由不變）。
-// - 「首頁」由 Logo 承擔；「新手入門」「合作夥伴」待頁面文案到位後再加入（PLN-004 §2）。
+// - 「首頁」由 Logo 承擔；「新手入門」「合作夥伴」三修（確認稿 N01／A03／A04）文案到位後加入。
 // - 聯絡頁的名稱取自第 301 行「官方聯繫與諮詢管道」（docx 沒有「聯絡我們」這個頁名）。
 // - 私訊與商城是外部連結按鈕，由 Header／MobileNav 引用 siteLinks 與 uiLabels。
 export const primaryNavigation: NavGroup[] = [
@@ -52,6 +52,7 @@ export const primaryNavigation: NavGroup[] = [
     items: [
       { id: 'about', label: '品牌理念', href: '/about' },
       { id: 'story', label: '創辦人經歷與故事', href: '/story' },
+      { id: 'partners', label: '合作夥伴', href: '/partners' },
       { id: 'contact', label: '官方聯繫與諮詢管道', href: '/contact' },
     ],
   },
@@ -59,6 +60,8 @@ export const primaryNavigation: NavGroup[] = [
     id: 'services',
     label: '療癒與培訓',
     items: [
+      // 三修 F01：新手入門（確認稿 N01）
+      { id: 'start', label: '新手入門', href: '/start' },
       { id: 'services', label: '服務項目', href: '/services' },
       { id: 'training', label: '培訓課程', href: '/training' },
     ],
@@ -81,7 +84,7 @@ export const primaryNavigation: NavGroup[] = [
 // - 一句話介紹在 serviceBlurbs（Home Block 3）；完整內容在 src/content/offerings.ts。
 // 舊版文案集（v1）的摘要、對象、時長與費用欄位已於 2026-10-05 移除：v2 docx 沒有對應的
 // 單句原文，詳細頁改由下方「方案與費用」等段落（docx 原文）呈現。
-// 主題工作坊的按鈕文案集填的是舊 LINE 網址，連結一律用 siteLinks.line。
+// 三修（2026-12）：主題工作坊依確認稿 W01「歸入培訓」，移到 workshopCourses（/training/workshop）。
 export const services: Service[] = [
   {
     id: 'personal-1on1',
@@ -116,15 +119,6 @@ export const services: Service[] = [
     ctaText: '立即加入', // 第 175 行
     ctaLink: 'https://booking.wenling.tw/activities/life-forward',
     iconName: 'Users',
-    category: 'energy-healing',
-    testimonialIds: []
-  },
-  {
-    id: 'workshop',
-    name: '能量身心靈主題工作坊',
-    ctaText: '加 LINE 報名', // 第 178 行
-    ctaLink: siteLinks.line,
-    iconName: 'Wind',
     category: 'energy-healing',
     testimonialIds: []
   },
@@ -174,7 +168,6 @@ export const thetaTrainingCourses: ThetaTrainingCourse[] = [
     name: '希塔療癒 基礎 DNA 課程 (ThetaHealing®)',
     // 第 1119、1122 行
     facts: ['上課形式： 實體 (台北松江南京捷運站附近) ＆ 線上 (Zoom) 同步開課'],
-    price: '課程費用： NT$ 20,000（含原廠教材、官方國際認證證書、中文書、精選乳香精油）',
     ctaLink: 'https://booking.wenling.tw/activities/basicDNA',
     category: 'theta-training',
     testimonialIds: []
@@ -185,7 +178,6 @@ export const thetaTrainingCourses: ThetaTrainingCourse[] = [
     name: '希塔療癒 進階 DNA 課程 (Advanced DNA)',
     // 第 1169、1172 行
     facts: ['上課形式： 實體 (台北松江南京捷運站附近) ＆ 線上 (Zoom) 同步開課'],
-    price: '課程費用： 單堂 NT$ 20,000',
     ctaLink: 'https://booking.wenling.tw/activities/advanced_DNA',
     category: 'theta-training',
     testimonialIds: []
@@ -200,7 +192,6 @@ export const thetaTrainingCourses: ThetaTrainingCourse[] = [
       '上課形式： 實體 (台北松江南京捷運站附近) ＆ 線上 (Zoom) 同步開課',
       '課程時間： 依進度共四到五日，10:00 - 16:00 (含午休 1 小時)',
     ],
-    price: '課程費用： 單堂 NT$ 20,000 (支持刷卡、分期，輕鬆投資你的大腦與能量！)',
     ctaLink: 'https://booking.wenling.tw/activities/digdeeper',
     category: 'theta-training',
     testimonialIds: []
@@ -229,7 +220,6 @@ export const certificationCourses: ReikiCourse[] = [
       '上課地點： 實體 (台北松江南京站工作室) ＋ 線上同步',
       '場次安排中，歡迎私訊約課！ (1 人即可彈性排課，三階可拆 2-4 次完成)',
     ],
-    price: '三階合報 (療癒師+大師+宗師)　NT$ 14,899 (一世發久久！) (原價 $18,000 / 完訓可授課)',
     ctaLink: 'https://booking.wenling.tw/activities/money-reikei',
     category: 'healer-certification',
     testimonialIds: []
@@ -241,7 +231,6 @@ export const certificationCourses: ReikiCourse[] = [
     name: '愛情靈氣證照課程 (鬱金香熱情靈氣導師班)',
     // 第 1405、1407、1411 行
     facts: ['上課形式： 實體 (台北松江南京站工作室) ＋ 線上同步開課', '課程時數： 8 小時'],
-    price: '初訓費用：NT$ 12,520 (含官方證書、課本、教材電子檔)',
     ctaLink: 'https://booking.wenling.tw/activities/love-reiki',
     category: 'healer-certification',
     testimonialIds: []
@@ -253,11 +242,16 @@ export const certificationCourses: ReikiCourse[] = [
     name: '人魚靈氣證照課程 (Mermaid Reiki)',
     // 第 1469、1470、1472 行（表格列）
     facts: ['課程時間　6-8小時，可拆兩次', '授課方式　線上同步直播 ＋ 實體課（同步進行）'],
-    price: '課程費用　NT$ 12,520 (支援刷卡/分期付款)',
     ctaLink: 'https://booking.wenling.tw/activities/mermaid-reiki',
     category: 'healer-certification',
     testimonialIds: []
   }
+];
+
+// 三修（2026-12）：主題工作坊依確認稿 W01「歸入培訓」，從服務項目移到培訓課程。名稱沿用既有原文，
+// 完整內容在 src/content/offerings.ts；報名用確認稿的「官方 LINE 約課」（siteLinks.line）。
+export const workshopCourses: { id: string; name: string; ctaLink: string }[] = [
+  { id: 'workshop', name: '能量身心靈主題工作坊', ctaLink: siteLinks.line },
 ];
 
 // 直覺力培訓：Home Block 5（第 208～212 行，文案集標註「⚠️ 待客戶補充」），不獨立成頁
@@ -463,7 +457,7 @@ export const resources: {
   intro: string;
   steps: ResourceItem[];
 } = {
-  intro: '這裡每天都有滿滿的正能量，歡迎你帶著願望進來，也帶著好消息出去！社群內每週都會舉辦免費的公益直播，參與直播還有機會得到專屬小禮物 。',
+  intro: '這裡每天都有滿滿的正能量，歡迎你帶著願望進來，也帶著好消息出去！社群內每月都會舉辦免費的公益直播，參與直播還有機會得到專屬小禮物。',
   steps: [
     {
       id: 'res-community',
@@ -476,11 +470,11 @@ export const resources: {
     {
       id: 'res-live',
       title: '參加【免費公益體驗直播】',
-      description: '加入我的社群，每週一 21:30-22:30 定期舉辦免費直播，帶你實際了解能量應用！',
+      description: '加入我的社群，每月連續3-11天 21:30 定期舉辦免費直播，帶你實際了解能量應用！',
       list: [
-        '能量療癒公益體驗：每週一 21:30',
-        '財富＆身心靈成長書單分享與讀書會：每週二 20:30',
-        '好運體質養成班 熱烈進行中！',
+        '能量療癒公益體驗：每月連續3-11天 21:30，依社群公告',
+        '財富＆身心靈成長書單分享與讀書會：週二 20:30，日期依社群公告',
+        '好運體質養成班 錄影檔已留存在記事本',
       ],
       ctaText: '點我加入社群',
       ctaLink: siteLinks.community,
@@ -488,7 +482,7 @@ export const resources: {
     {
       id: 'res-line',
       title: '一對一私訊諮詢',
-      description: '如果你有特定情況想討論，也可以私訊 LINE 官方帳號 [@healer.wenling]，簡單闡述你目前的狀況，我將為你提供適合的療癒建議。',
+      description: '如果你有特定情況想討論，也可以私訊 LINE 官方帳號 @healer.wenling，簡單闡述你目前的狀況，我將為你提供適合的療癒建議。',
       ctaText: uiLabels.line,
       ctaLink: siteLinks.line,
     },
@@ -507,7 +501,7 @@ export const methodologySystems = [
   { id: 7, name: '金錢靈氣 (Money Reiki)', definition: '專注於淨化金錢業力、提升金錢能量頻率的專屬靈氣。', solves: '金錢焦慮、莫名破財、財務卡關、對金錢有罪惡感。', suitedFor: '想改善財務狀況、清理金錢阻礙、吸引財富順流的人。' },
   { id: 8, name: '豐盛靈氣 (Abundance Reiki)', definition: '整合至少 8 種靈氣，全方位提升生命中「豐盛」頻率與好運的能量技術。', solves: '內在匱乏感、事業停滯、總覺得自己「不配得」。', suitedFor: '渴望在事業、人際、生活中迎來全面豐盛與好運的人。' },
   { id: 9, name: '鬱金香熱情靈氣 (Tulip Passion Reiki)', definition: '療癒心輪創傷、提升自身愛的高頻能量，吸引正緣。', solves: '感情受挫、缺乏自信、遇人不淑（爛桃花）、關係緊繃。', suitedFor: '尋求靈魂伴侶、想修復現有關係、或單純想好好愛自己的人。' },
-  { id: 10, name: '人生推進器 (Life Accelerator)', definition: '結合「擴大療癒」與「金銀紫火焰」，強效清理舊業力與斷捨離，為生命騰出空間迎接新契機的神聖能量。', solves: '覺得人生卡關、重複相同情緒與痛點、對過去無法釋懷、面臨關係或工作的抉擇期。', suitedFor: '渴望勇敢斷捨離舊模式、突破現狀活出熱情、準備好讓生命大步前進的人。' },
+  { id: 10, name: '人生推進器 (Life Accelerator)', definition: '結合「擴大療癒」、「金銀紫火焰」與「七維淨化光塔」，強效清理舊業力與斷捨離，為生命騰出空間迎接新契機的神聖能量。', solves: '覺得人生卡關、重複相同情緒與痛點、對過去無法釋懷、面臨關係或工作的抉擇期。', suitedFor: '渴望勇敢斷捨離舊模式、突破現狀活出熱情、準備好讓生命大步前進的人。' },
   { id: 11, name: '煙供 (Smoke Offering)', definition: '透過焚香上供下施，轉化無明業力與累積福報的古老法門。', solves: '運勢低迷、無形靈界干擾、莫名障礙與不順遂。', suitedFor: '覺得近期運勢卡關、希望祈福除障、為自己與家人累積福報的人。' },
   { id: 12, name: '香水供 (Perfume Offering)', definition: '依據個人八字與願望，以五行精油擴香供養，精準補運的開運法門。', solves: '流年運勢不足、五行能量失衡、特定願望（如桃花/事業）缺乏推動力。', suitedFor: '想針對自身八字量身打造開運配方、提升特定願望實現率的人。' },
   { id: 13, name: '人魚靈氣 (Mermaid Reiki)', definition: '源自天狼星系統，喚醒深海魅力、重塑自愛與豐盛能量的覺醒之旅。', solves: '自信低落缺乏吸引力、情緒壓抑創傷、生殖系統機能需要溫和療癒。', suitedFor: '想大幅提升個人魅力與費洛蒙、吸引理想伴侶、釋放受害者心態的人。' },
@@ -605,7 +599,7 @@ export const needEntries: NeedEntry[] = [
     stories: [
       {
         title: '投資人與老闆的神助攻',
-        text: '透過豐盛靈氣清理掉「金錢阻礙」後，退休媽媽的股票從虧損 50 萬逆轉正，有操盤手突破個人最高獲利兩千萬！企業主也順利招募到心目中的神隊友員工。',
+        text: '透過豐盛靈氣清理掉「金錢阻礙」後，退休媽媽的股票從虧損 50 萬逆轉正，有操盤手突破個人最高業績四千萬！企業主也順利招募到心目中的神隊友員工。',
       },
       {
         title: '業績翻倍超順利',
@@ -820,7 +814,7 @@ export const mediaPartners: string[] = [
 ];
 
 // 文案集 v2「網站下方區塊調整」（第 269～308 行）。導覽文字逐字用 docx 的名稱
-// （服務項目／培訓課程／真實見證／好運blog，第 286～291 行）。「新手入門」待頁面文案到位後再加入。
+// （服務項目／培訓課程／真實見證／好運blog，第 286～291 行）。三修起以確認稿 F01 為準。
 export const footerContent = {
   tagline:
     '用理性的商務邏輯，結合溫柔的能量調頻。不只給你心靈的撫慰，更提供落地可執行的行動指南。陪伴你解開愛情、家庭與財富卡點，找回內在的平靜，活出閃閃發光的幸運人生。',
@@ -829,11 +823,19 @@ export const footerContent = {
   contactHeading: '官方聯繫與諮詢管道',
   contactIntro: '企業開運講座、讀書會導讀合作或個人開班詢問，歡迎隨時聯繫團隊：',
   communityNote: '輸入168168加入line社群（免費體驗能量療癒、參加線上公益讀書會）',
-  // 文案集 sitemap 註記「Footer 免責聲明」（第 105 行）但未附文字；內文取自
-  // Home Block 8 Q6 的回答（第 323 行）。
-  disclaimerHeading: '免責聲明',
-  disclaimer:
-    '所有能量療癒與課程皆屬身心靈輔助與自我覺察支持，不能取代專業醫療診斷、精神醫學治療或專業諮商。如有生理或心理疾患，請務必優先諮詢專業醫師。',
+  // 三修 F01 的聯繫管道顯示文字（逐字）
+  contacts: {
+    email: 'email: lavie@wenling.tw',
+    line: 'Line:@healer.wenling',
+    facebook: 'facebook: m.me/keila.healing',
+  },
+  // 三修 F01：法律連結顯示文字「隱私權政策｜服務條款｜免責聲明」
+  legalLinks: [
+    { label: '隱私權政策', href: '/legal#privacy' },
+    { label: '服務條款', href: '/legal#terms' },
+    { label: '免責聲明', href: '/legal#disclaimer' },
+  ],
+  // 三修 F01 是頁尾的完整顯示文字：原本取自首頁 Q6 的免責聲明小字與 IG 連結不在其中，已移除。
 };
 
 export const footerNavigation: NavGroup[] = [
@@ -843,13 +845,16 @@ export const footerNavigation: NavGroup[] = [
     items: [
       { id: 'about', label: '品牌理念', href: '/about' },
       { id: 'story', label: '創辦人經歷與故事', href: '/story' },
-      // 「合作夥伴」待客戶提供療癒師資料後再加回（RPT-001 G7／T7）；區塊目前不顯示。
+      // 三修 F01：合作夥伴（確認稿 A03 療癒師團隊、A04 加入我們）
+      { id: 'partners', label: '合作夥伴', href: '/partners' },
     ],
   },
   {
     id: 'services',
     label: '療癒與培訓',
     items: [
+      // 三修 F01：新手入門（確認稿 N01）
+      { id: 'start', label: '新手入門', href: '/start' },
       { id: 'services', label: '服務項目', href: '/services' },
       { id: 'training', label: '培訓課程', href: '/training' },
     ],
@@ -871,7 +876,7 @@ export const footerNavigation: NavGroup[] = [
 // 服務與課程的詳細頁各用一個固定的 key。
 export type JourneyKey =
   | '/about' | '/story' | '/services' | 'service-detail' | '/training' | 'course-detail'
-  | '/testimonials' | '/media' | '/resources' | '/contact' | '/blog' | '/legal';
+  | '/testimonials' | '/media' | '/resources' | '/contact' | '/blog' | '/legal' | '/start' | '/partners';
 
 export const journey: Record<JourneyKey, { prev?: string; next?: string }> = {
   '/about': { next: '/story' },
@@ -886,6 +891,9 @@ export const journey: Record<JourneyKey, { prev?: string; next?: string }> = {
   '/contact': { next: '/resources' },
   '/blog': { prev: '/media', next: '/resources' },
   '/legal': {},
+  // 三修新增的兩頁
+  '/start': { next: '/services' },
+  '/partners': { prev: '/story', next: '/contact' },
 };
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -903,7 +911,7 @@ export const homeContent = {
   // moreLabel：頁尾導覽的「服務項目」（第 286 行）；itemLabel：第 337 行。
   services: {
     heading: '能量療癒服務｜為你的身心靈量身訂做的解方',
-    description: '從一對一深度療癒到遠距能量調頻，8 大服務系統，陪你在對的時間，做對的清理與修復。',
+    description: '從一對一深度療癒到遠距能量調頻，7 大服務系統，陪你在對的時間，做對的清理與修復。',
     ids: ['group-healing', 'personal-1on1', 'abundance-reiki'],
     moreLabel: '服務項目',
     itemLabel: uiLabels.offeringInfo,
@@ -982,7 +990,6 @@ export const serviceBlurbs: Record<string, string> = {
   "spiritual-reading": "人生指南針、靈魂伴侶、4+1 感知中心天賦挖掘，為迷惘與抉擇中的你點亮方向。",
   "spiritual-massage": "無需接觸的遠距能量 SPA，溫和清理 14 點脈輪氣場，找回身心和諧與流動。",
   "group-healing": "強效清理舊業力、斷捨離舊有模式，為生命騰出空間迎接新契機。",
-  "workshop": "3～4 小時輕量體驗，把能量工具帶回日常生活，零基礎即可上手。",
   "smoke-prayer": "古老的焚香上供下施法門，化解無形障礙，為自己與家人累積福報。",
   "abundance-reiki": "整合 8 種以上靈氣能量，全方位提升事業、財富與好運的顯化速度。",
   "five-elements-perfume": "依你的八字客製五行精油開運配方，精準補足流年運勢缺口。"
@@ -995,7 +1002,9 @@ export const courseBlurbs: Record<string, string> = {
   "theta-dig-deeper": "10 大深度信念挖掘技術，徹底破除「鬼打牆」的人生迴圈。",
   "money-reiki-cert": "從清理金錢業力到療癒師創業，一階到三階完整培訓。",
   "love-reiki-cert": "8 小時完整實戰大綱，療癒心輪創傷、吸引正緣。",
-  "mermaid-reiki-cert": "喚醒深海魅力，重塑自愛與豐盛能量的覺醒之旅。"
+  "mermaid-reiki-cert": "喚醒深海魅力，重塑自愛與豐盛能量的覺醒之旅。",
+  // 原為服務項目的一句話（Home Block 3），三修移到培訓後沿用
+  "workshop": "3～4 小時輕量體驗，把能量工具帶回日常生活，零基礎即可上手。"
 };
 
 // 服務類型（/services 的類型切換）。歸類待客戶確認（RPT-001 C5）。
@@ -1005,7 +1014,6 @@ export const serviceTypes: { id: string; label: string; serviceIds: string[] }[]
   { id: 'one-on-one', label: '一對一', serviceIds: ['personal-1on1', 'spiritual-reading', 'spiritual-massage'] },
   { id: 'group', label: '團體療癒', serviceIds: ['group-healing', 'abundance-reiki'] },
   { id: 'blessing', label: '祈福', serviceIds: ['smoke-prayer', 'five-elements-perfume'] },
-  { id: 'workshop', label: '工作坊', serviceIds: ['workshop'] },
 ];
 
 // PLN-004 階段 D2～D5：服務／課程的總覽頁與詳細頁（RES-002 §2～§5）。
@@ -1026,10 +1034,10 @@ export const offeringsContent = {
     courseCta: uiLabels.enroll,
   },
   // /services：頁名第 286 行；眉標與說明用 Home Block 3 的標題與副標（homeContent.services）；
-  // 「8 大服務系統」取自副標（第 163 行），當作顯示全部的切換鈕。
+  // 「8 大服務系統」原取自副標（第 163 行），工作坊移到培訓後服務剩 7 項，2026-12-18 使用者決定改成 7。當作顯示全部的切換鈕。
   services: {
     title: '服務項目',
-    allLabel: '8 大服務系統',
+    allLabel: '7 大服務系統',
     itemLabel: uiLabels.offeringInfo,
   },
   // /training：頁名第 287 行；標題與說明取自 Home Block 4（第 190～191 行）；系列名稱第 192、200 行；
@@ -1040,6 +1048,8 @@ export const offeringsContent = {
     description: '如果你渴望更深入地認識自己，甚至將能量療癒發展為第二專長，這裡是你的起點。',
     thetaTrack: '希塔療癒系列（ThetaHealing®）',
     reikiTrack: '靈氣認證系列',
+    // 三修：工作坊歸入培訓後的分頁名稱，沿用 serviceTypes 既有的「工作坊」
+    workshopTrack: '工作坊',
     intuitionTrack: '直覺力培訓',
     comingSoon: '即將推出',
     enrollLabel: uiLabels.enroll,
@@ -1144,6 +1154,10 @@ export const pageMeta = {
   },
   // 第 301、302 行
   contact: { title: metaTitle(footerContent.contactHeading), description: footerContent.contactIntro },
+  // 三修確認稿 N01 的頁名與副標
+  start: { title: metaTitle('新手入門指南'), description: '不知道從哪裡開始？這是一份專為你準備的身心靈小白蛻變地圖！' },
+  // 三修確認稿 F01 的導覽名稱、A03 的第一句
+  partners: { title: metaTitle('合作夥伴'), description: '不只是療癒，我們是你生命蛻變的陪伴者。' },
   // 第 291 行
   blog: { title: metaTitle(pagesContent.blog.title) },
   // 第 297、1686 行
@@ -1171,9 +1185,8 @@ export const testimonialQuotes: { category: string; quote: string; source: strin
   { category: '身心蛻變／其他', quote: 'Keila 老師精準讀到我的優勢是凝聚團隊，也挖出我很深的卡點——『覺得休息就會害到別人』。重新校正後，我不必再把責任全扛在身上，團隊也變得更主動了。', source: '4+1 感知中心個案' },
 ];
 
-// PRD-003 §4.14（PLN-004 Batch A6）：/legal 改用文案集 v2 的《隱私權政策》（第 1589 行起）、
-// 《服務條款》（第 1617 行起）與《免責聲明》（第 1684 行起）全文。以下內容由
-// 文案集逐段轉錄，未改寫；blocks 內字串為段落、字串陣列為條列。
+// 三修（2026-12）：/legal 換成確認稿 v5 附件 L01《隱私權政策》、L02《服務條款》、L03《免責聲明》全文，
+// 逐段轉錄，未改寫；blocks 內字串為段落、字串陣列為條列。頁面安排（三份文件的順序與分頁）維持原樣。
 export const legalDocuments: LegalDocument[] = [
   {
     "id": "disclaimer",
@@ -1244,7 +1257,7 @@ export const legalDocuments: LegalDocument[] = [
         ]
       },
       {
-        "heading": "四、網網站對外的相關連結",
+        "heading": "四、網站對外的相關連結",
         "blocks": [
           "本網站的網頁提供其他網站的網路連結，您也可經由本網站所提供的連結，點選進入其他網站。但該連結網站不適用本網站的隱私權政策，您必須參考該連結網站中的隱私權政策。"
         ]
@@ -1315,7 +1328,7 @@ export const legalDocuments: LegalDocument[] = [
             "會員基本資料（例如：住址、電話及其他登錄資料）有變更時，請不定期更新相關個人資料，確保其正確及完整性。若您提供的資料有錯誤或不符等現象，本網站有權暫停或終止您的帳號，並拒絕您繼續使用本服務。",
             "未經會員本人同意，本公司原則上不會將涉及個人隱私之資料開示給第三者，唯資料共用原則...等不在此限。",
             "會員應妥善保管密碼，不可將密碼洩露或提供給他人知道或使用；以同一個會員身分證字號和密碼使用本服務所進行的所有行為，都將被認為是該會員本人和密碼持有人的行為。",
-            "會員如果發現或懷疑有第三人使用其會員身分證字號或密碼，應該立即通知本公司，採取必要的必要的防範措施。但上述通知不得解釋為本公司對會員負有任何形式之賠償或補償之責任或義務。"
+            "會員如果發現或懷疑有第三人使用其會員身分證字號或密碼，應該立即通知本公司，採取必要的防範措施。但上述通知不得解釋為本公司對會員負有任何形式之賠償或補償之責任或義務。"
           ]
         ]
       },
@@ -1394,7 +1407,7 @@ export const legalDocuments: LegalDocument[] = [
         "blocks": [
           [
             "本網站使用者條約，免責之內容，亦構成本使用條款之一部分。",
-            "凡因使用本服務所生之爭執，均以台灣臺中地方法院為第一審管轄法院。",
+            "凡因使用本服務所生之爭議，雙方同意以臺灣臺北地方法院為第一審管轄法院。但法律另有專屬管轄或強制規定者，從其規定。",
             "若因您使用本服務之任何行為，導致本公司遭第三人或行政機關之調查或追訴時，本公司有權向您請求損害賠償，包括但不限於訴訟費用、律師費及商譽損失等。",
             "本公司針對可預知之軟硬體維護工作，有可能導致系統中斷或是暫停者，將會於該狀況發生前，以適當之方式告知會員。"
           ]

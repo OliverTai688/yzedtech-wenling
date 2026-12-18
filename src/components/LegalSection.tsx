@@ -14,7 +14,7 @@ import type { LegalDocument } from '../types';
 //   網址的錨點等於某個 id 時，ChipTabs 會切到那一份並捲到分頁列。
 // - 分頁的文字：第一顆用頁尾既有的「免責聲明」，三顆在手機才排得成一列；文件全名是面板裡的 H2。
 // - 沒有 JavaScript 時三份文件依序攤開，各有自己的 H2，所以 ChipTabs 補上的分頁名稱在這一頁不顯示。
-const chipLabels: Record<string, string> = { disclaimer: footerContent.disclaimerHeading };
+const chipLabels: Record<string, string> = { disclaimer: footerContent.legalLinks.find((l) => l.href.endsWith('#disclaimer'))?.label ?? '' };
 
 function LegalArticle({ doc }: { doc: LegalDocument }) {
   // scroll-mt-44：捲到這個錨點時，上方的分頁列要留在頁首之下看得到

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: ServiceDetailPageProps) {
   if (!service) {
     return pageMeta.home;
   }
-  return offeringMeta(service.name, serviceBlurbs[id]);
+  return offeringMeta(offeringContent[id]?.title ?? service.name, serviceBlurbs[id]);
 }
 
 // 服務詳細頁（PLN-006 P3；提案見 proposals/pages-v2/service-detail/PAGE.md）。名稱與按鈕文字來自
@@ -37,7 +37,7 @@ export default async function Page({ params }: ServiceDetailPageProps) {
       route="service-detail"
       back={{ label: offeringsContent.detail.serviceBack, href: '/services' }}
       eyebrow={type?.label}
-      title={service.name}
+      title={offeringContent[id]?.title ?? service.name}
       cta={{ label: service.ctaText, href: service.ctaLink }}
       content={offeringContent[id]}
       fallbackDescription={serviceBlurbs[id]}

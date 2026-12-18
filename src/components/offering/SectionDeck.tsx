@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react';
+import { ArrowUpRight, Plus } from 'lucide-react';
 import Pager from '../page/Pager';
 import { QaList } from './ContentBlocks';
 import { buildDeck, priceColumn, splitLabel, type DeckItem, type DeckPage } from './deck';
@@ -95,10 +95,24 @@ function PlainTable({ block }: { block: TableBlock }) {
   );
 }
 
+// 確認稿裡帶網址的一行（預約通道、精選訪談）：站外連結開新分頁
+export function OfferingLink({ text, href }: { text: string; href: string }) {
+  return (
+    <p>
+      <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-start gap-1 font-semibold text-accent-foreground underline decoration-ring/50 underline-offset-4 hover:decoration-ring">
+        <span>{text}</span>
+        <ArrowUpRight className="mt-[0.35em] size-4 shrink-0" aria-hidden="true" />
+      </a>
+    </p>
+  );
+}
+
 function Item({ item, id }: { item: DeckItem; id: string }) {
   switch (item.type) {
     case 'p':
       return <p>{item.text}</p>;
+    case 'link':
+      return <OfferingLink text={item.text} href={item.href} />;
     case 'list':
       return (
         <ul className="space-y-3">

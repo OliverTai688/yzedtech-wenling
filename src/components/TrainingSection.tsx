@@ -1,5 +1,5 @@
 import { ArrowUpRight, MessageCircle, ShieldCheck } from 'lucide-react';
-import { certificationCourses, healerCertificationAddOn, offeringsContent, thetaTrainingCourses } from '../data';
+import { certificationCourses, healerCertificationAddOn, offeringsContent, thetaTrainingCourses, workshopCourses } from '../data';
 import ChipTabs from './page/ChipTabs';
 import PageHero from './page/PageHero';
 import PageSection from './page/PageSection';
@@ -50,6 +50,17 @@ export default function TrainingSection() {
     </ul>
   );
 
+  // 三修（2026-12）：主題工作坊依確認稿 W01 歸入培訓，成為第三個分頁
+  const workshopGroup = (
+    <ul className="grid gap-4">
+      {workshopCourses.map((course) => (
+        <li key={course.id}>
+          <CourseCard id={course.id} name={course.name} ctaLink={course.ctaLink} />
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <>
       <PageHero eyebrow={t.heading} title={t.title} lead={t.description} />
@@ -62,6 +73,7 @@ export default function TrainingSection() {
             // 分頁名稱取系列名稱全形括號之前的部分（「希塔療癒系列」），手機一列才放得下兩個
             { id: 'theta', label: t.thetaTrack.split('（')[0], content: thetaPath },
             { id: 'reiki', label: t.reikiTrack, content: reikiGroup },
+            { id: 'workshop', label: t.workshopTrack, content: workshopGroup },
           ]}
         />
       </PageSection>

@@ -48,6 +48,7 @@
 | PLN-005 | [故事型互動網站多階段計畫](../04_execution-plans/PLN-005_story-driven-interactive-site-roadmap.md) | Draft | 階段 F0–F6：定調與基礎、量測基準、敘事骨架、深入 CTA、視覺素材、各頁故事化、比較與取捨；開工前的十項決定；前置 PRD-004 尚未撰寫 |
 | PLN-006 | [其他分頁的提案與優化](../04_execution-plans/PLN-006_inner-pages-proposal-and-optimisation.md) | Done（待驗收） | 目標與完成定義；批次 P0–P6 的追蹤表；每頁一個 HTML 提案再實作，最後交付體驗評估 RPT-002 與驗收 ACC-006 |
 | PLN-007 | [部落格後台實作計畫](../04_execution-plans/PLN-007_blog-admin-cms-plan.md) | Done（待驗收） | 技術選擇（Tiptap、mongodb 驅動、GridFS、簽章 cookie）、批次 A–F、檔案位置、環境變數、風險 |
+| PLN-008 | [三修：依確認稿 v5 附件完成最後一輪文案替換](../04_execution-plans/PLN-008_third-revision-final-copy.md) | Done（待驗收） | 紅字／刪除線處理、六個批次、未處理項目與原因、風險 |
 
 ## 05_audits-and-reports
 
@@ -79,6 +80,7 @@
 | ACC-005 | [故事舞台首頁驗收報告](../07_acceptance-and-qa/ACC-005_staged-homepage-acceptance.md) | Active（待人工驗收） | 首頁七張 slide 的實作現況、24 項互動檢查、文字與主角比例、速度、已知不足與實機驗收清單 |
 | ACC-006 | [其他分頁（第二輪）驗收報告](../07_acceptance-and-qa/ACC-006_inner-pages-acceptance.md) | Active（待人工驗收） | 12 種分頁的實測結果、逐頁驗收清單、實機清單、10 項待使用者決定的事、已知不足 |
 | ACC-007 | [部落格後台驗收](../07_acceptance-and-qa/ACC-007_blog-admin-cms-acceptance.md) | Active（待人工驗收） | 登入權限、CRUD、內容清理、圖片上傳與縮圖、前後台畫面的實測結果；上線前人工清單與已知限制 |
+| ACC-008 | [三修最終文案驗收](../07_acceptance-and-qa/ACC-008_third-revision-final-copy-acceptance.md) | Active（待人工驗收） | 30 個代號的完成清單、自動檢查結果、截圖、客戶待確認項目 |
 
 ---
 

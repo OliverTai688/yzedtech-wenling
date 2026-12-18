@@ -1,4 +1,4 @@
-import { MessageCircle, Mail, MessageSquare, Users, AtSign, ArrowUpRight } from 'lucide-react';
+import { MessageCircle, Mail, MessageSquare, Users, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import WingsMark from './brand/WingsMark';
 import { footerContent, footerNavigation, siteLinks } from '../data';
@@ -6,23 +6,18 @@ import { footerContent, footerNavigation, siteLinks } from '../data';
 // 頁尾（2026-10-06 精簡）：內容仍是文案集「網站下方區塊調整」的全部項目（PRD-003 §4.13），
 // 只改呈現方式，對齊金、銀、暖白的設計系統：
 // - 淺色底，一條細線與上方的深色行動區塊分開；不再用深色底、外框與方塊。
-// - 三欄等寬：品牌、導覽（每組一行）、聯繫管道；免責聲明改成一段小字，不加框。
+// - 三欄等寬：品牌、導覽（每組一行）、聯繫管道。
+// - 三修（2026-12）：顯示文字以確認稿 F01 為準（加新手入門、合作夥伴；移除 IG 與免責聲明小字）。
 // - 全站只留一顆實心按鈕給主要行動，所以「訂購」在這裡是文字連結。
-const legalLinks = [
-  { label: '免責聲明與條款', href: '/legal#disclaimer' },
-  { label: '隱私權保護政策', href: '/legal#privacy' },
-  { label: '服務條款', href: '/legal#terms' },
-];
 
 const link = 'inline-flex min-h-10 items-center gap-2 transition-colors hover:text-card-foreground';
 const heading = 'text-sm font-bold tracking-[0.08em] text-accent-foreground';
 
 export default function Footer() {
   const contacts = [
-    { href: `mailto:${siteLinks.email}`, label: siteLinks.email, Icon: Mail, external: false },
-    { href: siteLinks.line, label: `LINE ${siteLinks.lineId}`, Icon: MessageCircle, external: true },
-    { href: siteLinks.facebook, label: 'Facebook m.me/keila.healing', Icon: MessageSquare, external: true },
-    { href: siteLinks.instagram, label: 'IG keila.healing1491', Icon: AtSign, external: true },
+    { href: `mailto:${siteLinks.email}`, label: footerContent.contacts.email, Icon: Mail, external: false },
+    { href: siteLinks.line, label: footerContent.contacts.line, Icon: MessageCircle, external: true },
+    { href: siteLinks.facebook, label: footerContent.contacts.facebook, Icon: MessageSquare, external: true },
   ];
 
   return (
@@ -95,17 +90,11 @@ export default function Footer() {
 
         </div>
 
-        {/* 免責聲明：一段小字 */}
-        <p className="mt-10 border-t border-border pt-6 text-sm leading-relaxed">
-          <span className="mr-2 font-bold text-accent-foreground">{footerContent.disclaimerHeading}</span>
-          {footerContent.disclaimer}
-        </p>
-
         {/* 版權與法律連結 */}
-        <div className="mt-4 flex flex-col gap-x-6 gap-y-1 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-x-6 border-t border-border pt-6 gap-y-1 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 豐盛之翼學苑</p>
           <ul className="flex flex-wrap gap-x-5">
-            {legalLinks.map((item) => (
+            {footerContent.legalLinks.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={link}>
                   {item.label}

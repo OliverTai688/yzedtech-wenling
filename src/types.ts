@@ -227,6 +227,8 @@ export type ContentBlock =
   | { type: 'p'; text: string }
   | { type: 'h'; text: string }
   | { type: 'list'; items: string[] }
+  /** 帶網址的一行（三修確認稿的預約與報名通道、精選訪談）：顯示文字逐字保留 */
+  | { type: 'link'; text: string; href: string }
   | { type: 'table'; header: string[]; rows: string[][] }
   | { type: 'qa'; items: { q: string; a: string[] }[] };
 
