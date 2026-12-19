@@ -129,6 +129,30 @@ body.dir-d { background: var(--paper); color: var(--ink); }
 .p-row ul { list-style: none; } .p-row li { padding: 8px 0; border-top: 1px solid var(--rule); }
 .p-row details { border-top: 1px solid var(--rule); } .p-row summary { list-style: none; padding: 16px 0; font: 700 16px var(--sans); color: var(--gold-d); cursor: pointer; display: flex; justify-content: space-between; } .p-row summary::after { content: "+"; }
 
+/* 總覽頁（服務、課程）：閱讀欄開頭＋索引清單，不用卡片 */
+.o-intro { width: min(var(--col), calc(100% - 40px)); margin: 0 auto; padding: 84px 0 30px; }
+.o-intro h1 { font: 900 52px/1.3 var(--serif); margin: 14px 0 18px; } .o-intro p { font: 400 20px/2 var(--serif); color: var(--ink-2); }
+.o-jump { display: flex; gap: 26px; margin-top: 30px; font: 600 15px var(--sans); border-top: 1px solid var(--rule); padding-top: 16px; }
+.o-jump a { color: var(--ink-2); } .o-jump a b { color: var(--gold); font-weight: 600; margin-right: 6px; }
+.o-group { width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 56px 0 10px; display: grid; grid-template-columns: 240px 1fr; gap: 40px; }
+.o-group > h2 { font: 900 26px/1.4 var(--serif); position: sticky; top: 100px; align-self: start; } .o-group > h2 small { display: block; font: 600 13px var(--sans); color: var(--gold); letter-spacing: .2em; margin-bottom: 8px; }
+.o-group .x-index li { grid-template-columns: 50px 1fr 1.1fr 180px; } .o-group .x-index b small { display: block; font: 500 15px/1.6 var(--sans); color: var(--ink-3); margin-top: 4px; }
+.o-act { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; font: 600 14px var(--sans); } .o-act a { color: var(--gold-d); }
+.o-ladder { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; margin-top: 8px; }
+.o-ladder::before { content: ""; position: absolute; left: 14px; right: 14px; top: 14px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-l)); transform: scaleX(var(--p, 1)); transform-origin: left; }
+.o-ladder li { position: relative; padding: 50px 28px 0 0; }
+.o-ladder li i { position: absolute; top: 0; left: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--paper); border: 2px solid var(--gold); font: 700 14px/26px var(--serif); text-align: center; font-style: normal; color: var(--gold-d); }
+.o-ladder .lv { font: 600 13px var(--sans); color: var(--gold-d); letter-spacing: .1em; } .o-ladder b { display: block; font: 700 22px/1.45 var(--serif); margin: 6px 0 10px; }
+.o-ladder p { font: 400 16px/1.85 var(--sans); color: var(--ink-2); margin-bottom: 14px; } .o-ladder .o-act { align-items: flex-start; flex-direction: row; gap: 18px; }
+.o-cred { margin-top: 26px; font: 500 14px var(--sans); color: var(--ink-3); } .o-cred::before { content: "◆"; color: var(--gold); margin-right: 8px; }
+.o-soon { font: 600 12px var(--sans); color: var(--gold-d); border-bottom: 1px solid var(--gold-l); margin-right: 10px; }
+@media (max-width: 767px) {
+  .o-intro { padding: 44px 0 20px; } .o-intro h1 { font-size: 34px; } .o-intro p { font-size: 17px; } .o-jump { flex-wrap: wrap; gap: 14px; }
+  .o-group { grid-template-columns: 1fr; gap: 14px; padding-top: 40px; } .o-group > h2 { position: static; font-size: 22px; }
+  .o-group .x-index li { grid-template-columns: 30px 1fr; } .o-group .x-index span, .o-group .x-index .o-act { grid-column: 2; } .o-act { align-items: flex-start; flex-direction: row; gap: 16px; }
+  .o-ladder { grid-template-columns: 1fr; } .o-ladder::before { left: 14px; right: auto; top: 14px; bottom: 14px; width: 2px; height: auto; } .o-ladder li { padding: 0 0 30px 50px; }
+}
+
 .pin { background: #2F5D8A; }
 html.static .x-hero { min-height: 832px; } html.static .x-stage { min-height: 900px; }
 @media (max-width: 767px) { html.static .x-hero, html.static .x-stage { min-height: 0; } }
@@ -396,8 +420,68 @@ if (!STATIC && window.gsap) {
     page('partners', body, js)
 
 
+
+def d_services():
+    oc = D['offeringsContent']['services']
+    pm = D['pageMeta']['services']
+    groups = D['serviceTypes']
+    jump = ''.join(f'<a><b>{n + 1:02d}</b>{esc(g["label"])}</a>' for n, g in enumerate(groups))
+    sec, k = '', 0
+    for n, g in enumerate(groups):
+        rows = ''
+        for sid in g['serviceIds']:
+            k += 1
+            t1, _, t2 = OFF[sid]['title'].partition('｜')
+            rows += f'<li class="{"hov" if k == 2 else ""}"><span class="n">{k:02d}</span><b>{esc(t1.strip())}<small>{esc(t2.strip())}</small></b><span>{esc(blurbs[sid])}</span><div class="o-act"><a>{esc(oc["itemLabel"])} →</a></div></li>'
+        peek = ph('D-H02', '服務封面，滑過時跟著游標出現', 'x-peek') if n == 0 else ''
+        p = pin(3, '60px', '-30px') if n == 0 else ''
+        sec += f'<section class="o-group rel">{p}<h2><small>{n + 1:02d}</small>{esc(g["label"])}</h2><ul class="x-index">{rows}{peek}</ul></section>'
+    body = f'''{head()}<main><header class="o-intro rel">{pin(1, '90px', '-60px')}<div class="r-eyebrow">{esc(oc['allLabel'])}</div><h1>{esc(oc['title'])}</h1><p>{esc(pm['description'])}</p><nav class="o-jump rel">{pin(2, '6px', '-46px')}{jump}</nav></header>{sec}<div style="height:90px"></div></main>'''
+    page('services', body, OVERVIEW_JS)
+
+
+def d_training():
+    tc = D['offeringsContent']['training']
+    cb = D['courseBlurbs']
+    theta = D['thetaTrainingCourses']
+    reiki = D['certificationCourses']
+    ws = D['workshopCourses']
+    addon = D['healerCertificationAddOn']
+    jump = ''.join(f'<a><b>{n + 1:02d}</b>{esc(x)}</a>' for n, x in enumerate([tc['thetaTrack'], tc['reikiTrack'], tc['workshopTrack'], tc['intuitionTrack']]))
+    lad = ''.join(f'<li><i>{n + 1}</i><div class="lv">{esc(c["level"])}</div><b>{esc(c["name"])}</b><p>{esc(cb[c["id"]])}</p><div class="o-act"><a>{esc(D["offeringsContent"]["services"]["itemLabel"])} →</a><a>{esc(tc["enrollLabel"])} ↗</a></div></li>' for n, c in enumerate(theta))
+    def rows(items, start=1):
+        out = ''
+        for n, c in enumerate(items):
+            t1, _, t2 = OFF[c['id']]['title'].partition('｜')
+            out += f'<li><span class="n">{start + n:02d}</span><b>{esc(t1.strip())}<small>{esc(t2.strip())}</small></b><span>{esc(cb[c["id"]])}</span><div class="o-act"><a>{esc(D["offeringsContent"]["services"]["itemLabel"])} →</a><a>{esc(tc["enrollLabel"])} ↗</a></div></li>'
+        return out
+    a1, _, a2 = addon['name'].partition('｜')
+    soon = f'<li><span class="n">01</span><b>{esc(a1.strip())}<small>{esc(a2.strip())}</small></b><span>{esc(addon["objective"])}</span><div class="o-act"><span class="o-soon">{esc(tc["comingSoon"])}</span><a>{esc(tc["notifyLabel"])} ↗</a></div></li>'
+    body = f'''{head()}<main><header class="o-intro rel">{pin(1, '90px', '-60px')}<div class="r-eyebrow">{esc(tc['title'])}</div><h1>{esc(tc['heading'])}</h1><p>{esc(tc['description'])}</p><nav class="o-jump rel">{pin(2, '6px', '-46px')}{jump}</nav></header>
+<section class="o-group rel">{pin(3, '60px', '-30px')}<h2><small>01</small>{esc(tc['thetaTrack'])}</h2><div><ol class="o-ladder">{lad}</ol><div class="o-cred">{esc(tc['credential'])}</div></div></section>
+<section class="o-group rel">{pin(4, '60px', '-30px')}<h2><small>02</small>{esc(tc['reikiTrack'])}</h2><ul class="x-index">{rows(reiki)}</ul></section>
+<section class="o-group"><h2><small>03</small>{esc(tc['workshopTrack'])}</h2><ul class="x-index">{rows(ws)}</ul></section>
+<section class="o-group rel">{pin(5, '60px', '-30px')}<h2><small>04</small>{esc(tc['intuitionTrack'])}</h2><ul class="x-index">{soon}</ul></section><div style="height:90px"></div></main>'''
+    page('training', body, OVERVIEW_JS)
+
+
+OVERVIEW_JS = '''
+if (!STATIC && window.gsap) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray('.x-index, .o-ladder').forEach(l => gsap.from(l.children, { y: 20, opacity: 0, stagger: .06, duration: .5, scrollTrigger: { trigger: l, start: 'top 80%' } }));
+  // 希塔三階：金線由左畫到右
+  const lad = document.querySelector('.o-ladder');
+  if (lad) gsap.fromTo(lad, { '--p': 0 }, { '--p': 1, duration: 1, scrollTrigger: { trigger: lad, start: 'top 75%' } });
+  gsap.matchMedia().add('(min-width: 768px)', () => {
+    const peek = document.querySelector('.x-peek'); if (!peek) return;
+    const list = peek.parentElement, xTo = gsap.quickTo(peek, 'x', { duration: .4 }), yTo = gsap.quickTo(peek, 'y', { duration: .4 });
+    list.addEventListener('mousemove', e => { const r = list.getBoundingClientRect(); xTo(e.clientX - r.left - r.width * .45); yTo(e.clientY - r.top - 140); });
+  });
+}
+'''
+
 if __name__ == '__main__':
     (OUT / 'd.css').write_text(CSS)
-    for f in (d_home, d_service, d_course, d_partners):
+    for f in (d_home, d_service, d_course, d_partners, d_services, d_training):
         f()
     print('ok')

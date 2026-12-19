@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D · services</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="_base.css"><link rel="stylesheet" href="d.css"></head>
+<body class="dir-d"><header class="site-head"><div class="wrap"><a class="brand"><img src="assets/emblem-mark.svg" alt="">豐盛之翼學苑</a><nav class="nav"><a>關於豐盛之翼學苑</a><a>療癒與培訓</a><a>見證與實用內容</a></nav><div class="head-cta"><a class="btn btn-silver">私訊諮詢</a><a class="btn btn-gold">商城</a></div></div></header><main><header class="o-intro rel"><span class="pin" style="top:90px;left:-60px">1</span><div class="r-eyebrow">7 大服務系統</div><h1>服務項目</h1><p>從一對一深度療癒到遠距能量調頻，7 大服務系統，陪你在對的時間，做對的清理與修復。</p><nav class="o-jump rel"><span class="pin" style="top:6px;left:-46px">2</span><a><b>01</b>一對一</a><a><b>02</b>團體療癒</a><a><b>03</b>祈福</a></nav></header><section class="o-group rel"><span class="pin" style="top:60px;left:-30px">3</span><h2><small>01</small>一對一</h2><ul class="x-index"><li class=""><span class="n">01</span><b>心靈引渡人<small>一對一深層能量療癒</small></b><span>潛入內心深處找出卡點根源，透過希塔療癒與潛意識溝通，直擊核心的深度轉化。</span><div class="o-act"><a>了解詳細服務說明 →</a></div></li><li class="hov"><span class="n">02</span><b>靈性解讀與能量療癒<small>一對一專屬諮詢與頻率校準</small></b><span>人生指南針、靈魂伴侶、4+1 感知中心天賦挖掘，為迷惘與抉擇中的你點亮方向。</span><div class="o-act"><a>了解詳細服務說明 →</a></div></li><li class=""><span class="n">03</span><b>靈性按摩<small>全域氣場修護與脈輪清理 (遠距能量 SPA)</small></b><span>無需接觸的遠距能量 SPA，溫和清理 14 點脈輪氣場，找回身心和諧與流動。</span><div class="o-act"><a>了解詳細服務說明 →</a></div></li><figure class="ph x-peek"><img src="assets/emblem-mark.svg" alt=""><figcaption>D-H02｜服務封面，滑過時跟著游標出現</figcaption></figure></ul></section><section class="o-group rel"><h2><small>02</small>團體療癒</h2><ul class="x-index"><li class=""><span class="n">04</span><b>人生推進器<small>梯次型團體遠距能量調頻</small></b><span>強效清理舊業力、斷捨離舊有模式，為生命騰出空間迎接新契機。</span><div class="o-act"><a>了解詳細服務說明 →</a></div></li><li class=""><span class="n">05</span><b>豐盛靈氣<small>全方位能量調頻與願望顯化 (每月梯次)</small></b><span>整合 8 種以上靈氣能量，全方位提升事業、財富與好運的顯化速度。</span><div class="o-act"><a>了解詳細服務說明 →</a></div></li></ul></section><section class="o-group rel"><h2><small>03</small>祈福</h2><ul class="x-index"><li class=""><span class="n">06</span><b>遠距煙供祈福儀式<small>善業積聚與神聖能量供養</small></b><span>古老的焚香上供下施法門，化解無形障礙，為自己與家人累積福報。</span><div class="o-act"><a>了解詳細服務說明 →</a></div></li><li class=""><span class="n">07</span><b>五行香水供奉 (佛前加持版)<small>願望注入香氣，佛前全天候播種好運</small></b><span>依你的八字客製五行精油開運配方，精準補足流年運勢缺口。</span><div class="o-act"><a>了解詳細服務說明 →</a></div></li></ul></section><div style="height:90px"></div></main><footer class="site-foot"><div class="wrap"><span>© 2026 豐盛之翼學苑</span><span>隱私權政策｜服務條款｜免責聲明</span></div></footer><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+const STATIC = Q.has('static') || matchMedia('(prefers-reduced-motion: reduce)').matches || /Line\//.test(navigator.userAgent);
+const STEP = +(Q.get('step') || 0);
+if (STATIC) document.documentElement.classList.add('static');
+
+if (!STATIC && window.gsap) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray('.x-index, .o-ladder').forEach(l => gsap.from(l.children, { y: 20, opacity: 0, stagger: .06, duration: .5, scrollTrigger: { trigger: l, start: 'top 80%' } }));
+  // 希塔三階：金線由左畫到右
+  const lad = document.querySelector('.o-ladder');
+  if (lad) gsap.fromTo(lad, { '--p': 0 }, { '--p': 1, duration: 1, scrollTrigger: { trigger: lad, start: 'top 75%' } });
+  gsap.matchMedia().add('(min-width: 768px)', () => {
+    const peek = document.querySelector('.x-peek'); if (!peek) return;
+    const list = peek.parentElement, xTo = gsap.quickTo(peek, 'x', { duration: .4 }), yTo = gsap.quickTo(peek, 'y', { duration: .4 });
+    list.addEventListener('mousemove', e => { const r = list.getBoundingClientRect(); xTo(e.clientX - r.left - r.width * .45); yTo(e.clientY - r.top - 140); });
+  });
+}
+
+</script></body></html>

@@ -68,7 +68,7 @@
 | RES-003 | [3D 動畫素材與轉化數據研究](../06_research-and-design/RES-003_3d-motion-assets-and-conversion-evidence.md) | Active | 各做法對轉化的證據強度（速度、固定 CTA、動畫、3D）、8 種 3D／動畫素材方案的授權與取捨、落到設計的 7 項決定、來源清單 |
 | RES-004 | [故事型互動網站研究：主題、深入 CTA、漸進元件與視覺素材](../06_research-and-design/RES-004_story-driven-interaction-and-cta-depth-research.md) | Draft | 三個主題候選（建議「改變地圖」）、敘事捲動的易用性證據與規則、六階承諾階梯、量測工具比較、法規邊界、素材缺口 G12–G22 與文案缺口 T10–T14、元件清單、十個研究方向與來源 |
 | RES-005 | [互動敘事網站的設計原則與首頁分鏡（第二版）](../06_research-and-design/RES-005_interactive-storytelling-principles-and-home-storyboard.md) | Active | 動畫分鏡與捲動敘事的原則（含來源）、十二條設計規則、首頁七張 slide 的拍點、文字與主角的預算、Next.js 實作規格 |
-| RES-006 | [整站三介面提案 v3／v3.1：文字減量與流暢瀏覽](../06_research-and-design/RES-006_site-v3-three-directions.md) | Draft | v3：28 頁盤點、17 個參考網站、三方向 A／B／C 與評分；v3.1：依回饋「偏向 nested-card」整合成 D（總覽頁體驗互動＋長文頁 Medium 式閱讀，無巢狀卡片）、Before／D 量測、GSAP 規格、素材；設計稿與 docx 在 `proposals/site-v3/` |
+| RES-006 | [整站三介面提案 v3／v3.1：文字減量與流暢瀏覽](../06_research-and-design/RES-006_site-v3-three-directions.md) | Draft | v3：28 頁盤點、17 個參考網站、三方向 A／B／C 與評分；v3.1：依回饋「偏向 nested-card」整合成 D（總覽頁體驗互動＋長文頁 Medium 式閱讀，無巢狀卡片）、Before／D 量測、GSAP 規格、素材；最終版：選定 D、首頁不動，補服務與課程總覽頁，docx「官網介面提案_最終版」；設計稿與 docx 在 `proposals/site-v3/` |
 
 ## 07_acceptance-and-qa
 
