@@ -1,0 +1,242 @@
+{
+ "services|before|d": {
+  "screens": 2.6,
+  "ctaCount": 1,
+  "firstCta": 1.82,
+  "firstPrice": null,
+  "pricesFirstScreen": 0,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 381,
+  "fixedBar": false
+ },
+ "services|D|d": {
+  "screens": 1.9,
+  "ctaCount": 0,
+  "firstCta": null,
+  "firstPrice": null,
+  "pricesFirstScreen": 0,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 270,
+  "fixedBar": false
+ },
+ "services|E|d": {
+  "screens": 2.5,
+  "ctaCount": 7,
+  "firstCta": 0.94,
+  "firstPrice": 0.89,
+  "pricesFirstScreen": 2,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 412,
+  "fixedBar": false
+ },
+ "service|before|d": {
+  "screens": 2.9,
+  "ctaCount": 3,
+  "firstCta": 0.5,
+  "firstPrice": null,
+  "pricesFirstScreen": 0,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 197,
+  "fixedBar": false
+ },
+ "service|D|d": {
+  "screens": 8.7,
+  "ctaCount": 3,
+  "firstCta": 0.68,
+  "firstPrice": 0.56,
+  "pricesFirstScreen": 1,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 181,
+  "fixedBar": false
+ },
+ "service|E|d": {
+  "screens": 8.1,
+  "ctaCount": 5,
+  "firstCta": 0.74,
+  "firstPrice": 0.33,
+  "pricesFirstScreen": 4,
+  "optsFirstScreen": 3,
+  "charsFirstScreen": 281,
+  "fixedBar": true
+ },
+ "training|before|d": {
+  "screens": 2.7,
+  "ctaCount": 4,
+  "firstCta": 0.66,
+  "firstPrice": null,
+  "pricesFirstScreen": 0,
+  "optsFirstScreen": 3,
+  "charsFirstScreen": 255,
+  "fixedBar": false
+ },
+ "training|D|d": {
+  "screens": 2.3,
+  "ctaCount": 7,
+  "firstCta": 0.89,
+  "firstPrice": null,
+  "pricesFirstScreen": 0,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 350,
+  "fixedBar": false
+ },
+ "training|E|d": {
+  "screens": 2.6,
+  "ctaCount": 7,
+  "firstCta": 0.68,
+  "firstPrice": 0.63,
+  "pricesFirstScreen": 7,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 550,
+  "fixedBar": false
+ },
+ "course|before|d": {
+  "screens": 3.2,
+  "ctaCount": 3,
+  "firstCta": 0.59,
+  "firstPrice": null,
+  "pricesFirstScreen": 0,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 245,
+  "fixedBar": false
+ },
+ "course|D|d": {
+  "screens": 12.5,
+  "ctaCount": 3,
+  "firstCta": 0.82,
+  "firstPrice": 0.67,
+  "pricesFirstScreen": 1,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 286,
+  "fixedBar": false
+ },
+ "course|E|d": {
+  "screens": 9.7,
+  "ctaCount": 2,
+  "firstCta": 0.89,
+  "firstPrice": 0.42,
+  "pricesFirstScreen": 9,
+  "optsFirstScreen": 6,
+  "charsFirstScreen": 367,
+  "fixedBar": true
+ },
+ "services|before|m": {
+  "screens": 4,
+  "ctaCount": 1,
+  "firstCta": 2.7,
+  "firstPrice": null,
+  "pricesFirstScreen": 0,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 172,
+  "fixedBar": false
+ },
+ "services|D|m": {
+  "screens": 5.1,
+  "ctaCount": 0,
+  "firstCta": null,
+  "firstPrice": null,
+  "pricesFirstScreen": 0,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 131,
+  "fixedBar": false
+ },
+ "services|E|m": {
+  "screens": 5,
+  "ctaCount": 7,
+  "firstCta": 1.02,
+  "firstPrice": 0.97,
+  "pricesFirstScreen": 1,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 188,
+  "fixedBar": false
+ },
+ "service|before|m": {
+  "screens": 3.7,
+  "ctaCount": 3,
+  "firstCta": 0.52,
+  "firstPrice": null,
+  "pricesFirstScreen": 0,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 165,
+  "fixedBar": true
+ },
+ "service|D|m": {
+  "screens": 11.4,
+  "ctaCount": 2,
+  "firstCta": 0.97,
+  "firstPrice": 0.89,
+  "pricesFirstScreen": 1,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 181,
+  "fixedBar": true
+ },
+ "service|E|m": {
+  "screens": 10.6,
+  "ctaCount": 5,
+  "firstCta": 1.07,
+  "firstPrice": 0.59,
+  "pricesFirstScreen": 3,
+  "optsFirstScreen": 3,
+  "charsFirstScreen": 174,
+  "fixedBar": true
+ },
+ "training|before|m": {
+  "screens": 3.6,
+  "ctaCount": 4,
+  "firstCta": 0.74,
+  "firstPrice": null,
+  "pricesFirstScreen": 0,
+  "optsFirstScreen": 3,
+  "charsFirstScreen": 191,
+  "fixedBar": false
+ },
+ "training|D|m": {
+  "screens": 6.3,
+  "ctaCount": 7,
+  "firstCta": 0.87,
+  "firstPrice": null,
+  "pricesFirstScreen": 0,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 225,
+  "fixedBar": false
+ },
+ "training|E|m": {
+  "screens": 6.1,
+  "ctaCount": 7,
+  "firstCta": 0.82,
+  "firstPrice": 0.78,
+  "pricesFirstScreen": 1,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 191,
+  "fixedBar": false
+ },
+ "course|before|m": {
+  "screens": 4,
+  "ctaCount": 3,
+  "firstCta": 0.65,
+  "firstPrice": null,
+  "pricesFirstScreen": 0,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 204,
+  "fixedBar": true
+ },
+ "course|D|m": {
+  "screens": 16.7,
+  "ctaCount": 2,
+  "firstCta": 1.17,
+  "firstPrice": 1.09,
+  "pricesFirstScreen": 0,
+  "optsFirstScreen": 0,
+  "charsFirstScreen": 254,
+  "fixedBar": true
+ },
+ "course|E|m": {
+  "screens": 15,
+  "ctaCount": 2,
+  "firstCta": 1.36,
+  "firstPrice": 0.67,
+  "pricesFirstScreen": 6,
+  "optsFirstScreen": 6,
+  "charsFirstScreen": 238,
+  "fixedBar": true
+ }
+}
