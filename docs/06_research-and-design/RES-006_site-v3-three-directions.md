@@ -1,11 +1,13 @@
-# RES-006 整站三介面提案 v3：文字減量與流暢瀏覽
+# RES-006 整站三介面提案 v3／v3.1：文字減量與流暢瀏覽
 
-**狀態：** Draft（待選方向）
+**狀態：** Draft（v3.1 整合版 D 待確認）
 **日期：** 2026-12-19
 **相關文件：** [`RES-002`](./RES-002_page-proposals-and-selection.md)（評分項目沿用）、[`RES-005`](./RES-005_interactive-storytelling-principles-and-home-storyboard.md)、[`ARC-002`](../02_architecture-and-rules/ARC-002_ui-and-interaction-rules.md)、[`proposals/BRIEF.md`](./proposals/BRIEF.md)、[`PLN-008`](../04_execution-plans/PLN-008_third-revision-final-copy.md)（三修）
 **提案檔：** [`proposals/site-v3/`](./proposals/site-v3/)：設計稿 HTML、截圖、研究筆記、docx
 
 使用者 2026-12-19 的需求：網頁與子網頁很多地方文字太多，請整體推論做三介面提案（project-rag 那種：三個方向＋設計稿＋比較推薦），讓官網逛起來更流暢。可以規劃 GSAP 動畫並維持一致性；素材列出來請 GPT 做一致性素材，動畫用程式碼。重點是版面和設計點子。要上網研究同類型網站做比對，最後整理成含 Before／After 的 docx。
+
+> **v3.1 更新（2026-12-19）**：使用者回饋三個方向都偏向 nested-card，要求整合成一版。整合版要遵循現代網站原則、避免 nested-card，做成「體驗互動」或「像 Medium 一樣好讀的長文」。整合版 D 的內容見本文件第 9 節。docx 已改成 Before／D；第一輪 A／B／C 的文件改名為 `豐盛之翼學苑_官網三介面提案_v3_第一輪三方向.docx` 保留。
 
 ---
 
@@ -101,3 +103,42 @@
 | 設計稿 | `proposals/site-v3/*.html`、`a.css`／`b.css`／`c.css`、`_base.css`、`assets/`（金翼羅盤 SVG） |
 | 截圖 | `proposals/site-v3/screens/`：`compare-*.jpg` 是 Before 與 A／B／C 的第一屏並排；`{a,b,c}-*-{d,m}.jpg` 是設計稿全頁 |
 | 產生工具 | `proposals/site-v3/tools/`：`gen.py`（設計稿）、`content.py`（取字）、`cdp.mjs`（截圖與量測）、`make_spec.py`＋`build_docx.js`（docx，用 project-rag 的 docx 套件）。中間檔放在 `tools/work/`，沒有進版控 |
+
+## 9. v3.1 整合版 D：沉浸的總覽頁＋好讀的長文頁
+
+**回饋與解讀。**
+- 使用者原話：「我覺得都偏向 nested-card，請整合一版 before/after，遵循 modern-website 原則避免 nested-card，然後是體驗互動式網站或是文字很好閱讀長文字如 Medium 那種來規劃。」
+- 我的解讀（已在對話中說明）：總覽頁做體驗互動，長文頁做 Medium 式閱讀。兩種模式放在同一版裡，依頁面性質分工。
+
+**原則。**
+- 畫面上的「面」只有一層。
+- 分層靠字級、細線和留白，不靠外框和底色。
+- 卡片只給重複出現的項目，卡片裡面不再放框。D 的四頁都沒有卡片。
+- 閱讀欄 680px，內文 18px 襯線字，行高 1.9，每行約 38 字。
+- 讀字的地方不放動畫，動畫只用在總覽與導覽。
+- 主要行動一直找得到：桌機右側有費用欄，手機底部有固定列。
+- 只收查詢型內容，也就是常見問題和注意事項。
+
+**設計稿。**
+- 檔案是 `proposals/site-v3/d-{home,service,course,partners}.html`。網址加 `?static=1` 看最終畫面，加 `?step=0–3` 看需求舞台的每一格。
+- 長文頁（服務、課程）是一支通用的渲染程式（`tools/gen_d.py` 的 `render_blocks`），把原文 blocks 依類型排版：段落、清單、方案表、步驟或單元、見證、FAQ、連結。之後實作時可以直接對應成 React 元件。
+- 首頁有需求舞台：桌機釘住一屏，羅盤指針隨捲動轉向四個需求。服務和課程改成索引清單，滑鼠滑過時，封面會跟著游標出現。見證一次只放一則。
+- 合作夥伴頁是照片與文字左右交錯的一列一列；照片在捲動時 sticky。
+
+**量測**（`tools/metric.js`，桌機 1440）：
+
+| 服務詳細頁 | Before | C（第一輪） | D |
+| --- | --- | --- | --- |
+| 有框或底色的區塊 | 0 | 21 | 0 |
+| 收合中的區塊 | 19 | 0 | 5 |
+| 內文字級／行高 | 16px／1.63 | 21px／1.8 | 18px／1.9 |
+| 每行字數 | 49 | 49 | 38 |
+| 價格第一次出現 | 要點開才看得到 | 0.2 屏 | 0.6 屏 |
+| 頁長 | 2.9 屏 | 2.9 屏（只做了前半） | 8.7 屏 |
+
+D 的頁面變長是刻意的：原本收起來的內容現在直接攤開，換來好讀和不用一直點開。完整的 Before／A／B／C／D 對照表在 docx 第二節。
+
+**檢查狀態。**
+- docx 的文字已用 textutil 抽出核對。
+- 圖片版面用 LibreOffice 看過。LibreOffice 不會顯示中文，所以這次只能看圖片位置。
+- 用 Pages 逐頁檢查時，被系統跳出的對話框擋住，還沒完成。
