@@ -153,6 +153,7 @@ E 的解讀：詳細頁的上半部是經典商品頁（左圖、右購買框）
 - 老師真實照片。
 - 沒有圖時版面照樣成立：圖文並排退回單欄，寬幅圖整塊拿掉。
 - 逐張 GPT 生圖提示詞（26 張，含總風格與使用方式）：[`proposals/site-v3/e-gpt-image-prompts.md`](./proposals/site-v3/e-gpt-image-prompts.md)。老師照片不用 GPT 生。
+- 第二版提示詞：[`proposals/site-v3/e-gpt-image-prompts-v2.md`](./proposals/site-v3/e-gpt-image-prompts-v2.md)。第一版生成結果偏氣氛圖，看不出買到什麼；第二版重生 18 張（商品主圖 15 張＋配圖 3 張），改拍文案寫明的交付內容與進行方式，並加入只拍側臉、背影的人物。
 
 ### 9.5 量測（第三版，桌機）
 

@@ -1,5 +1,7 @@
 # 提案 E（第三版）GPT 生圖提示詞清單
 
+> Superseded by: [`e-gpt-image-prompts-v2.md`](./e-gpt-image-prompts-v2.md)（商品主圖改拍交付內容與進行方式；本版生成結果偏氣氛圖）
+
 > 對應：RES-007 §9.4、docx「十一、GPT 素材」。設計稿上的圖片佔位編號（E-M／E-F／E-I）與本清單一致。
 > 每一則提示詞都已經接好總風格，可以單獨整段貼進 GPT。
 
