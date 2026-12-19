@@ -10,7 +10,7 @@ from content import *
 OUT = pathlib.Path(__file__).parent / 'mocks'
 ICONS = json.loads((pathlib.Path(__file__).parent / 'icons.json').read_text())
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">'
-GSAP = '<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>'
+GSAP = '<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>'
 EMB, OPEN = 'assets/emblem-mark.svg', 'assets/emblem-open.svg'
 NAV = ['關於豐盛之翼學苑', '療癒與培訓', '見證與實用內容']
 
@@ -20,6 +20,18 @@ BOOKING = {
     'basicDNA': [('基礎班', 20000, 0), ('三階', 52000, 1), ('三階＋造物主與我（師資班必修）', 66600, 2),
                  ('三階+顯化與豐盛', 66600, 2), ('五門課合報', 80000, 3), ('基礎班複訓（其他老師學生）', 10000, 0)],
 }
+
+
+# 少圖版：每個商品 1 張主圖（總覽封面沿用）；章節插畫依章節類型全站共用
+MAIN = {oid: f'E-M{n + 1:02d}' for n, oid in enumerate(OFF)}
+PLATE = {'pain': ('E-P01', '迴圈裡打轉的小船'), 'principle': ('E-P02', '冰山與水面下的光'), 'plans': ('E-P03', '三盞燈籠'),
+         'steps': ('E-P04', '渡口與航線地圖'), 'proof': ('E-P05', '寄來的明信片'), 'mentor': ('E-P06', '重生的翅膀'),
+         'units': ('E-P07', '一本打開的書'), 'trial': ('E-P08', '岔路上的小燈')}
+
+
+def pair(code, note, inner, flip=False):
+    """圖文並排：插圖貼著它所配的那段原文；圖在捲動時停住，文字往下走。"""
+    return f'<div class="e-pair{" flip" if flip else ""}"><figure class="e-pic">{ph(code, note)}</figure><div class="e-pair-t">{inner}</div></div>'
 
 
 def ic(n):
@@ -72,23 +84,26 @@ if (Q.has('bar')) document.documentElement.classList.add('show-bar');
 
 
 # ───────── 共用小元件 ─────────
-def reveal_icons(items, icons, cls='e-icons', on=0):
-    """圖示＋短標（原文冒號前）常駐；完整原文滑過／聚焦時展開，手機直接顯示。"""
+def reveal_icons(items, icons, cls='e-icons', on=None):
+    """章節裡：直排，原文一直在；捲到哪一項，那一項亮起（讀過的保持清楚，下一項先淡）。
+    購買框裡（mini）：短標常駐，原文滑過展開。"""
     out = ''
+    focus = 'mini' not in cls
     for n, (it, icn) in enumerate(zip(items, icons)):
         k, v = kv(it)
-        out += f'<li tabindex="0" class="{"on" if n == on else ""}"><i>{ic(icn)}</i><b>{esc(k or "")}</b><p>{esc(v)}</p></li>'
-    return f'<ul class="{cls}">{out}</ul>'
+        out += f'<li tabindex="0" class="{"f-item" if focus else ""}"><i>{ic(icn)}</i><b>{esc(k or "")}</b><p>{esc(v)}</p></li>'
+    return f'<ul class="{cls}{" e-list" if focus else ""}">{out}</ul>'
 
 
 def chapter(n, title, inner, art=None, pinhtml='', icon='bookmark'):
-    a = f'<div class="e-plate">{ph(art[0], art[1], "round")}</div>' if art else ''
-    return f'<section class="e-ch rel" id="ch{n}" data-ch="{n}">{pinhtml}<header class="e-ch-hd">{a}<div><div class="e-ch-no"><i>{ic(icon)}</i>{n:02d}</div><h2>{esc(title)}</h2></div></header>{inner}</section>'
+    a = f'<figure class="e-open">{ph(art[0], art[1], "wide")}</figure>' if art else ''
+    return f'<section class="e-ch rel" id="ch{n}" data-ch="{n}">{pinhtml}{a}<i class="e-ch-rule"></i><header class="e-ch-hd"><div><div class="e-ch-no"><i>{ic(icon)}</i>{n:02d}</div><h2 class="split">{esc(title)}</h2></div></header>{inner}</section>'
 
 
-def ribbons(titles, icons):
-    return '<nav class="e-ribbons" aria-label="章節">' + ''.join(
-        f'<a href="#ch{n + 1}" class="{"on" if n == 0 else ""}"><i>{ic(icons[n])}</i><span>{n + 1:02d}</span><em>{esc(t)}</em></a>' for n, t in enumerate(titles)) + '</nav>'
+def chnav(titles):
+    """精簡購買列中間：目前章節（編號／總數＋章名），滑過或點開列出全部章節。"""
+    lis = ''.join(f'<li><a href="#ch{n + 1}" class="{"on" if n == 0 else ""}"><span>{n + 1:02d}</span>{esc(t)}</a></li>' for n, t in enumerate(titles))
+    return f'<div class="e-chnav" tabindex="0"><span class="cur"><b class="no">01</b><small>／{len(titles):02d}</small><em>{esc(titles[0])}</em></span><ol>{lis}</ol></div>'
 
 
 def route(sentence, icons=('calendar-check', 'credit-card', 'message-circle', 'check')):
@@ -99,7 +114,7 @@ def route(sentence, icons=('calendar-check', 'credit-card', 'message-circle', 'c
 def postcards(oid, title_part='見證'):
     out = ''
     for n, x in enumerate(proofs(oid, title_part)):
-        out += f'<figure class="e-card" style="--r:{(-1.2, .8, -.5)[n % 3]}deg"><span class="stamp">{esc(x["cat"])}</span><div class="hd">{esc(x["head"])}</div><blockquote>{esc(x["quote"])}</blockquote><figcaption>{esc(x["sig"])}</figcaption></figure>'
+        out += f'<figure class="e-card"><span class="stamp">{esc(x["cat"])}</span><div class="hd">{esc(x["head"])}</div><blockquote>{esc(x["quote"])}</blockquote><figcaption>{esc(x["sig"])}</figcaption></figure>'
     return f'<div class="e-cards">{out}</div>'
 
 
@@ -107,10 +122,8 @@ def faq(oid):
     return '<div class="e-qa">' + ''.join(f'<details><summary>{esc(q["q"])}</summary>' + ''.join(f'<p>{esc(a)}</p>' for a in q['a']) + '</details>' for q in qa(oid)) + '</div>'
 
 
-def gallery(codes):
-    main = ph(codes[0][0], codes[0][1], 'main')
-    th = ''.join(f'<li class="{"on" if n == 0 else ""}">{ph(c, t, "thumb")}</li>' for n, (c, t) in enumerate(codes))
-    return f'<div class="e-gal">{main}<ul>{th}</ul></div>'
+def gallery(code, note):
+    return f'<div class="e-gal">{ph(code, note, "main")}</div>'
 
 
 # ───────── 服務商品頁：心靈引渡人 ─────────
@@ -141,14 +154,14 @@ def e_service():
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
 {reveal_icons(lead_items, ['video', 'user-round', 'file-text'], 'e-icons mini', on=-1)}
 </aside>'''
-    gal = gallery([('E-S01', '主視覺：渡口晨光、小船與金色航線（4:3）'), ('E-S02', '線上 Zoom 閉眼聆聽情境'), ('E-S03', 'AI 重點筆記示意'), ('E-S04', '文齡老師工作照（待提供）')])
+    gal = gallery(MAIN[P1], '商品主圖：渡口晨光、小船與金色航線（4:3，總覽封面沿用）')
     secs = o['sections']
     # 章 1：困擾 → 圖示
     s1 = secs[0]
     lists = [b for b in s1['blocks'] if b['type'] == 'list']
     ps = [b['text'] for b in s1['blocks'] if b['type'] == 'p']
     c1 = reveal_icons(lists[0]['items'], ['heart-crack', 'wallet', 'battery-low', 'cloud-rain']) + \
-        f'<p class="e-pull">{esc(ps[1])}</p><h3>{esc(ps[2])}</h3><ul class="e-checks">' + ''.join(f'<li><i>{ic("check")}</i>{esc(x)}</li>' for x in lists[1]['items']) + '</ul>'
+        pair('E-I01', '配圖：在原地打轉的小船，晨霧（配：重點句與適合對象）', f'<p class="e-pull"><span class="u">{esc(ps[1])}</span></p><h3>{esc(ps[2])}</h3><ul class="e-checks">' + ''.join(f'<li><i>{ic("check")}</i>{esc(x)}</li>' for x in lists[1]['items']) + '</ul>')
     # 章 2：冰山 + 三大轉變
     s2 = secs[1]
     p2 = [b['text'] for b in s2['blocks'] if b['type'] == 'p']
@@ -160,35 +173,34 @@ def e_service():
 <text x="262" y="60" class="pct">5%</text><text x="214" y="238" text-anchor="middle" class="pct big">95%</text></svg>
 <div class="e-ice-t"><p>{esc(p2[0])}</p><details><summary>{esc(h2s[0])}</summary><p>{esc(p2[1])}</p><p>{esc(p2[2])}</p></details></div></div>'''
     trans = blocks(P1, '原理', 'list')[0]['items']
-    c2 = ice + f'<h3>{esc(h2s[1])}</h3>' + reveal_icons(trans, ['brain', 'sparkles', 'sunrise'], 'e-icons three')
+    c2 = ice + pair('E-I02', '配圖：閉眼放鬆的背影，晨光灑進房間（配：三大核心轉變）', f'<h3>{esc(h2s[1])}</h3>' + reveal_icons(trans, ['brain', 'sparkles', 'sunrise'], 'e-icons three'), flip=True)
     # 章 3：方案對照（重複一次購買入口）
     s3p = blocks(P1, '方案', 'p')[0]['text']
     cols = ''.join(f'''<div class="e-col{' hot' if n == dflt else ''}">{f'<em>{esc(p["badge"])}</em>' if p['badge'] else '<em class="ghost">.</em>'}<small>{esc(p['k'])}</small><h4>{esc(p['nm'])}</h4>
 <div class="big">{esc(p['min'].split()[0])}<span>{esc(p['min'].split()[1])}</span></div><div class="pr">{esc(p['raw'])}</div><p>{esc(p['who'])}</p><a class="btn {'btn-gold' if n == dflt else 'btn-ghost'}" data-pick="{n}">{esc(s['ctaText'])} ↗</a></div>''' for n, p in enumerate(plans))
-    c3 = f'<p class="e-lede">{esc(s3p)}</p><div class="e-compare rel">{pin(7, "-10px", "-44px")}{cols}</div><h3>{esc(blocks(P1, "方案", "h")[0]["text"])}</h3>' + reveal_icons(guar, ['file-text', 'shield-check', 'clock'], 'e-icons three')
+    c3 = f'<p class="e-lede">{esc(s3p)}</p><div class="e-compare rel">{pin(7, "-10px", "-44px")}{cols}</div>' + pair('E-I03', '配圖：紙本重點筆記與一盞小燈（配：交付保障）', f'<h3>{esc(blocks(P1, "方案", "h")[0]["text"])}</h3>' + reveal_icons(guar, ['file-text', 'shield-check', 'clock'], 'e-icons three'))
     # 章 4：航線四步
     st, intro = steps(P1, '施作')
-    c4 = f'<p class="e-lede">{esc(intro)}</p><div class="e-voyage rel">{pin(8, "-14px", "-44px")}<div class="line"><i class="boat">{ic("sailboat")}</i></div><ol>' + ''.join(f'<li><span class="n">{n + 1}</span><b>{esc(x["t"])}</b><p>{esc(x["d"])}</p></li>' for n, x in enumerate(st)) + '</ol></div>'
+    c4 = f'<p class="e-lede">{esc(intro)}</p><div class="e-voyage rel">{pin(8, "-14px", "-44px")}<div class="line"><i class="fill"></i></div><ol>' + ''.join(f'<li><span class="n">{n + 1}</span><b>{esc(x["t"])}</b><p>{esc(x["d"])}</p></li>' for n, x in enumerate(st)) + '</ol></div>'
     prep_h = blocks(P1, '施作', 'h')[0]['text']
-    c4 += f'<div class="e-qa"><details><summary>{esc(prep_h)}</summary><ul class="e-checks">' + ''.join(f'<li><i>{ic("check")}</i>{esc(x)}</li>' for x in blocks(P1, '施作', 'list')[0]['items']) + '</ul></details></div>'
+    c4 += pair('E-I04', '配圖：安靜的房間、耳機、溫開水與抱枕（配：行前準備）', f'<h3>{esc(prep_h)}</h3>' + reveal_icons(blocks(P1, '施作', 'list')[0]['items'], ['headphones', 'sparkles', 'feather'], 'e-icons three'), flip=True)
     c5 = postcards(P1)
     c6 = faq(P1)
     notes = sec(P1, '注意事項')
     c6 += f'<div class="e-qa"><details><summary>{esc(notes["title"])}</summary><ul class="e-checks">' + ''.join(f'<li>{esc(x)}</li>' for x in notes['blocks'][0]['items']) + '</ul></details></div>'
     titles = [secs[i]['title'] for i in range(6)]
-    chs = chapter(1, titles[0], c1, ('E-S11', '小船在迴圈裡打轉（圓形插畫）'), pin(5, '20px', '-44px'), 'compass') + \
-        chapter(2, titles[1], c2, ('E-S12', '冰山與水面下的光'), '', 'mountain') + \
-        chapter(3, titles[2], c3, ('E-S13', '三盞燈籠，代表三種時長'), '', 'gift') + \
-        chapter(4, titles[3], c4, ('E-S14', '渡口與航線地圖'), '', 'ship') + \
-        chapter(5, titles[4], c5, ('E-S15', '寄來的明信片'), '', 'feather') + \
+    chs = chapter(1, titles[0], c1, None, pin(5, '20px', '-44px'), 'compass') + \
+        chapter(2, titles[1], c2, ('E-F01', '寬幅開場圖 21:9：平靜湖面，水面下透出光'), '', 'mountain') + \
+        chapter(3, titles[2], c3, None, '', 'gift') + \
+        chapter(4, titles[3], c4, ('E-F02', '寬幅開場圖 21:9：晨光中的渡口'), '', 'ship') + \
+        chapter(5, titles[4], c5, None, '', 'feather') + \
         chapter(6, titles[5], c6, None, '', 'book-open')
-    rib = ribbons(titles, ['compass', 'mountain', 'gift', 'ship', 'feather', 'book-open'])
     endp = next(b['text'] for b in end['blocks'] if b['type'] == 'p')
-    bar = f'<div class="e-sbar"><div class="wrap"><span class="t"><b>{esc(t1.strip())}</b><span class="sel">{esc(plans[dflt]["k"])}・{esc(plans[dflt]["min"])}</span></span><span class="now">{nt(tp)}</span><a class="btn btn-gold">{esc(s["ctaText"])} ↗</a></div></div>'
+    bar = f'<div class="e-sbar"><div class="wrap"><span class="t"><b>{esc(t1.strip())}</b><span class="sel">{esc(plans[dflt]["k"])}・{esc(plans[dflt]["min"])}</span></span>{chnav(titles)}<span class="now">{nt(tp)}</span><a class="btn btn-gold">{esc(s["ctaText"])} ↗</a></div><i class="e-progress"></i></div>'
     body = f'''{head()}{bar}<main>
 <nav class="e-crumb rel">{pin(1, '-4px', '-44px')}<a>{esc(labels['serviceBack'])}</a> / <a>{esc(D['serviceTypes'][0]['label'])}</a> / <span>{esc(t1.strip())}</span></nav>
 <section class="e-pdp"><div class="e-left">{gal}<p class="e-quote">{esc(quote)}</p></div>{buy}</section>
-<div class="e-story">{rib}{chs}</div>
+<div class="e-story">{chs}</div>
 <section class="e-end"><img src="{OPEN}" alt=""><h2>{esc(end['title'])}</h2><p>{esc(endp)}</p><a class="btn btn-gold e-cta">{esc(s['ctaText'])} ↗</a>{route(end_note)}</section>
 </main>
 <div class="m-bar"><span><small class="sel">{esc(plans[dflt]['k'])}・{esc(plans[dflt]['min'])}</small><b class="now">{nt(tp)}</b></span><a class="btn btn-gold">{esc(s['ctaText'])} ↗</a></div>'''
@@ -215,24 +227,52 @@ if (Q.has('qty')) qtys[+Q.get('qty')].click();
 
 COMMON_JS = '''
 // 圖示滑過／聚焦展開（觸控裝置直接顯示全文）
-document.querySelectorAll('.e-icons li').forEach(li => { li.addEventListener('mouseenter', () => { li.parentElement.querySelectorAll('li').forEach(x => x.classList.toggle('on', x === li)); }); li.addEventListener('focus', () => li.dispatchEvent(new Event('mouseenter'))); });
-document.querySelectorAll('.e-gal ul li').forEach(li => li.addEventListener('mouseenter', () => { li.parentElement.querySelectorAll('li').forEach(x => x.classList.toggle('on', x === li)); }));
+document.querySelectorAll('.e-icons.mini li').forEach(li => { li.addEventListener('mouseenter', () => { li.parentElement.querySelectorAll('li').forEach(x => x.classList.toggle('on', x === li)); }); li.addEventListener('focus', () => li.dispatchEvent(new Event('mouseenter'))); });
 // 購買框離開畫面時，頂部出現精簡購買列
 const buy = document.getElementById('buy');
 if (buy && !document.documentElement.classList.contains('show-bar')) new IntersectionObserver(([e]) => document.documentElement.classList.toggle('show-bar', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(buy);
 // 書籤：目前章節
-const rib = [...document.querySelectorAll('.e-ribbons a')];
-if (rib.length && !STATIC) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) rib.forEach((a, i) => a.classList.toggle('on', i === +e.target.dataset.ch - 1)); }), { rootMargin: '-45% 0px -50% 0px' }); document.querySelectorAll('.e-ch').forEach(c => io.observe(c)); }
+const nav = document.querySelector('.e-chnav');
+if (nav) { const links = [...nav.querySelectorAll('a')], no = nav.querySelector('.no'), em = nav.querySelector('em');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const i = +e.target.dataset.ch - 1;
+    links.forEach((a, j) => a.classList.toggle('on', i === j)); no.textContent = String(i + 1).padStart(2, '0'); em.textContent = links[i].lastChild.textContent; }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.e-ch').forEach(c => io.observe(c)); }
 if (!STATIC && window.gsap) {
-  gsap.registerPlugin(ScrollTrigger);
-  // 章節插畫像翻頁一樣浮上；內文不動
-  gsap.utils.toArray('.e-ch-hd').forEach(h => gsap.from(h, { y: 30, opacity: 0, duration: .6, ease: 'power2.out', scrollTrigger: { trigger: h, start: 'top 85%' } }));
-  gsap.utils.toArray('.e-icons, .e-cards, .e-path').forEach(l => gsap.from(l.children, { y: 18, opacity: 0, stagger: .06, duration: .45, scrollTrigger: { trigger: l, start: 'top 82%' } }));
-  // 冰山：水面下的 95% 慢慢顯現
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  document.documentElement.classList.add('js-motion');
+  const vh = () => innerHeight;
+  // ① 閱讀進度線：頁首下方 2px 金線，跟著故事區捲動
+  const prog = document.querySelector('.e-progress');
+  if (prog) gsap.fromTo(prog, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.e-story', start: 'top 70%', end: 'bottom bottom', scrub: true } });
+  // 寬幅開場圖：慢慢放大進場，捲動時圖片在框內輕微位移（視差 6%）
+  gsap.utils.toArray('.e-open .ph').forEach(f => { gsap.from(f, { clipPath: 'inset(8% 6% 8% 6%)', duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: f, start: 'top 88%', once: true } });
+    gsap.fromTo(f.querySelector('img'), { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+  // ② 章節轉場：金線由左畫開 → 插畫像翻頁一樣轉進來 → 章名逐行浮上（遮罩）
+  gsap.utils.toArray('.e-ch').forEach(ch => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: ch, start: 'top 82%', once: true } });
+    tl.from(ch.querySelector('.e-ch-rule'), { scaleX: 0, duration: .6, ease: 'power2.inOut' });
+    tl.from(ch.querySelector('.e-ch-no'), { opacity: 0, y: 8, duration: .4 }, '-=.5');
+  });
+  // ③ 標題與重點句：逐行浮上；不逐字，讀者不用等
+  document.fonts.ready.then(() => {
+    gsap.utils.toArray('.split, .e-end h2').forEach(el => SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true,
+      onSplit: self => gsap.from(self.lines, { yPercent: 105, duration: .7, stagger: .09, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }) }));
+  });
+  // ④ 內文：以段落為單位，在離閱讀位置還有一段距離時就淡入（頁面下緣 6%），眼睛到的時候字已經在
+  const RV = '.e-ch > p, .e-ch > h3, .e-lede, .e-sub, .e-checks li, .e-table tr, .e-qa details, .e-ice, .e-theta, .e-tl .yr, .e-compare .e-col, .e-voyage li, .e-cards figure, .e-path li, .e-pods li, .e-end > p, .e-end .e-route';
+  gsap.set(RV, { opacity: 0, y: 12 });
+  ScrollTrigger.batch(RV, { start: 'top 94%', once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: .5, stagger: .08, ease: 'power2.out', overwrite: true }) });
+  // ⑤ 捲動聚焦：圖示清單、課綱目錄，捲到哪一項就亮哪一項；讀過的保持清楚，下一項先淡
+  gsap.utils.toArray('.f-item').forEach(li => ScrollTrigger.create({ trigger: li, start: 'top 64%', end: 'bottom 64%',
+    onEnter: () => li.classList.add('on', 'read'), onLeave: () => li.classList.remove('on'), onEnterBack: () => li.classList.add('on'), onLeaveBack: () => li.classList.remove('on', 'read') }));
+  // ⑥ 重點句金線：句子走到畫面中段時，金線從頭畫到尾，帶著視線往下
+  gsap.utils.toArray('.e-pull').forEach(q => gsap.fromTo(q, { '--u': '0%' }, { '--u': '100%', ease: 'none', scrollTrigger: { trigger: q, start: 'top 72%', end: 'top 42%', scrub: .6 } }));
+  // 配圖：從遮罩中展開，貼著它的文字一起出現
+  gsap.utils.toArray('.e-pic').forEach(f => gsap.from(f, { clipPath: 'inset(12% 12% 12% 12% round 8px)', opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: f, start: 'top 85%', once: true } }));
+  // 冰山、航線：唯二跟著捲動速度走的畫面（短、不鎖住捲動）
   const deep = document.querySelector('.e-ice .deep'); if (deep) gsap.from(deep, { opacity: 0, y: 30, duration: 1, scrollTrigger: { trigger: '.e-ice', start: 'top 75%' } });
-  // 航線：小船隨捲動前進四個渡口
-  const boat = document.querySelector('.e-voyage .boat');
-  if (boat) gsap.matchMedia().add('(min-width: 768px)', () => gsap.fromTo(boat, { left: '0%' }, { left: '100%', ease: 'none', scrollTrigger: { trigger: '.e-voyage', start: 'top 70%', end: 'bottom 40%', scrub: true } }));
+  const fill = document.querySelector('.e-voyage .fill');
+  if (fill) gsap.fromTo(fill, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.e-voyage', start: 'top 70%', end: 'bottom 45%', scrub: true } });
 }
 '''
 
@@ -270,7 +310,7 @@ def e_course():
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
 {reveal_icons(lead_items, ['map-pin', 'clock', 'award', 'infinity'], 'e-icons mini', on=-1)}
 </aside>'''
-    gal = gallery([('E-T01', '主視覺：晨光教室、小班圍坐（4:3）'), ('E-T02', '官方教材與證書'), ('E-T03', '乳香精油與課堂能量禮'), ('E-T04', '線上 Zoom 同步上課')])
+    gal = gallery(MAIN[TB], '商品主圖：晨光教室、小班圍坐（4:3，總覽封面沿用）')
     secs = o['sections']
     # 章 1：困擾 + 從業者
     s1 = secs[0]
@@ -278,14 +318,14 @@ def e_course():
     h1s = [b['text'] for b in s1['blocks'] if b['type'] == 'h']
     p1s = [b['text'] for b in s1['blocks'] if b['type'] == 'p']
     c1 = reveal_icons(l1[0]['items'], ['wallet', 'heart-crack', 'battery-low', 'compass']) + \
-        f'<h3>{esc(h1s[0])}</h3><p class="e-sub">{esc(p1s[1])}</p>' + reveal_icons(l1[1]['items'], ['scroll-text', 'flame', 'trophy'], 'e-icons three', on=-1) + f'<p class="e-pull">{esc(p1s[-1])}</p>'
+        pair('E-I11', '配圖：塔羅牌、手寫筆記與一杯茶（配：身心靈從業者升級通道）', f'<h3>{esc(h1s[0])}</h3><p class="e-sub">{esc(p1s[1])}</p>' + reveal_icons(l1[1]['items'], ['scroll-text', 'flame', 'trophy'], 'e-icons three') + f'<p class="e-pull"><span class="u">{esc(p1s[-1])}</span></p>')
     # 章 2：導師故事 → 時間軸
     s2 = secs[1]
     p2s = [b['text'] for b in s2['blocks'] if b['type'] == 'p']
     l2 = [b for b in s2['blocks'] if b['type'] == 'list']
     h2s = [b['text'] for b in s2['blocks'] if b['type'] == 'h']
-    tl = ''.join(f'<li tabindex="0" class="{"on" if n == 0 else ""}"><i>{ic(("wallet", "users-round", "radio")[n])}</i><b>{esc(kv(x)[0])}</b><p>{esc(kv(x)[1])}</p></li>' for n, x in enumerate(l2[0]['items']))
-    c2 = f'<p class="e-pull">{esc(p2s[0])}</p><div class="e-tl"><div class="yr">2019</div><details><summary>{esc(h2s[0])}</summary>' + ''.join(f'<p>{esc(x)}</p>' for x in p2s[1:]) + f'</details><ul class="e-icons three">{tl}</ul></div><h3>{esc(h2s[1])}</h3>' + reveal_icons(l2[1]['items'], ['brain', 'shield-check', 'sunrise'], 'e-icons three', on=-1)
+    tl = reveal_icons(l2[0]['items'], ['wallet', 'users-round', 'radio'], 'e-icons three')
+    c2 = pair('E-I12', '配圖：Keila 老師工作照（真實照片；配：導師故事）', f'<p class="e-pull"><span class="u">{esc(p2s[0])}</span></p><div class="e-tl"><div class="yr">2019</div><details><summary>{esc(h2s[0])}</summary>' + ''.join(f'<p>{esc(x)}</p>' for x in p2s[1:]) + f'</details>{tl}</div>') + f'<h3>{esc(h2s[1])}</h3>' + reveal_icons(l2[1]['items'], ['brain', 'shield-check', 'sunrise'], 'e-icons three', on=-1)
     # 章 3：原理 → θ 波 + 升級對照
     s3 = secs[2]
     p3s = [b['text'] for b in s3['blocks'] if b['type'] == 'p']
@@ -299,9 +339,10 @@ def e_course():
     toc = ''
     for n, u in enumerate(units):
         k, _, v = u.partition('：')
-        tt, _, dd = v.partition(' ')
-        toc += f'<li tabindex="0" class="{"on" if n == 0 else ""}"><span class="n">{n + 1:02d}</span><b>{esc(tt)}</b><p>{esc(dd)}</p></li>'
-    c4 = f'<p class="e-lede">{esc(blocks(TB, "課綱", "p")[0]["text"])}</p><ol class="e-toc rel">{pin(6, "-8px", "-44px")}{toc}</ol><h3>{esc(blocks(TB, "課綱", "h")[0]["text"])}</h3>' + reveal_icons(deliver, ['award', 'book-open', 'leaf', 'infinity', 'play'], 'e-icons five', on=-1)
+        m_ = re.match(r'^(\S{4,}|\S+ \S+?)\s(.+)$', v)
+        tt, dd = (m_.group(1), m_.group(2)) if m_ else (v, '')
+        toc += f'<li tabindex="0" class="f-item"><span class="n">{n + 1:02d}</span><b>{esc(tt)}</b><p>{esc(dd)}</p></li>'
+    c4 = f'<p class="e-lede">{esc(blocks(TB, "課綱", "p")[0]["text"])}</p><ol class="e-toc rel">{pin(6, "-8px", "-44px")}{toc}</ol>' + pair('E-I14', '配圖：官方教材、證書與乳香精油（配：交付禮遇與連報加碼禮）', f'<h3>{esc(blocks(TB, "課綱", "h")[0]["text"])}</h3>' + reveal_icons(deliver, ['award', 'book-open', 'leaf', 'infinity', 'play'], 'e-icons five') + f'<h3>{esc(blocks(TB, "課綱", "h")[1]["text"])}</h3>' + reveal_icons(gifts, ['gift', 'gift', 'gift'], 'e-icons three'))
     c5 = postcards(TB)
     c6 = faq(TB)
     pol = [b for b in info['blocks'] if b['type'] == 'list']
@@ -312,18 +353,17 @@ def e_course():
     tl_lists = [b for b in trial['blocks'] if b['type'] == 'list']
     tl_links = [b for b in trial['blocks'] if b['type'] == 'link']
     tr_items = [(tl_lists[0]['items'][0], 'radio'), (tl_links[0]['text'], 'users'), (tl_lists[1]['items'][0], 'play'), (tl_lists[1]['items'][1], 'headphones')]
-    c8 = f'<p class="e-lede">{esc(trial["blocks"][0]["text"])}</p><ol class="e-path rel">{pin(7, "-8px", "-44px")}' + ''.join(f'<li><i>{ic(icn)}</i><b>{esc(kv(t)[0] or t)}</b><p>{esc(kv(t)[1] if kv(t)[0] else "")}</p></li>' for t, icn in tr_items) + '</ol><ul class="e-pods">' + ''.join(f'<li><a>{esc(l["text"])}</a></li>' for l in tl_links[1:]) + '</ul>'
+    c8 = pair('E-I18', '配圖：夜裡手機螢幕的暖光，直播畫面（配：先行體驗通道）', f'<p class="e-pull"><span class="u">{esc(trial["blocks"][0]["text"])}</span></p>', flip=True) + f'<ol class="e-path rel">{pin(7, "-8px", "-44px")}' + ''.join(f'<li><i>{ic(icn)}</i><b>{esc(kv(t)[0] or t)}</b><p>{esc(kv(t)[1] if kv(t)[0] else "")}</p></li>' for t, icn in tr_items) + '</ol><ul class="e-pods">' + ''.join(f'<li><a>{esc(l["text"])}</a></li>' for l in tl_links[1:]) + '</ul>'
     titles = [s['title'] for s in secs[:7]] + [trial['title']]
     icons = ['compass', 'feather', 'brain', 'book-marked', 'users-round', 'book-open', 'scroll-text', 'map-pin']
-    arts = [('E-T11', '同一個死結（圓形插畫）'), ('E-T12', '2019 → 重生的轉折'), ('E-T13', 'θ 波與冰山'), ('E-T14', '一本打開的課綱'), ('E-T15', '寄來的明信片'), None, None, ('E-T18', '岔路上的小燈')]
+    arts = [None, None, ('E-F11', '寬幅開場圖 21:9：晨光穿過森林，θ 波的靜'), ('E-F12', '寬幅開場圖 21:9：小班教室實景（真實照片）'), None, None, None, None]
     contents = [c1, c2, c3, c4, c5, c6, c7, c8]
     chs = ''.join(chapter(n + 1, titles[n], contents[n], arts[n], pin(5, '20px', '-44px') if n == 0 else '', icons[n]) for n in range(8))
-    rib = ribbons(titles, icons)
-    bar = f'<div class="e-sbar"><div class="wrap"><span class="t"><b>{esc(course["name"])}</b><span class="sel">基礎班</span></span><span class="now">{nt(20000)}</span><a class="btn btn-gold">{esc(tc["enrollLabel"])} ↗</a></div></div>'
+    bar = f'<div class="e-sbar"><div class="wrap"><span class="t"><b>{esc(course["name"])}</b><span class="sel">基礎班</span></span>{chnav(titles)}<span class="now">{nt(20000)}</span><a class="btn btn-gold">{esc(tc["enrollLabel"])} ↗</a></div><i class="e-progress"></i></div>'
     body = f'''{head()}{bar}<main>
 <nav class="e-crumb rel">{pin(1, '-4px', '-44px')}<a>{esc(labels['courseBack'])}</a> / <a>{esc(tc['thetaTrack'])}</a> / <span>{esc(course['level'])}</span></nav>
 <section class="e-pdp"><div class="e-left">{gal}<p class="e-quote">{esc(quote)}</p></div>{buy}</section>
-<div class="e-story">{rib}{chs}</div>
+<div class="e-story">{chs}</div>
 <section class="e-end"><img src="{OPEN}" alt=""><h2>{esc(end['title'])}</h2><p>{esc(endp)}</p><a class="btn btn-gold e-cta">{esc(tc['enrollLabel'])} ↗</a>{route(end_note)}</section>
 </main>
 <div class="m-bar"><span><small class="sel">基礎班</small><b class="now">{nt(20000)}</b></span><a class="btn btn-gold">{esc(tc['enrollLabel'])} ↗</a></div>'''
@@ -388,7 +428,7 @@ def tile(oid, n, cta, cta_label, info_label, hov=False, code=None, soon=None):
     peek = '<ul class="peek">' + ''.join(f'<li>{esc(x)}</li>' for x in pn) + '</ul>' if pn else ''
     blurb = blurbs.get(oid) or D['courseBlurbs'].get(oid, '')
     act = f'<a class="btn btn-gold sm">{esc(cta_label)} ↗</a><a class="d-link">{esc(info_label)} →</a>' if not soon else f'<span class="o-soon">{esc(soon[0])}</span><a class="d-link">{esc(soon[1])} ↗</a>'
-    return f'''<li class="e-tile{' hov' if hov else ''}" data-id="{oid}"><div class="img">{ph(code or f"E-C{n:02d}", "商品封面 4:3")}{peek}</div>
+    return f'''<li class="e-tile{' hov' if hov else ''}" data-id="{oid}"><div class="img">{ph(MAIN.get(oid, code or f"E-C{n:02d}"), "沿用商品主圖")}{peek}</div>
 <div class="bd"><b>{esc(t1.strip())}</b><small>{esc(t2.strip())}</small><p>{esc(blurb)}</p><div class="pr">{esc(pr)}</div><div class="act">{act}</div></div></li>'''
 
 
@@ -439,7 +479,7 @@ def e_training():
     ws = ''.join(tile(c['id'], 9, '', tc['enrollLabel'], oc['itemLabel'], code='E-C19') for c in D['workshopCourses'])
     ad = D['healerCertificationAddOn']
     a1, _, a2 = ad['name'].partition('｜')
-    soon = f'<li class="e-tile soon"><div class="img">{ph("E-C20", "即將推出封面", "dark")}</div><div class="bd"><b>{esc(a1)}</b><small>{esc(a2)}</small><p>{esc(ad["objective"])}</p><div class="act"><span class="o-soon">{esc(tc["comingSoon"])}</span><a class="d-link">{esc(tc["notifyLabel"])} ↗</a></div></div></li>'
+    soon = f'<li class="e-tile soon"><div class="img">{ph("E-M15", "即將推出封面", "dark")}</div><div class="bd"><b>{esc(a1)}</b><small>{esc(a2)}</small><p>{esc(ad["objective"])}</p><div class="act"><span class="o-soon">{esc(tc["comingSoon"])}</span><a class="d-link">{esc(tc["notifyLabel"])} ↗</a></div></div></li>'
     body = f'''{head()}<main><header class="e-intro rel">{pin(1, '70px', '-44px')}<div class="eyebrow">{esc(tc['title'])}</div><h1>{esc(tc['heading'])}</h1><p>{esc(tc['description'])}</p></header>
 <section class="e-shelf rel">{pin(2, '40px', '-44px')}<h2><small>01</small>{esc(tc['thetaTrack'])}</h2><div class="e-map"><ol>{nodes}</ol><div class="e-cred2"><i>{ic('badge-check')}</i>{esc(tc['credential'])}</div>
 <ul class="e-bundles rel">{pin(3, '-10px', '-44px')}{bund}</ul></div></section>

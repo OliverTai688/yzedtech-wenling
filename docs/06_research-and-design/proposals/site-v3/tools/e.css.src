@@ -225,3 +225,175 @@ body.dir-e { background: var(--paper); color: var(--ink); }
   .e-opts.grid { grid-template-columns: 1fr 1fr; } .e-opt.slim { padding: 8px 10px; } .e-opt.slim .nm { font-size: 13px; }
   .e-crumb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* ── v2：少圖版＋閱讀節奏（文字動畫、轉場、捲動聚焦） ── */
+body.dir-e { transition: background-color .8s ease; }
+.e-progress { position: fixed; top: 68px; left: 0; width: 100%; height: 2px; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); z-index: 46; }
+.show-bar .e-progress { top: 132px; } .static .e-progress { display: none; }
+.e-ch-rule { display: block; height: 1px; background: linear-gradient(90deg, var(--gold), var(--gold-l) 60%, transparent); transform-origin: left; margin-bottom: 30px; }
+/* 章節清單：直排，原文一直在；捲到哪一項亮哪一項 */
+.e-list, .e-list.three, .e-list.five, .e-list.two { grid-template-columns: 1fr; border-top: 0; margin: 10px 0 26px; }
+.e-list li { display: grid; grid-template-columns: 54px 1fr; gap: 2px 16px; padding: 16px 0 16px 0; border-top: 1px solid var(--rule); cursor: default; }
+.e-list li:last-child { border-bottom: 1px solid var(--rule); }
+.e-list li i { grid-row: span 2; width: 44px; height: 44px; padding: 10px; }
+.e-list li b { margin: 2px 0 0; font-size: 18px; }
+.e-list li p { max-height: none; opacity: 1; margin: 2px 0 0; font: 400 16px/1.85 var(--serif); color: var(--ink-2); }
+.e-list li::after { display: none; }
+.js-motion .f-item { opacity: .42; transition: opacity .45s ease; } .js-motion .f-item.read { opacity: 1; }
+.js-motion .e-list li.f-item i { transition: background .3s, color .3s, transform .3s; }
+.js-motion .e-list li.f-item.on i { background: var(--gold); color: #FFF8E6; transform: translateY(-2px) rotate(-4deg); }
+.js-motion .e-list li.f-item:not(.on) i { background: #FFF4D6; color: var(--gold-d); transform: none; }
+.static .e-list li i, .e-list li i { background: #FFF4D6; color: var(--gold-d); }
+.e-toc { columns: 1; } .e-toc li { grid-template-columns: 46px 1fr; padding: 14px 0; } .e-toc p { max-height: none !important; margin-top: 4px; font-size: 15px !important; }
+.js-motion .e-toc li.on b { color: var(--gold-d); } .js-motion .e-toc li.on .n { color: var(--gold-d); }
+/* 重點句：走到畫面中段時金線畫過去 */
+.e-pull .u { background-image: linear-gradient(rgba(240,200,117,.75), rgba(240,200,117,.75)); background-repeat: no-repeat; background-position: 0 88%; background-size: var(--u, 100%) .34em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.js-motion .e-pull { --u: 0%; }
+.e-plate { will-change: transform; }
+@media (max-width: 767px) { .e-list li { grid-template-columns: 44px 1fr; } .e-list li i { width: 38px; height: 38px; padding: 8px; } .e-progress { display: none; } }
+
+/* 圖文並排：圖停住、文字往下走 */
+.e-pair { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 44px; align-items: start; margin: 34px 0 10px; }
+.e-pair.flip { grid-template-columns: minmax(0, 1fr) 300px; } .e-pair.flip .e-pic { order: 2; }
+.e-pic { position: sticky; top: 160px; margin: 0; } .e-pic .ph { min-height: 0; aspect-ratio: 4 / 5; border-radius: 6px; }
+.e-pic .ph figcaption { right: 10px; white-space: normal; }
+.e-pair-t > h3:first-child { margin-top: 0; } .e-pair-t .e-pull:first-child { margin-top: 0; }
+.e-pair .e-list li { grid-template-columns: 48px 1fr; }
+@media (max-width: 767px) { .e-pair, .e-pair.flip { grid-template-columns: 1fr; } .e-pair.flip .e-pic { order: 0; } .e-pic { position: static; margin-bottom: 18px; } .e-pic .ph { aspect-ratio: 16 / 10; } }
+
+/* ══ v3：專業商業品牌風（長篇閱讀 × 電商商品頁）══
+   白底、近黑字、金色只當重點；標題與介面用無襯線，引言用襯線；去掉書籤緞帶、歪明信片、圓形小圖、底色變暖。 */
+:root { --paper: #FFFFFF; --soft: #F7F5F0; --ink: #16130F; --ink-2: #4B443A; --ink-3: #8A8174; --rule: #E7E2D8; --gold: #B5762A; --gold-d: #8A5415; --gold-l: #E8C27A; --night: #14110D; --r: 8px; }
+body.dir-e { background: var(--paper); font-family: var(--sans); }
+.dir-e .site-head { background: rgba(255,255,255,.92); border-bottom: 1px solid var(--rule); }
+.dir-e .brand { font-family: var(--sans); font-weight: 700; letter-spacing: .02em; }
+.dir-e .nav { color: var(--ink-2); }
+.dir-e .btn { border-radius: 999px; }
+.dir-e .btn-gold { background: linear-gradient(180deg, #E3B064, #C9862E); color: #24170A; box-shadow: none; }
+.dir-e .btn-gold:hover { filter: brightness(1.05); }
+.dir-e .btn-silver { background: #fff; border: 1px solid #CFCBC2; color: var(--ink); }
+.dir-e .eyebrow { font: 600 12px var(--sans); letter-spacing: .16em; color: var(--gold-d); }
+.dir-e .ph { border-radius: var(--r); }
+
+/* 商品頁上半部：電商的乾淨購買區 */
+.e-crumb { font-size: 12.5px; }
+.e-buy h1 { font: 700 34px/1.3 var(--sans); letter-spacing: .01em; }
+.e-buy .sub { font-size: 15px; color: var(--ink-3); }
+.e-quote { font: 500 17px/1.8 var(--serif); color: var(--ink-2); border-left: 2px solid var(--gold); }
+.e-opt { background: #fff; border-color: var(--rule); border-radius: var(--r); }
+.e-opt.on { background: #FFFBF2; }
+.e-opt .nm { font: 600 15px/1.45 var(--sans); } .e-opt .pr { font: 700 15px var(--sans); }
+.e-total .now { font: 700 32px/1 var(--sans); letter-spacing: -.01em; }
+.e-qty button.on, .e-ppl button.on { background: var(--ink); color: #fff; }
+.e-route li { background: #fff; }
+.e-chests li.open { background: #FFFBF2; }
+
+/* 精簡購買列：白底；中間顯示目前章節，滑過列出全部章節；底邊是閱讀進度 */
+.e-sbar { background: rgba(255,255,255,.97); color: var(--ink); border-bottom: 1px solid var(--rule); box-shadow: 0 8px 24px -18px rgba(0,0,0,.25); }
+.e-sbar .wrap { gap: 26px; }
+.e-sbar .t { flex: none; max-width: 300px; overflow: hidden; } .e-sbar b { font: 700 15px var(--sans); color: var(--ink); white-space: nowrap; } .e-sbar .sel { color: var(--ink-3); white-space: nowrap; }
+.e-sbar .now { font: 700 20px var(--sans); color: var(--ink); margin-left: auto; }
+.e-chnav { position: relative; flex: 1; min-width: 0; height: 64px; display: flex; align-items: center; padding-left: 26px; border-left: 1px solid var(--rule); outline: none; cursor: pointer; }
+.e-chnav .cur { display: flex; align-items: baseline; gap: 6px; min-width: 0; font: 500 14px var(--sans); color: var(--ink-2); }
+.e-chnav .no { font: 700 14px var(--sans); color: var(--gold-d); } .e-chnav small { font-size: 12px; color: var(--ink-3); margin-right: 8px; }
+.e-chnav em { font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.e-chnav .cur::after { content: "⌄"; margin-left: 8px; color: var(--ink-3); }
+.e-chnav ol { list-style: none; position: absolute; top: 60px; left: 10px; width: 440px; background: #fff; border: 1px solid var(--rule); border-radius: var(--r); box-shadow: 0 18px 40px -20px rgba(0,0,0,.3); padding: 8px; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: .2s; }
+.e-chnav:hover ol, .e-chnav:focus-within ol { opacity: 1; visibility: visible; transform: none; }
+.e-chnav li a { display: grid; grid-template-columns: 32px 1fr; padding: 9px 10px; border-radius: 6px; font: 500 14px/1.5 var(--sans); color: var(--ink-2); }
+.e-chnav li a span { color: var(--ink-3); font-weight: 700; } .e-chnav li a:hover { background: var(--soft); } .e-chnav li a.on { color: var(--ink); font-weight: 700; } .e-chnav li a.on span { color: var(--gold-d); }
+.e-sbar .e-progress { position: absolute; top: auto; bottom: -1px; left: 0; height: 2px; z-index: 1; }
+.show-bar .e-sbar .e-progress { top: auto; } .static .e-sbar .e-progress { display: block; transform: scaleX(.3); }
+
+/* 長篇閱讀：置中單欄 720；圖文並排、方案、見證、冰山放寬到 1040；開場圖再放寬到 1200 */
+.e-story { display: block; width: min(1200px, calc(100% - 48px)); margin: 120px auto 0; }
+.e-ch { padding: 0 0 96px; }
+.e-ch > * { max-width: 720px; margin-left: auto; margin-right: auto; }
+.e-ch > .e-pair, .e-ch > .e-compare, .e-ch > .e-cards, .e-ch > .e-ice, .e-ch > .e-voyage, .e-ch > .e-path, .e-ch > .e-table { max-width: 1040px; }
+.e-ch > .e-open { max-width: none; margin: 0 0 64px; }
+.e-open .ph { aspect-ratio: 21 / 9; min-height: 0; border-radius: var(--r); }
+.e-open .ph > img { width: 16%; transform: scale(1.12); }
+.e-ch-rule { background: var(--rule); height: 1px; margin-bottom: 40px; }
+.e-ch-hd { display: block; margin-bottom: 28px; }
+.e-ch-no { font: 600 13px var(--sans); letter-spacing: .18em; color: var(--gold-d); } .e-ch-no i { display: none; }
+.e-ch-no::before { content: "CHAPTER"; letter-spacing: .2em; color: var(--ink-3); margin-right: 2px; font-weight: 500; }
+.e-ch h2 { font: 700 40px/1.3 var(--sans); letter-spacing: -.005em; margin-top: 10px; }
+.e-ch h3 { font: 600 13px var(--sans); letter-spacing: .14em; color: var(--ink-3); margin: 44px 0 10px; }
+.e-ch p { font: 400 17.5px/2 var(--sans); color: var(--ink-2); }
+.e-pull { font: 600 26px/1.7 var(--serif) !important; color: var(--ink) !important; border-left: 0; padding-left: 0; margin: 34px 0 0; }
+.e-pull::before { content: ""; display: block; width: 40px; height: 2px; background: var(--gold); margin-bottom: 18px; }
+.e-pull .u { background-image: linear-gradient(rgba(232,194,122,.55), rgba(232,194,122,.55)); }
+.e-lede { font-size: 19px !important; color: var(--ink) !important; }
+.e-checks li { font-size: 16px; color: var(--ink-2); }
+.e-qa summary, .e-more summary, .e-ice-t summary, .e-tl summary { font: 600 16px/1.6 var(--sans); }
+.e-qa details p { font-family: var(--sans); }
+
+/* 清單：圖示換成細線方框，亮起時金色描邊 */
+.e-list li { padding: 18px 0; }
+.e-list li b { font: 600 17px/1.5 var(--sans); }
+.e-list li p { font: 400 16px/1.85 var(--sans); }
+.e-list li i, .static .e-list li i { background: #fff !important; color: var(--ink-2) !important; border: 1px solid var(--rule); border-radius: 10px; }
+.js-motion .e-list li.f-item.on i { border-color: var(--gold); color: var(--gold-d) !important; background: #FFFBF2 !important; transform: none; }
+.js-motion .e-list li.f-item:not(.on) i { transform: none; }
+.e-icons.mini li i { background: var(--soft); color: var(--ink-2); border-radius: 8px; }
+
+/* 圖文並排：照片比例、圖說在下 */
+.e-pair { gap: 0 56px; grid-template-columns: 400px minmax(0, 1fr); } .e-pair.flip { grid-template-columns: minmax(0, 1fr) 400px; }
+.e-pic { top: 150px; } .e-pic .ph { aspect-ratio: 4 / 5; }
+
+/* 數字：無襯線大字（NASA 式的數據感） */
+.e-col .big, .e-theta .hz b { font-family: var(--sans); font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.e-col .big span { color: var(--ink-3); } .e-col h4, .e-col .pr { font-family: var(--sans); }
+.e-col.hot { border-top-color: var(--gold); } .e-compare { border-top-color: var(--ink); }
+.e-col em { background: var(--ink); color: #fff; }
+.e-ice .pct { font-family: var(--sans); font-weight: 700; } .e-ice-t p { font: 500 19px/1.9 var(--sans); color: var(--ink); }
+.e-tl .yr { font-family: var(--sans); font-weight: 700; -webkit-text-stroke: 0; color: var(--ink); letter-spacing: -.03em; font-size: 72px; }
+.e-tl .yr::after { content: ""; display: block; width: 40px; height: 2px; background: var(--gold); margin: 14px 0 4px; }
+
+/* 步驟：線條進度，不再有小船 */
+.e-voyage .line { height: 16px; margin: 0; }
+.e-voyage .line::before { top: 7px; border-top: 1px solid var(--rule); }
+.e-voyage .fill { position: absolute; left: 0; right: 0; top: 6px; height: 3px; background: var(--gold); transform-origin: left; }
+.static .e-voyage .fill { transform: none; }
+.e-voyage li .n { background: #fff; color: var(--ink); border: 1px solid var(--ink); font: 700 13px var(--sans); margin: -22px 0 14px; }
+.e-voyage li b { font: 600 16px/1.55 var(--sans); }
+
+/* 見證：乾淨的引言格，不歪、不蓋郵戳 */
+.e-cards { gap: 0; border-top: 1px solid var(--ink); }
+.e-card { background: none; box-shadow: none; transform: none !important; border-radius: 0; padding: 26px 28px 8px 0; border-right: 1px solid var(--rule); margin-right: 28px; }
+.e-card:last-child { border-right: 0; margin-right: 0; }
+.e-card .stamp { position: static; display: inline-block; border: 0; background: var(--soft); color: var(--ink-2); border-radius: 999px; padding: 3px 10px; margin-bottom: 14px; }
+.e-card .hd { font: 600 17px/1.55 var(--sans); } .e-card blockquote { font: 400 15.5px/1.95 var(--serif); color: var(--ink-2); }
+.e-card blockquote::before { content: "“"; display: block; font: 700 44px/0.8 var(--serif); color: var(--gold); margin-bottom: 6px; }
+.e-card figcaption { font: 600 13px var(--sans); color: var(--ink); }
+
+/* 課綱目錄、先行體驗 */
+.e-toc { border-top-color: var(--ink); } .e-toc .n, .e-toc b { font-family: var(--sans); } .e-toc .n { color: var(--ink-3); } .e-toc b { font-weight: 600; }
+.e-path { border-top: 1px solid var(--rule); } .e-path li i { background: #fff; border-color: var(--rule); color: var(--ink-2); border-radius: 10px; } .e-path b { font-family: var(--sans); font-weight: 600; }
+.e-table th { border-bottom-color: var(--ink); }
+
+/* 預約區：深色收尾 */
+.e-end { background: var(--night); padding: 120px 20px 130px; } .e-end img { width: 110px; }
+.e-end h2 { font: 700 42px/1.35 var(--sans); color: #fff; } .e-end > p { font: 400 18px/1.9 var(--sans); color: #CFC6B8; }
+.e-end .e-route li { border-color: #5A5045; color: var(--gold-l); } .e-end .e-route p { color: #A59B8D; }
+
+/* 總覽頁：同一套樣式 */
+.e-intro h1, .e-shelf h2 { font-family: var(--sans) !important; font-weight: 700 !important; }
+.e-tile h3, .e-tile .pr, .e-tile b { font-family: var(--sans) !important; }
+.e-shelf h2 small { color: var(--gold-d); }
+
+@media (max-width: 767px) {
+  .e-story { margin-top: 70px; } .e-ch { padding-bottom: 64px; }
+  .e-ch h2 { font-size: 27px; } .e-ch p { font-size: 16.5px; } .e-pull { font-size: 21px !important; }
+  .e-open .ph { aspect-ratio: 16 / 10; } .e-ch > .e-open { margin-bottom: 36px; }
+  .e-pair, .e-pair.flip { grid-template-columns: 1fr; }
+  .e-card { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--rule); padding-right: 0; }
+  .e-end h2 { font-size: 28px; }
+  .m-bar { background: rgba(255,255,255,.97); } .m-bar b { font-family: var(--sans); font-weight: 700; }
+}
+.e-ch-no::before { content: none; }
+.e-ch-no { display: flex; align-items: center; gap: 12px; } .e-ch-no::after { content: ""; width: 28px; height: 2px; background: var(--gold); order: -1; }
+.e-pull .u { background-size: var(--u, 100%) .28em; background-image: linear-gradient(rgba(232,194,122,.42), rgba(232,194,122,.42)); }
+.e-sbar .t { max-width: 440px; } .e-sbar b { overflow: hidden; text-overflow: ellipsis; }
+.e-opt .nm em { white-space: nowrap; }
+@media (max-width: 767px) { .e-pic .ph { aspect-ratio: 16 / 10; } }

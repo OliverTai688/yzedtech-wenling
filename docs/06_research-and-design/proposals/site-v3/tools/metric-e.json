@@ -22,8 +22,8 @@
  "services|E|d": {
   "screens": 2.5,
   "ctaCount": 7,
-  "firstCta": 0.94,
-  "firstPrice": 0.89,
+  "firstCta": 0.93,
+  "firstPrice": 0.88,
   "pricesFirstScreen": 2,
   "optsFirstScreen": 0,
   "charsFirstScreen": 412,
@@ -50,13 +50,13 @@
   "fixedBar": false
  },
  "service|E|d": {
-  "screens": 8.1,
+  "screens": 9.7,
   "ctaCount": 5,
-  "firstCta": 0.74,
-  "firstPrice": 0.33,
+  "firstCta": 0.72,
+  "firstPrice": 0.32,
   "pricesFirstScreen": 4,
   "optsFirstScreen": 3,
-  "charsFirstScreen": 281,
+  "charsFirstScreen": 285,
   "fixedBar": true
  },
  "training|before|d": {
@@ -82,7 +82,7 @@
  "training|E|d": {
   "screens": 2.6,
   "ctaCount": 7,
-  "firstCta": 0.68,
+  "firstCta": 0.67,
   "firstPrice": 0.63,
   "pricesFirstScreen": 7,
   "optsFirstScreen": 0,
@@ -110,10 +110,10 @@
   "fixedBar": false
  },
  "course|E|d": {
-  "screens": 9.7,
+  "screens": 13.2,
   "ctaCount": 2,
-  "firstCta": 0.89,
-  "firstPrice": 0.42,
+  "firstCta": 0.88,
+  "firstPrice": 0.41,
   "pricesFirstScreen": 9,
   "optsFirstScreen": 6,
   "charsFirstScreen": 367,
@@ -142,8 +142,8 @@
  "services|E|m": {
   "screens": 5,
   "ctaCount": 7,
-  "firstCta": 1.02,
-  "firstPrice": 0.97,
+  "firstCta": 1.01,
+  "firstPrice": 0.96,
   "pricesFirstScreen": 1,
   "optsFirstScreen": 0,
   "charsFirstScreen": 188,
@@ -170,7 +170,7 @@
   "fixedBar": true
  },
  "service|E|m": {
-  "screens": 10.6,
+  "screens": 13.6,
   "ctaCount": 5,
   "firstCta": 1.07,
   "firstPrice": 0.59,
@@ -203,7 +203,7 @@
   "screens": 6.1,
   "ctaCount": 7,
   "firstCta": 0.82,
-  "firstPrice": 0.78,
+  "firstPrice": 0.77,
   "pricesFirstScreen": 1,
   "optsFirstScreen": 0,
   "charsFirstScreen": 191,
@@ -230,10 +230,10 @@
   "fixedBar": true
  },
  "course|E|m": {
-  "screens": 15,
+  "screens": 17.7,
   "ctaCount": 2,
-  "firstCta": 1.36,
-  "firstPrice": 0.67,
+  "firstCta": 1.35,
+  "firstPrice": 0.66,
   "pricesFirstScreen": 6,
   "optsFirstScreen": 6,
   "charsFirstScreen": 238,
