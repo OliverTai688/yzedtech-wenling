@@ -203,6 +203,8 @@ export interface MediaEpisode {
   note?: string;
   /** 首頁 Block 7 的精選單集。 */
   featured?: boolean;
+  /** 節目 RSS 提供的音檔網址：有的話在站內播放（提案 E 頁面的節目卡），href 仍保留為原始單集頁。 */
+  audio?: string;
 }
 
 export interface MediaShow {

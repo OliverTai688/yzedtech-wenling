@@ -683,6 +683,9 @@ export const mediaPublications: MediaPublication[] = [
 const WAYBACK = 'https://web.archive.org/web/20250518033113/';
 const GOOD_WOMAN_S1 = 'https://player.soundon.fm/p/6362197d-09d1-4b49-82cd-07100717bd33/episodes/';
 const MARIE_CLAIRE = 'https://player.soundon.fm/p/10d7b46c-1a7b-4979-8421-6e3039e8c9c5/episodes/';
+// 站內播放用的音檔（2026-12-20 取自節目 RSS）：美麗佳人取自 SoundOn 的 RSS enclosure；
+// 談芯時刻 Ep.246 取自 open.firstory.me 上同一集的頁面（原網域 chuchu.firstory.io 已失效，Firstory 本站仍在）。
+const MARIE_CLAIRE_AUDIO = 'https://rss.soundon.fm/rssf/10d7b46c-1a7b-4979-8421-6e3039e8c9c5/feedurl/';
 const HAPPINESS_APPLE =
   'https://podcasts.apple.com/tw/podcast/%E5%B0%8F%E7%B4%80%E8%80%81%E5%B8%AB%E7%9A%84%E5%B9%B8%E7%A6%8F%E5%AD%B8/id1524242943?i=';
 
@@ -693,7 +696,7 @@ export const mediaShows: MediaShow[] = [
     kind: 'podcast',
     summary: '多集專訪，分享希塔療癒與失戀急診等主題',
     episodes: [
-      { title: 'S2EP29＃情慾瑪麗｜失戀急診:希塔療癒Ft.療癒師文齡 (上)', href: `${MARIE_CLAIRE}65751f59-2024-41a0-b890-335b2f0780d3` },
+      { title: 'S2EP29＃情慾瑪麗｜失戀急診:希塔療癒Ft.療癒師文齡 (上)', href: `${MARIE_CLAIRE}65751f59-2024-41a0-b890-335b2f0780d3`, audio: `${MARIE_CLAIRE_AUDIO}65751f59-2024-41a0-b890-335b2f0780d3/rssFileVip.mp3` },
       { title: 'S2EP35＃情慾瑪麗｜怦然心動的人生整理魔法:希塔療癒 Ft.療癒師文齡(中)', href: `${MARIE_CLAIRE}78189391-fc1e-409f-807f-b01ca6cd9f2d` },
       { title: 'S2EP41＃情慾瑪麗｜就是那個光?!希塔療癒免費體驗來了! Ft.幸運療癒師文齡(下)', href: `${MARIE_CLAIRE}9a4466ab-0dc5-43b6-accb-d7893cd35906` },
       { title: 'S9EP7#情慾瑪麗|練愛大確幸-療癒師手把手帶你成為最好的自己並找到真愛', href: 'https://open.spotify.com/episode/0qA1IYCIPNWwo6ZGUh2bAa?si=sbFnXu3wSAmH1QFEPlafEw', featured: true },
@@ -755,7 +758,7 @@ export const mediaShows: MediaShow[] = [
     show: '談芯時刻',
     kind: 'podcast',
     episodes: [
-      { title: 'Ep.246 Stop！停止被潛意識綁架，希塔療癒破除你的限制信念_feat.幸運療癒師文齡 Keila', href: `${WAYBACK}https://chuchu.firstory.io/episodes/clyimzld608pu01zsar0sedw3` },
+      { title: 'Ep.246 Stop！停止被潛意識綁架，希塔療癒破除你的限制信念_feat.幸運療癒師文齡 Keila', href: `${WAYBACK}https://chuchu.firstory.io/episodes/clyimzld608pu01zsar0sedw3`, audio: 'https://d3mww1g1pfq2pt.cloudfront.net/Record/ckn8nr4df611c0821q2a0jboa/clyimzld608pv01zs9qoddfqq.mp3' },
       // 例外：文案集 Media 頁顯示的原始網址在 chuchu.firstory.io，該網域已無法解析
       // （2026-10-04 查為 NXDOMAIN）。Ep.246 改用文案集內嵌的 Wayback 存檔連結，
       // Ep.282 改用文案集 Block 7 內嵌的 YouTube 連結。
