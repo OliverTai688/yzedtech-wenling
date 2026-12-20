@@ -34,7 +34,11 @@ PLATE = {'pain': ('E-P01', '迴圈裡打轉的小船'), 'principle': ('E-P02', '
 
 def pair(code, note, inner, flip=False):
     """圖文並排：插圖貼著它所配的那段原文；圖在捲動時停住，文字往下走。"""
-    return f'<div class="e-solo">{inner}</div>'
+    # 第十五版：手機上收合（標題當開關），桌機預設展開（見 MFOLD_JS）
+    m = re.match(r'^<h3>(.*?)</h3>(.*)$', inner, re.S)
+    if not m:
+        return f'<div class="e-solo">{inner}</div>'
+    return f'<details class="e-solo" data-mfold><summary><h3>{m.group(1)}</h3>{ic("chevron-down")}</summary>{m.group(2)}</details>'
 
 
 def ic(n):
@@ -223,7 +227,9 @@ LB_JS = """
   let k = 0, SRC = SETS.t;
   if (new URLSearchParams(location.search).get('shots') === '0') document.documentElement.classList.add('noshots');
   const show = n => { k = (n + SRC.length) %% SRC.length; dlg.scrollTop = 0; img.src = 'assets/' + SRC[k]; no.textContent = (k + 1) + '／' + SRC.length; };
-  addEventListener('DOMContentLoaded', () => { const tm = document.querySelector('.e-tmore'); if (tm) tm.onclick = () => { tm.previousElementSibling.classList.add('all'); tm.hidden = true; };
+  addEventListener('DOMContentLoaded', () => { if (matchMedia('(min-width: 768px)').matches) document.querySelectorAll('details[data-mfold]').forEach(d => d.open = true);
+  document.querySelectorAll('.e-mmore').forEach(b => b.onclick = () => { b.previousElementSibling.classList.add('all'); b.hidden = true; });
+  const tm = document.querySelector('.e-tmore'); if (tm) tm.onclick = () => { tm.previousElementSibling.classList.add('all'); tm.hidden = true; };
   const W = document.querySelector('.e-wall'); if (W && W.querySelector('.nav')) { const ul = W.querySelector('ul'), step = () => ul.querySelector('li').offsetWidth + 20; W.querySelector('.pv').onclick = () => ul.scrollBy({ left: -step(), behavior: 'smooth' }); W.querySelector('.nx').onclick = () => ul.scrollBy({ left: step(), behavior: 'smooth' }); } });
   document.addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (b) { if (b.dataset.lbSet === 'v') SETS.v = JSON.parse(document.querySelector('.e-wall').dataset.files); if (b.dataset.lbSet === 'r') SETS.r = JSON.parse(document.getElementById('proofs').dataset.raws); dlg.classList.toggle('raw', b.dataset.lbSet === 'r'); const dc = dlg.querySelector('.disc'); if (dc) dc.textContent = b.dataset.lbSet === 'r' ? document.getElementById('proofs').dataset.disc : ''; SRC = SETS[b.dataset.lbSet || 't']; dlg.classList.toggle('tall', b.dataset.lbSet === 'v' || b.dataset.lbSet === 'r'); dlg.scrollTop = 0; img.alt = b.getAttribute('aria-label') || img.alt; show(+b.dataset.lb); dlg.showModal(); } });
   dlg.querySelector('.prev').onclick = () => show(k - 1);
@@ -475,8 +481,8 @@ def e_course():
         k, _, v = u.partition('：')
         m_ = re.match(r'^(\S{4,}|\S+ \S+?)\s(.+)$', v)
         tt, dd = (m_.group(1), m_.group(2)) if m_ else (v, '')
-        toc += f'<li tabindex="0" class="f-item"><span class="n">{n + 1:02d}</span><b>{esc(tt)}</b><p>{esc(dd)}</p></li>'
-    c4 = f'<p class="e-lede">{esc(blocks(TB, "課綱", "p")[0]["text"])}</p><ol class="e-toc rel">{pin(6, "-8px", "-44px")}{toc}</ol>' + pair('E-I14', '配圖：官方教材、證書與乳香精油（配：交付禮遇與連報加碼禮）', f'<h3>{esc(blocks(TB, "課綱", "h")[0]["text"])}</h3>' + reveal_icons(deliver, ['award', 'book-open', 'leaf', 'infinity', 'play'], 'e-icons five') + f'<h3>{esc(blocks(TB, "課綱", "h")[1]["text"])}</h3>' + reveal_icons(gifts, ['gift', 'gift', 'gift'], 'e-icons three'))
+        toc += f'<li tabindex="0" class="f-item{" mf" if n >= 4 else ""}"><span class="n">{n + 1:02d}</span><b>{esc(tt)}</b><p>{esc(dd)}</p></li>'
+    c4 = f'<p class="e-lede">{esc(blocks(TB, "課綱", "p")[0]["text"])}</p><ol class="e-toc rel">{pin(6, "-8px", "-44px")}{toc}</ol><button type="button" class="e-mmore">+{len(units) - 4}{ic("chevron-down")}</button>' + pair('E-I14', '配圖：官方教材、證書與乳香精油（配：交付禮遇與連報加碼禮）', f'<h3>{esc(blocks(TB, "課綱", "h")[0]["text"])}</h3>' + reveal_icons(deliver, ['award', 'book-open', 'leaf', 'infinity', 'play'], 'e-icons five') + f'<h3>{esc(blocks(TB, "課綱", "h")[1]["text"])}</h3>' + reveal_icons(gifts, ['gift', 'gift', 'gift'], 'e-icons three'))
     c5 = postcards(TB, wall=('basicdna', t1.strip()))
     c6 = faq(TB)
     pol = [b for b in info['blocks'] if b['type'] == 'list']

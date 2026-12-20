@@ -645,3 +645,35 @@ body.dir-e { background: var(--paper); font-family: var(--sans); }
 .e-card.t .src.raw img { display: block; height: 100%; width: auto; }
 .e-lb .disc { display: none; color: rgba(255, 255, 255, .8); font: 500 13px var(--sans); }
 .e-lb.raw .disc { display: inline; margin-left: 8px; }
+
+/* ───────── 第十五版：手機版 ───────── */
+/* 信任列的證書縮圖改成 button 後少了寬度，在手機把整欄撐到 388px，整頁變寬、底部購買列被推出畫面 */
+.e-trust .ev.certs button { display: block; flex: 0 0 44px; width: 44px; padding: 0; border: 1px solid var(--rule); background: #FFF; cursor: zoom-in; }
+.e-trust .ev.certs button img { display: block; width: 100%; aspect-ratio: 640 / 906; }
+.e-trust .cred li, .e-trust .cred li > * { min-width: 0; }
+.e-trust .ev { flex-wrap: wrap; }
+/* 章節末的補充區塊：桌機照舊（展開、標題不可點），手機收合 */
+details.e-solo > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: default; }
+details.e-solo > summary::-webkit-details-marker { display: none; }
+details.e-solo > summary > svg { display: none; }
+.e-mmore { display: none; }
+@media (max-width: 767px) {
+  details.e-solo { margin: 18px 0 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  details.e-solo > summary { padding: 14px 0; cursor: pointer; }
+  details.e-solo > summary h3 { margin: 0; font-size: 16px; }
+  details.e-solo > summary > svg { display: block; flex: none; width: 18px; height: 18px; color: var(--ink-3); transition: transform .25s; }
+  details.e-solo[open] > summary > svg { transform: rotate(180deg); }
+  details.e-solo[open] { padding-bottom: 14px; }
+  /* 方案對照、見證卡：改成左右滑 */
+  .e-compare { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; }
+  .e-compare > .e-col { flex: 0 0 80%; scroll-snap-align: start; }
+  .e-cards.t { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .e-cards.t .e-card, .e-cards.t .e-card.more { display: block; flex: 0 0 86%; scroll-snap-align: start; padding-right: 18px; }
+  .e-cards.t .e-card + .e-card { border-left: 1px solid var(--rule); padding-left: 18px; }
+  .e-tmore { display: none; }
+  /* 10 單元課綱：先列 4 個 */
+  .e-toc li.mf { display: none; }
+  .e-toc.all li.mf { display: list-item; }
+  .e-mmore { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 6px; padding: 12px; border: 1px dashed var(--line); background: transparent; color: var(--ink-3); font: 600 14px var(--sans); }
+  .e-mmore svg { width: 16px; height: 16px; }
+}
