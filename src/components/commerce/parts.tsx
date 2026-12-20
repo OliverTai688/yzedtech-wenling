@@ -141,7 +141,8 @@ const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
 export function Photo({ name, cls, alt, sizes }: { name: string; cls: 'd' | 'm'; alt: string; sizes: string }) {
   const [w, h] = imageSizes[name] ?? [800, 800];
   const { props } = getImageProps({ src: SRC(name), alt, width: w, height: h, sizes });
-  const media = cls === 'm' ? '(max-width: 767px)' : '(min-width: 768px)';
+  // 和 commerce.css 一致：1023px 以下顯示手機照（.e-photo.m）、隱藏桌機照（.e-photo.d）
+  const media = cls === 'm' ? '(max-width: 1023px)' : '(min-width: 1024px)';
   return (
     <figure className={`e-photo ${cls}`}>
       <picture>
