@@ -619,3 +619,22 @@ body.dir-e { background: var(--paper); font-family: var(--sans); }
 .e-mproof.pics small { display: inline-flex; align-items: center; gap: 5px; }
 .e-mproof.pics small svg { width: 14px; height: 14px; }
 .e-mproof.pics .go { width: 18px; height: 18px; color: var(--ink-3); }
+
+/* ───────── 第十二版：見證文字卡（逐字照三合一圖）＋三合一圖收在最後 ───────── */
+.e-cards.t { border-top: 1px solid var(--ink); }
+.e-cards.t .e-card.more { display: none; }
+.e-cards.t.all .e-card.more { display: block; }
+.e-card.t .hd { font: 600 19px/1.45 var(--serif); color: var(--ink); }
+.e-card.t figcaption { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.e-card.t .src { flex: none; width: 34px; height: 34px; padding: 8px; border: 1px solid var(--line); border-radius: 50%; background: #FFF; color: var(--gold-d, #9A7432); cursor: zoom-in; }
+.e-tmore { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 8px; padding: 12px; border: 1px dashed var(--line); background: transparent; color: var(--ink-3); font: 600 14px var(--sans); cursor: pointer; }
+.e-tmore svg { width: 16px; height: 16px; }
+.e-disc { margin: 18px 0 0; color: var(--ink-3); font: 500 13px var(--sans); }
+.e-wallbox { margin-top: 26px; border-top: 1px solid var(--line); }
+.e-wallbox summary { display: flex; align-items: center; gap: 8px; padding: 16px 0; list-style: none; cursor: pointer; color: var(--gold-d, #9A7432); font: 600 15px var(--sans); }
+.e-wallbox summary::-webkit-details-marker { display: none; }
+.e-wallbox summary svg { width: 18px; height: 18px; }
+.e-wallbox summary svg:last-child { margin-left: auto; color: var(--ink-3); transition: transform .25s; }
+.e-wallbox[open] summary svg:last-child { transform: rotate(180deg); }
+.e-wallbox .e-wall { margin-bottom: 0; }
+.e-wallbox .e-wall .ct { visibility: hidden; }

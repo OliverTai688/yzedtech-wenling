@@ -128,9 +128,24 @@ def proofwall(key, name):
     return f'<div class="e-wall{" few" if len(files) <= 2 else ""}" data-files=\'{json.dumps(files)}\'><ul>{items}</ul>{nav}</div>'
 
 
+TESTI = json.load(open('data/testimonials.json'))  # 第十二版：逐字抄自三合一圖，附風險分級（見檔內說明）
+DISC = '個人經驗分享，感受因人而異'  # 客戶交付說明指定的標示（客戶見證圖檔／說明.txt）
+SHOW = 3  # 先列幾則，其餘收在 +N
+
+
 def postcards(oid, title_part='見證', wall=None):
-    """第十一版：只留客戶的三合一圖（文案集的見證文字卡拿掉，避免同一章兩組見證）。"""
-    return f'<div id="proofs">{proofwall(*wall)}</div>'
+    """第十二版：文字給人讀，截圖當證據。
+    卡片只放第 1 級（感受、老師風格）的見證，逐字照三合一圖；每張卡的圖示按鈕在燈箱打開它所在的那張三合一圖。
+    第 2、3 級（關係變化、具體外在結果）不做成卡片，仍在三合一圖裡（最後的圖組），待客戶確認依據。"""
+    key, name = wall
+    items = [x for x in TESTI[key] if x['tier'] == 1]
+    cards = ''
+    for n, x in enumerate(items):
+        cards += (f'<figure class="e-card t{" more" if n >= SHOW else ""}"><div class="hd">{esc(x["head"])}</div><blockquote>{esc(x["quote"])}</blockquote>'
+                  f'<figcaption>{esc(x["sig"])}<button type="button" class="src" data-lb-set="v" data-lb="{x["img"] - 1}" aria-label="{esc(name)} {x["img"]}">{ic("image")}</button></figcaption></figure>')
+    more = f'<button type="button" class="e-tmore">+{len(items) - SHOW}{ic("chevron-down")}</button>' if len(items) > SHOW else ''
+    return (f'<div id="proofs"><div class="e-cards t">{cards}</div>{more}<p class="e-disc">{esc(DISC)}</p>'
+            f'<details class="e-wallbox"><summary>{ic("files")}{PROOF_IMG[key]}{ic("chevron-down")}</summary>{proofwall(key, name)}</details></div>')
 
 
 def faq(oid):
@@ -179,12 +194,10 @@ def lead_p(oid):
     return f'<section class="e-leadp"><p>{esc(OFF[oid]["lead"][1]["text"])}</p></section>'
 
 
-def miniproof(oid, title_part='見證', key=None):
-    """購買框：決定的地方指向見證。第十一版：見證只剩客戶的三合一圖，
-    所以這裡改成三合一圖的小縮圖（整張縮小、不裁切）＋見證章的原文章名＋張數，點了跳到見證章。"""
-    n = PROOF_IMG[key]
-    th = ''.join(f'<img src="assets/proof-{key}-{i:02d}-m.jpg" alt="">' for i in range(1, min(3, n) + 1))
-    return f'<a class="e-mproof pics" href="#proofs"><span class="th">{th}</span><span><b>{esc(sec(oid, title_part)["title"])}</b><small>{ic("files")}{n}</small></span><i class="go">{ic("chevron-down")}</i></a>'
+def miniproof(oid, title_part='見證', key=None, head=None):
+    """購買框：決定的地方放一則短見證（第 1 級，逐字照三合一圖的標題與署名），點了跳到見證章。"""
+    x = next(t for t in TESTI[key] if t['head'] == head)
+    return f'<a class="e-mproof" href="#proofs"><i>{ic("quote")}</i><span><b>{esc(x["head"])}</b><small>{esc(x["sig"])}</small></span></a>'
 
 def facts(items, icons):
     """購買框：進行方式等基本資訊，一直顯示（不再滑過才看得到）。"""
@@ -208,8 +221,9 @@ LB_JS = """
   let k = 0, SRC = SETS.t;
   if (new URLSearchParams(location.search).get('shots') === '0') document.documentElement.classList.add('noshots');
   const show = n => { k = (n + SRC.length) %% SRC.length; dlg.scrollTop = 0; img.src = 'assets/' + SRC[k]; no.textContent = (k + 1) + '／' + SRC.length; };
-  addEventListener('DOMContentLoaded', () => { const W = document.querySelector('.e-wall'); if (W && W.querySelector('.nav')) { const ul = W.querySelector('ul'), step = () => ul.querySelector('li').offsetWidth + 20; W.querySelector('.pv').onclick = () => ul.scrollBy({ left: -step(), behavior: 'smooth' }); W.querySelector('.nx').onclick = () => ul.scrollBy({ left: step(), behavior: 'smooth' }); } });
-  document.addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (b) { if (b.dataset.lbSet === 'v') SETS.v = JSON.parse(b.closest('.e-wall').dataset.files); SRC = SETS[b.dataset.lbSet || 't']; dlg.classList.toggle('tall', b.dataset.lbSet === 'v'); dlg.scrollTop = 0; img.alt = b.getAttribute('aria-label') || img.alt; show(+b.dataset.lb); dlg.showModal(); } });
+  addEventListener('DOMContentLoaded', () => { const tm = document.querySelector('.e-tmore'); if (tm) tm.onclick = () => { tm.previousElementSibling.classList.add('all'); tm.hidden = true; };
+  const W = document.querySelector('.e-wall'); if (W && W.querySelector('.nav')) { const ul = W.querySelector('ul'), step = () => ul.querySelector('li').offsetWidth + 20; W.querySelector('.pv').onclick = () => ul.scrollBy({ left: -step(), behavior: 'smooth' }); W.querySelector('.nx').onclick = () => ul.scrollBy({ left: step(), behavior: 'smooth' }); } });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (b) { if (b.dataset.lbSet === 'v') SETS.v = JSON.parse(document.querySelector('.e-wall').dataset.files); SRC = SETS[b.dataset.lbSet || 't']; dlg.classList.toggle('tall', b.dataset.lbSet === 'v'); dlg.scrollTop = 0; img.alt = b.getAttribute('aria-label') || img.alt; show(+b.dataset.lb); dlg.showModal(); } });
   dlg.querySelector('.prev').onclick = () => show(k - 1);
   dlg.querySelector('.next').onclick = () => show(k + 1);
   dlg.querySelector('.cls').onclick = () => dlg.close();
@@ -265,7 +279,7 @@ def e_service():
 <div class="e-total"><span class="now">{nt(tp)}</span><s class="was"></s><span class="sel">{esc(plans[dflt]['min'])}</span></div>
 <div class="e-ctas"><a class="btn btn-gold e-cta" data-track="outbound_booking">{esc(s['ctaText'])} ↗</a><a class="btn btn-silver">{esc(labels['lineLabel'])}</a></div>
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
-{miniproof(P1, key='soul-healing')}
+{miniproof(P1, key='soul-healing', head='你的希塔療癒很不一樣')}
 </aside>'''
     gal = cover(P1, PHOTO_S, 'p', THP_LABEL)
     secs = o['sections']
@@ -425,7 +439,7 @@ def e_course():
 <div class="e-ctas"><a class="btn btn-gold e-cta">{esc(tc['enrollLabel'])} ↗</a><a class="btn btn-silver" href="#ch8">{esc(trial_label)}</a></div>
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
 <ul class="e-chests">{chests}</ul>
-{miniproof(TB, key='basicdna')}
+{miniproof(TB, key='basicdna', head='理性、感性兼具的療癒師')}
 {facts(lead_items, ['map-pin', 'clock', 'award', 'infinity'])}
 </aside>'''
     gal = cover(TB, PHOTO_C, 't', tc['credential'])
