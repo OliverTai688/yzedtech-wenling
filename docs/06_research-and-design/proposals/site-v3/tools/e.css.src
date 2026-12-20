@@ -706,3 +706,18 @@ details.e-solo > summary > svg { display: none; }
 .btn-silver{background:transparent!important;border:1px solid rgba(21,21,21,.12)!important;color:rgba(21,21,21,.75)!important}
 .e-buy .btn-gold,.m-bar .btn-gold,.e-sbar .btn-gold{background:#9C6A22!important;color:#fff!important;border:1px solid #9C6A22!important}
 .e-buy .btn-gold:hover,.m-bar .btn-gold:hover,.e-sbar .btn-gold:hover{background:#8A5D1D!important}
+
+/* ───────── 第十八版：總覽卡片「適合對象」、手機收合標題（RES-007 §10.20） ───────── */
+.e-tile p.fit { flex: none; display: flex; gap: 8px; align-items: flex-start; margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; background: #F7F1E6; font: 500 14px/1.7 var(--sans); color: var(--ink-2); }
+.e-tile p.fit i { flex: none; width: 16px; height: 16px; margin-top: 3px; color: var(--gold-d); }
+.e-tile p.fit i svg { width: 16px; height: 16px; }
+@media (max-width: 767px) {
+  details.e-solo > summary { padding: 16px 0; }
+  details.e-solo > summary h3 { color: var(--ink) !important; letter-spacing: 0 !important; font-size: 17px !important; font-weight: 700 !important; }
+  /* 和 FAQ、冰山的收合一致：右側金色「＋」，展開後變「−」 */
+  details.e-solo > summary { position: relative; padding-right: 36px; }
+  details.e-solo > summary > svg { display: none !important; }
+  details.e-solo > summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-52%); font: 400 24px var(--sans); color: var(--gold); }
+  details.e-solo[open] > summary::after { content: "−"; }
+  .e-ice-t details[open] summary::after, .e-more details[open] summary::after, .e-tl details[open] summary::after { content: "−"; }
+}

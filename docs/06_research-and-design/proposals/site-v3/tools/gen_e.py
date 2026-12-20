@@ -554,15 +554,35 @@ def lead_quote(oid):
     return ''.join(out) if out and out[0].startswith('「') and out[-1].rstrip().endswith('」') else ''
 
 
+# 文案集沒有標價（或只寫「依當期梯次」）的服務：改用預約頁（Boostime 價目表，2026-12-20 讀取）的最低～最高價，待客戶確認。
+BOOKING_RANGE = {'spiritual-massage': 'NT$ 4,580', 'group-healing': 'NT$ 1,880 – 11,195', 'abundance-reiki': 'NT$ 1,680 – 11,195',
+                 'smoke-prayer': 'NT$ 1,680 – 5,200', 'five-elements-perfume': 'NT$ 2,680 – 12,680'}
+
+
+def fit_line(oid):
+    """各詳細頁「這項服務特別適合這樣的你：」清單的第一項（原文），放在總覽卡片上。"""
+    if oid not in OFF: return ''
+    for s in [{'blocks': OFF[oid].get('lead', [])}] + OFF[oid]['sections']:
+        bl = s['blocks']
+        for i, b in enumerate(bl):
+            if b['type'] == 'p' and ('適合' in b['text'] or '專為' in b['text']) and b['text'].rstrip().endswith('：'):
+                nx = next((x for x in bl[i + 1:] if x['type'] == 'list'), None)
+                if nx: return nx['items'][0]
+    return ''
+
+
 def tile(oid, n, cta, cta_label, info_label, hov=False, code=None, soon=None):
     t1, _, t2 = OFF[oid]['title'].partition('｜') if oid in OFF else (oid, '', '')
     pr = (price_range(oid, first_only=oid not in blurbs)) if oid in OFF else ''
+    if oid in BOOKING_RANGE and not pr.startswith('NT$'): pr = BOOKING_RANGE[oid]
+    fit = fit_line(oid)
+    fit = f'<p class="fit"><i>{ic("user-round")}</i>{esc(fit)}</p>' if fit else ''
     pn = plan_names(oid) if oid in OFF else []
     peek = '<ul class="peek">' + ''.join(f'<li>{esc(x)}</li>' for x in pn) + '</ul>' if pn else ''
     blurb = blurbs.get(oid) or D['courseBlurbs'].get(oid, '')
     act = f'<a class="btn btn-gold sm">{esc(cta_label)} ↗</a><a class="d-link">{esc(info_label)} →</a>' if not soon else f'<span class="o-soon">{esc(soon[0])}</span><a class="d-link">{esc(soon[1])} ↗</a>'
     return f'''<li class="e-tile nocover{' hov' if hov else ''}" data-id="{oid}"><i class="rule"></i>
-<div class="bd"><b>{esc(t1.strip())}</b><small>{esc(t2.strip())}</small><p>{esc(blurb)}</p><div class="pr">{esc(pr)}</div><div class="act">{act}</div></div></li>'''
+<div class="bd"><b>{esc(t1.strip())}</b><small>{esc(t2.strip())}</small><p>{esc(blurb)}</p>{fit}<div class="pr">{esc(pr)}</div><div class="act">{act}</div></div></li>'''
 
 
 def e_services():
