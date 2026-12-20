@@ -684,8 +684,10 @@ const WAYBACK = 'https://web.archive.org/web/20250518033113/';
 const GOOD_WOMAN_S1 = 'https://player.soundon.fm/p/6362197d-09d1-4b49-82cd-07100717bd33/episodes/';
 const MARIE_CLAIRE = 'https://player.soundon.fm/p/10d7b46c-1a7b-4979-8421-6e3039e8c9c5/episodes/';
 // 站內播放用的音檔（2026-12-20 取自節目 RSS）：美麗佳人取自 SoundOn 的 RSS enclosure；
+// 好女人的情場攻略 2022 S3／2024 S5 取自 open.firstory.me 各集頁面的音檔；
 // 談芯時刻 Ep.246 取自 open.firstory.me 上同一集的頁面（原網域 chuchu.firstory.io 已失效，Firstory 本站仍在）。
 const MARIE_CLAIRE_AUDIO = 'https://rss.soundon.fm/rssf/10d7b46c-1a7b-4979-8421-6e3039e8c9c5/feedurl/';
+const GOOD_WOMAN_S1_AUDIO = 'https://rss.soundon.fm/rssf/6362197d-09d1-4b49-82cd-07100717bd33/feedurl/';
 const HAPPINESS_APPLE =
   'https://podcasts.apple.com/tw/podcast/%E5%B0%8F%E7%B4%80%E8%80%81%E5%B8%AB%E7%9A%84%E5%B9%B8%E7%A6%8F%E5%AD%B8/id1524242943?i=';
 
@@ -697,8 +699,8 @@ export const mediaShows: MediaShow[] = [
     summary: '多集專訪，分享希塔療癒與失戀急診等主題',
     episodes: [
       { title: 'S2EP29＃情慾瑪麗｜失戀急診:希塔療癒Ft.療癒師文齡 (上)', href: `${MARIE_CLAIRE}65751f59-2024-41a0-b890-335b2f0780d3`, audio: `${MARIE_CLAIRE_AUDIO}65751f59-2024-41a0-b890-335b2f0780d3/rssFileVip.mp3` },
-      { title: 'S2EP35＃情慾瑪麗｜怦然心動的人生整理魔法:希塔療癒 Ft.療癒師文齡(中)', href: `${MARIE_CLAIRE}78189391-fc1e-409f-807f-b01ca6cd9f2d` },
-      { title: 'S2EP41＃情慾瑪麗｜就是那個光?!希塔療癒免費體驗來了! Ft.幸運療癒師文齡(下)', href: `${MARIE_CLAIRE}9a4466ab-0dc5-43b6-accb-d7893cd35906` },
+      { title: 'S2EP35＃情慾瑪麗｜怦然心動的人生整理魔法:希塔療癒 Ft.療癒師文齡(中)', href: `${MARIE_CLAIRE}78189391-fc1e-409f-807f-b01ca6cd9f2d`, audio: `${MARIE_CLAIRE_AUDIO}78189391-fc1e-409f-807f-b01ca6cd9f2d/rssFileVip.mp3` },
+      { title: 'S2EP41＃情慾瑪麗｜就是那個光?!希塔療癒免費體驗來了! Ft.幸運療癒師文齡(下)', href: `${MARIE_CLAIRE}9a4466ab-0dc5-43b6-accb-d7893cd35906`, audio: `${MARIE_CLAIRE_AUDIO}9a4466ab-0dc5-43b6-accb-d7893cd35906/rssFileVip.mp3` },
       { title: 'S9EP7#情慾瑪麗|練愛大確幸-療癒師手把手帶你成為最好的自己並找到真愛', href: 'https://open.spotify.com/episode/0qA1IYCIPNWwo6ZGUh2bAa?si=sbFnXu3wSAmH1QFEPlafEw', featured: true },
     ],
   },
@@ -708,20 +710,20 @@ export const mediaShows: MediaShow[] = [
     kind: 'podcast',
     summary: '長期合作來賓，2022 年收聽數冠軍、2024 年前十名',
     episodes: [
-      { group: '2020 S1', title: 'ep95設好日期脫單術', href: `${GOOD_WOMAN_S1}c0f3494c-b283-4c9a-b44e-14955deb0a6f` },
-      { group: '2020 S1', title: 'ep96清理過去，迎接美好愛情', href: `${GOOD_WOMAN_S1}408ef22a-dce0-43ce-8fec-4077be82d06c` },
-      { group: '2020 S1', title: 'ep97愛情也需要設定目標', href: `${GOOD_WOMAN_S1}f385a9c6-d6ee-4d3a-ba31-b14e956c753f` },
-      { group: '2020 S1', title: 'ep98開啟百人約會計劃', href: `${GOOD_WOMAN_S1}cc451cc7-020e-42f2-ace0-e116233315d6` },
-      { group: '2020 S1', title: 'ep99七週遇見對的人讀書會', href: `${GOOD_WOMAN_S1}f7a796df-c7b0-4505-b23a-246af8aa28ad` },
-      { group: '2022 S3', title: 'Ep.099｜失戀急救箱：加速放下前任的五個療癒方法！', href: 'https://open.firstory.me/story/cl4l13gnv017h01ygfl3r13t9' },
-      { group: '2022 S3', title: 'Ep.100｜醒醒吧！你總是在愛情裡鬼打牆？這集請務必服用！', href: 'https://open.firstory.me/story/cl4nviaac007d01zteuj47jnl' },
-      { group: '2022 S3', title: 'Ep.101｜你知道嗎？有形無形的「約定」正阻礙你遇到理想型？', href: 'https://open.firstory.me/story/cl4pg3yez001001wa9q14ezlp' },
-      { group: '2022 S3', title: 'Ep.102｜你的擇偶條件是什麼? 你是嚮往愛情，還是愛上對方?', href: 'https://open.firstory.me/story/cl4qqoi9800ni01zy6o8lhtc7' },
-      { group: '2022 S3', title: 'Ep.103｜情侶相處溝通的10個超棒秘訣，不藏私一次全告訴你！', href: 'https://open.firstory.me/story/cl4vg6oez001d01t99rpi2bwd', note: '2022年收聽冠軍單集', featured: true },
-      { group: '2024 S5', title: 'Ep.005｜【鏡子練習】用肯定句創造理想人生', href: 'https://open.firstory.me/story/clr4bn1gi030i01tzcvvsboco' },
-      { group: '2024 S5', title: 'Ep.006｜七週遇見對的人 【理想伴侶訂單】秘技來了', href: 'https://open.firstory.me/story/clr4bnw3103kw01wv9xdkcala' },
-      { group: '2024 S5', title: 'Ep.007｜【靈魂伴侶】真的存在嗎？什麼是【雙生火焰】?', href: 'https://open.firstory.me/story/clr759oav00x301w1dlypg1w1' },
-      { group: '2024 S5', title: 'Ep.008｜【分手失戀】挽回感情的復合攻略是?', href: 'https://open.firstory.me/story/clr75al6200zp01x3evigd7h9' },
+      { group: '2020 S1', title: 'ep95設好日期脫單術', href: `${GOOD_WOMAN_S1}c0f3494c-b283-4c9a-b44e-14955deb0a6f`, audio: `${GOOD_WOMAN_S1_AUDIO}c0f3494c-b283-4c9a-b44e-14955deb0a6f/rssFileVip.mp3` },
+      { group: '2020 S1', title: 'ep96清理過去，迎接美好愛情', href: `${GOOD_WOMAN_S1}408ef22a-dce0-43ce-8fec-4077be82d06c`, audio: `${GOOD_WOMAN_S1_AUDIO}408ef22a-dce0-43ce-8fec-4077be82d06c/rssFileVip.mp3` },
+      { group: '2020 S1', title: 'ep97愛情也需要設定目標', href: `${GOOD_WOMAN_S1}f385a9c6-d6ee-4d3a-ba31-b14e956c753f`, audio: `${GOOD_WOMAN_S1_AUDIO}f385a9c6-d6ee-4d3a-ba31-b14e956c753f/rssFileVip.mp3` },
+      { group: '2020 S1', title: 'ep98開啟百人約會計劃', href: `${GOOD_WOMAN_S1}cc451cc7-020e-42f2-ace0-e116233315d6`, audio: `${GOOD_WOMAN_S1_AUDIO}cc451cc7-020e-42f2-ace0-e116233315d6/rssFileVip.mp3` },
+      { group: '2020 S1', title: 'ep99七週遇見對的人讀書會', href: `${GOOD_WOMAN_S1}f7a796df-c7b0-4505-b23a-246af8aa28ad`, audio: `${GOOD_WOMAN_S1_AUDIO}f7a796df-c7b0-4505-b23a-246af8aa28ad/rssFileVip.mp3` },
+      { group: '2022 S3', title: 'Ep.099｜失戀急救箱：加速放下前任的五個療癒方法！', href: 'https://open.firstory.me/story/cl4l13gnv017h01ygfl3r13t9', audio: 'https://d3mww1g1pfq2pt.cloudfront.net/Record/cl276kg1u16ec01w61gqefnsz/cl4l13gnv017i01yg2b4p9vrj.mp3' },
+      { group: '2022 S3', title: 'Ep.100｜醒醒吧！你總是在愛情裡鬼打牆？這集請務必服用！', href: 'https://open.firstory.me/story/cl4nviaac007d01zteuj47jnl', audio: 'https://d3mww1g1pfq2pt.cloudfront.net/Record/cl276kg1u16ec01w61gqefnsz/cl4nviaac007e01zt2nvr3j9s.mp3' },
+      { group: '2022 S3', title: 'Ep.101｜你知道嗎？有形無形的「約定」正阻礙你遇到理想型？', href: 'https://open.firstory.me/story/cl4pg3yez001001wa9q14ezlp', audio: 'https://d3mww1g1pfq2pt.cloudfront.net/Record/cl276kg1u16ec01w61gqefnsz/cl4pg3yf0001101wa8klfff5a.mp3' },
+      { group: '2022 S3', title: 'Ep.102｜你的擇偶條件是什麼? 你是嚮往愛情，還是愛上對方?', href: 'https://open.firstory.me/story/cl4qqoi9800ni01zy6o8lhtc7', audio: 'https://d3mww1g1pfq2pt.cloudfront.net/Record/cl276kg1u16ec01w61gqefnsz/cl4qqoi9900nj01zycj7w70be.mp3' },
+      { group: '2022 S3', title: 'Ep.103｜情侶相處溝通的10個超棒秘訣，不藏私一次全告訴你！', href: 'https://open.firstory.me/story/cl4vg6oez001d01t99rpi2bwd', audio: 'https://d3mww1g1pfq2pt.cloudfront.net/Record/cl276kg1u16ec01w61gqefnsz/cl4vg6oez001e01t9bjpk3xje.mp3', note: '2022年收聽冠軍單集', featured: true },
+      { group: '2024 S5', title: 'Ep.005｜【鏡子練習】用肯定句創造理想人生', href: 'https://open.firstory.me/story/clr4bn1gi030i01tzcvvsboco', audio: 'https://d3mww1g1pfq2pt.cloudfront.net/Record/cl276kg1u16ec01w61gqefnsz/clr4bn1gj030j01tz143j7ao8.mp3' },
+      { group: '2024 S5', title: 'Ep.006｜七週遇見對的人 【理想伴侶訂單】秘技來了', href: 'https://open.firstory.me/story/clr4bnw3103kw01wv9xdkcala', audio: 'https://d3mww1g1pfq2pt.cloudfront.net/Record/cl276kg1u16ec01w61gqefnsz/clr4bnw3103kx01wvboxbeyt1.mp3' },
+      { group: '2024 S5', title: 'Ep.007｜【靈魂伴侶】真的存在嗎？什麼是【雙生火焰】?', href: 'https://open.firstory.me/story/clr759oav00x301w1dlypg1w1', audio: 'https://d3mww1g1pfq2pt.cloudfront.net/Record/cl276kg1u16ec01w61gqefnsz/clr759oaw00x401w13leogw3k.mp3' },
+      { group: '2024 S5', title: 'Ep.008｜【分手失戀】挽回感情的復合攻略是?', href: 'https://open.firstory.me/story/clr75al6200zp01x3evigd7h9', audio: 'https://d3mww1g1pfq2pt.cloudfront.net/Record/cl276kg1u16ec01w61gqefnsz/clr75al6200zq01x316taemtr.mp3' },
     ],
   },
   {

@@ -11,7 +11,8 @@ export type TrackEvent =
   | 'booking_click'
   | 'community_click'
   | 'sticky_click'
-  | 'cta_click';
+  | 'cta_click'
+  | 'podcast_play';
 
 type TrackProps = Record<string, string | number | boolean | null>;
 
