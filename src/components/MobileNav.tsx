@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import WingsMark from './brand/WingsMark';
+import KeilaLogo from './brand/KeilaLogo';
 import { primaryNavigation, siteLinks, uiLabels } from '../data';
 
 // 手機／平板導覽：與 DesktopNav 共用同一份 primaryNavigation，用 Sheet 抽屜呈現。
@@ -57,7 +57,7 @@ export default function MobileNav() {
         <SheetHeader className="border-b border-border">
           <SheetTitle className="font-serif text-lg text-card-foreground">
             <Link href="/" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center gap-2.5">
-              <WingsMark className="h-7 w-auto" />
+              <KeilaLogo className="h-10 w-auto" />
               <span>豐盛之翼學苑</span>
             </Link>
           </SheetTitle>

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
-import WingsMark from '../brand/WingsMark';
+import KeilaLogo from '../brand/KeilaLogo';
 import LogoutButton from './LogoutButton';
 
 // 後台外框：品牌、導覽（文章、查看前台）、登出。
@@ -11,7 +11,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link href="/admin/blog" className="flex min-h-11 items-center gap-2">
-            <WingsMark className="h-7 w-auto" />
+            <KeilaLogo className="h-9 w-auto" />
             <span className="font-serif text-base font-bold text-card-foreground">學苑後台</span>
           </Link>
           <nav className="flex items-center gap-1 text-sm sm:gap-3">

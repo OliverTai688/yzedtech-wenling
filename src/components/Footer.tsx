@@ -1,6 +1,6 @@
 import { MessageCircle, Mail, MessageSquare, Users, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
-import WingsMark from './brand/WingsMark';
+import KeilaLogo from './brand/KeilaLogo';
 import { footerContent, footerNavigation, siteLinks } from '../data';
 
 // 頁尾（2026-10-06 精簡）：內容仍是文案集「網站下方區塊調整」的全部項目（PRD-003 §4.13），
@@ -28,7 +28,7 @@ export default function Footer() {
           {/* 品牌 */}
           <div>
             <Link href="/" className="inline-flex min-h-10 items-center gap-2.5">
-              <WingsMark className="h-7 w-auto" />
+              <KeilaLogo className="h-12 w-auto" />
               <span className="font-serif text-lg font-bold tracking-wide text-card-foreground">豐盛之翼學苑</span>
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed">{footerContent.tagline}</p>

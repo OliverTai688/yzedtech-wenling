@@ -72,8 +72,10 @@ src/
 │   ├── stage/                # 首頁的故事舞台：HomeStage、各張 slide、StageSheet、stage*.css、timelines/（GSAP）
 │   ├── offering/             # 服務與課程詳細頁：OfferingDetail、ContentBlocks
 │   ├── motion/               # Reveal、CountUp、MotionProvider、useScrolled
-│   └── brand/                # WingsCompass、WingsMark（替代圖形，正式 Logo 到位後替換）；
-│                             #   emblemData.ts 由 `node scripts/emblem/build-react.mjs` 產生
+│   └── brand/                # KeilaLogo（正式 Logo）、SiteLoader（首次載入動畫，PRD-007）；
+│                             #   WingsCompass、WingsMark（金翼羅盤，首頁舞台與裝飾用）；
+│                             #   emblemData.ts 由 `node scripts/emblem/build-react.mjs` 產生；
+│                             #   keilaLogoData.ts 由 `node scripts/logo/build-keila.mjs` 產生
 ├── content/                  # 由文案集產生或整理的內容：offerings.ts、pages.ts、stages.ts
 ├── data.ts                   # 全站靜態內容與 siteLinks
 └── types.ts
@@ -84,7 +86,8 @@ lib/                          # utils、track（量測出口）、need（記住�
 middleware.ts                 # 擋未登入的 /admin 與 /api/admin
 scripts/                      # docx-to-copy-deck.py、build-offering-content.py、content-check.sh
 │                             # emblem/：金翼羅盤的幾何模組與四張 SVG 的產生腳本（規範見 proposals/emblem/BRIEF.md）
-public/brand/                 # 金翼羅盤 SVG：emblem-open／folded／exploded／mark（由 scripts/emblem 產生，不要手改）
+public/brand/                 # keila-logo.svg（正式 Logo，由 scripts/logo/build-keila.mjs 產生）；
+│                             #   金翼羅盤 SVG：emblem-open／folded／exploded／mark（由 scripts/emblem 產生）；都不要手改
 docs/                         # 專案文件庫（見第 6 節）
 ```
 
