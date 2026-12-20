@@ -100,7 +100,7 @@ export default function ServiceCommerce({ id }: { id: string }) {
             <div key={p.k} className={`e-col${n === dflt ? ' hot' : ''}`}>
               {p.badge ? <em>{p.badge}</em> : <em className="ghost">.</em>}
               <small>{p.k}</small>
-              <h4>{p.nm}</h4>
+              <h3>{p.nm}</h3>
               <div className="big">
                 {num}
                 <span>{unit}</span>
@@ -179,7 +179,7 @@ export default function ServiceCommerce({ id }: { id: string }) {
           </div>
           <i className="e-progress" />
         </div>
-        <main data-line-text={t1}>
+        <div data-line-text={t1}>
           <nav className="e-crumb rel">
             <Link href="/services">{labels.serviceBack}</Link> / <Link href="/services">{type?.label}</Link> / <span>{t1}</span>
           </nav>
@@ -227,7 +227,7 @@ export default function ServiceCommerce({ id }: { id: string }) {
             <BookLink href={s.ctaLink} label={s.ctaText} from="end" className="btn btn-gold e-cta" />
             <Route sentence={endNote} />
           </section>
-        </main>
+        </div>
         <div className="m-bar">
           <span>
             <Sel as="small" />

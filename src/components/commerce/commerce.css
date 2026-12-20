@@ -160,7 +160,7 @@
 .dir-e .e-col em { font: 600 11px var(--sans); font-style: normal; align-self: flex-start; background: var(--gold-l); border-radius: 999px; padding: 2px 9px; margin-bottom: 8px; }
 .dir-e .e-col em.ghost { visibility: hidden; }
 .dir-e .e-col small { font: 600 12px var(--sans); color: var(--ink-3); letter-spacing: .1em; }
-.dir-e .e-col h4 { font: 700 20px var(--serif); margin: 2px 0 10px; }
+.dir-e .e-col h3 { font: 700 20px var(--serif); margin: 2px 0 10px; }
 .dir-e .e-col .big { font: 900 54px/1 var(--serif); color: var(--gold); }
 .dir-e .e-col .big span { font: 500 15px var(--sans); color: var(--ink-3); margin-left: 4px; }
 .dir-e .e-col .pr { font: 700 20px var(--serif); margin: 8px 0; }
@@ -454,7 +454,7 @@
 .dir-e .e-pic .ph { aspect-ratio: 4 / 5; }
 .dir-e .e-col .big, .dir-e .e-theta .hz b { font-family: var(--sans); font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
 .dir-e .e-col .big span { color: var(--ink-3); }
-.dir-e .e-col h4, .dir-e .e-col .pr { font-family: var(--sans); }
+.dir-e .e-col h3, .dir-e .e-col .pr { font-family: var(--sans); }
 .dir-e .e-col.hot { border-top-color: var(--gold); }
 .dir-e .e-compare { border-top-color: var(--ink); }
 .dir-e .e-col em { background: var(--ink); color: #fff; }
@@ -833,3 +833,5 @@
 @media (max-width: 767px) { body:has(.dir-e .m-bar) #floating-widgets { display: none; } }
 /* 手機形象照在 .e-pdp（flex column、align-items:start）裡：圖片載入前寬度為 0、高度也為 0，載入後撐開 195px 造成版面位移（CLS 0.158）。拉滿寬度讓 aspect-ratio 先佔好位置（ACC-009） */
 @media (max-width: 1023px) { .dir-e .e-pdp > .e-photo.m { align-self: stretch; } }
+/* 方案名稱改成 h3（標題層級不跳號，ACC-009）：蓋過章節的 .e-ch h3，維持原本 h4 的外觀 */
+.dir-e .e-ch .e-col h3 { font: 700 20px var(--sans); letter-spacing: normal; line-height: normal; color: var(--ink); margin: 2px 0 10px; }

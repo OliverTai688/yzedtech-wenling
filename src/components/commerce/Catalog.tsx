@@ -116,7 +116,7 @@ export function ServicesCatalog() {
   const chips = needEntries.filter((x) => x.shortLabel !== '新手');
   return (
     <CommerceShell page="services">
-      <main>
+      <div>
         <header className="e-intro rel">
           <div className="eyebrow">{oc.allLabel}</div>
           <h1>{oc.title}</h1>
@@ -140,7 +140,7 @@ export function ServicesCatalog() {
           </section>
         ))}
         <div style={{ height: 80 }} />
-      </main>
+      </div>
     </CommerceShell>
   );
 }
@@ -155,7 +155,7 @@ export function TrainingCatalog() {
   const [a1, a2] = healerCertificationAddOn.name.split('｜');
   return (
     <CommerceShell page="training">
-      <main>
+      <div>
         <header className="e-intro rel">
           <div className="eyebrow">{tc.title}</div>
           <h1>{tc.heading}</h1>
@@ -249,7 +249,7 @@ export function TrainingCatalog() {
           </ul>
         </section>
         <div style={{ height: 80 }} />
-      </main>
+      </div>
     </CommerceShell>
   );
 }

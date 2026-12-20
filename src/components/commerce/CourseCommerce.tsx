@@ -222,7 +222,7 @@ export default function CourseCommerce({ id }: { id: string }) {
           </div>
           <i className="e-progress" />
         </div>
-        <main data-line-text={t1}>
+        <div data-line-text={t1}>
           <nav className="e-crumb rel">
             <Link href="/training">{labels.courseBack}</Link> / <Link href="/training">{tc.thetaTrack}</Link> / <span>{course.level}</span>
           </nav>
@@ -283,7 +283,7 @@ export default function CourseCommerce({ id }: { id: string }) {
             <BookLink href={href} label={tc.enrollLabel} from="end" className="btn btn-gold e-cta" />
             <Route sentence={endNote} />
           </section>
-        </main>
+        </div>
         <div className="m-bar">
           <span>
             <Sel as="small" />
