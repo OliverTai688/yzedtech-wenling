@@ -229,3 +229,28 @@ E 的解讀：詳細頁的上半部是經典商品頁（左圖、右購買框）
 - 桌機量測不變：服務頁第一個價格 0.48 屏、預約按鈕 0.88 屏；課程頁 0.42／0.89 屏。
 - 未使用：《練愛大確幸》封面與外拍（不確定是哪一項作品，待客戶說明）、其他證書（北科大與健行科大講師聘書、台大畢業證書、希塔療癒師 14 份等）、合作夥伴照、Logo。
 - 截圖：`screens/e5-*.jpg`。
+
+### 10.6 第六版：照片、證書、見證（2026-12-20）
+
+使用者看過第五版後決定：不用引言；證書要放大、畫質要清楚；客戶見證很重要；照片用看得到銅杯的煙供照片（形象照裡手持的是煙供器具，第五版評論誤認為魔杖，已更正）。
+
+| 項目 | 第五版 | 第六版 |
+| --- | --- | --- |
+| 第一屏左側 | 橫幅形象照＋引言＋引言後一段＋Podcast | 4:5 煙供形象照與希塔導師證書並排＋引言後一段＋Podcast；不放引言 |
+| 形象照 | 服務 0E8A9194、課程 0E8A9181（只看得到長柄） | 桌機：服務 0E8A9194、課程 0E8A9190，裁 4:5，都看得到銅杯。手機最上方：0E8A9194、0E8A9193 橫幅 |
+| 證書 | 640px 縮圖，信任列 44px 寬、購買框 26px 寬，看不清楚 | 由 PDF 重新轉成 1400px（點開看）與 600px（顯示用）；第一屏直接看得到姓名 WEN-LING LIANG 與 THInK；點開是燈箱，5 份可左右切換；購買框那張 26px 的拿掉 |
+| 客戶見證 | 只有文字 | 每張見證卡上方加「LINE 截圖（去識別化）」的位置，待客戶提供 |
+
+證書移進第一屏，就是第五版評論說的「信任列在第一屏之外」的解法：調查到的建議多半是把少數、相關的信任證明放在行動按鈕附近、第一屏內，而且不要多（[Crazy Egg](https://www.crazyegg.com/blog/trust-badges/)、[Omniconvert](https://www.omniconvert.com/what-is/trust-badge/)）。
+
+**見證截圖的做法（給客戶的清單）**
+
+- 用真實個案的 LINE 對話或回饋截圖，遮掉頭像、名字與可辨識的細節，並取得當事人同意。
+- 公平會的薦證廣告規範要求見證反映真實使用經驗；宣稱特定效果要有依據，不能只靠「個人感受」免責（[legis-pedia 整理](https://www.legis-pedia.com/article/643/pdf)、[INSIDE](https://www.inside.com.tw/article/4789-advertisement_on_line)）。現有見證文案裡有「隔天業績破紀錄，三天後收到升遷通知」這類具體效果，上線前建議請客戶確認有對應的真實個案與當事人同意。
+- 比起匿名文字，看得出是真人、內容具體的見證比較有說服力；見證放在哪裡也有影響（[Testimonial.to](https://testimonial.to/resources/which-testimonial-format-converts-best)、[CXL](https://cxl.com/blog/how-why-you-should-invest-in-getting-good-testimonials-w-examples/)）。
+
+**證書的可查證性**：ThetaHealing 官網有「Find a ThetaHealer」，公開個人檔案的認證療癒師與導師會列在裡面（[ThetaHealing 說明](https://intercom.help/thetahealing/en/articles/6350676-your-thetahealing-public-profile-account)）。如果老師的檔案是公開的，可以在證書旁連過去讓訪客自己查，待客戶確認。
+
+**量測（第六版）**：服務頁第一個價格 0.48 屏、預約按鈕 0.88 屏；課程頁 0.41／0.88 屏（桌機）。手機第一個價格：服務 0.77 屏、課程 0.66 屏。截圖：`screens/e6-*.jpg`。
+
+**仍待客戶**：客戶見證截圖（資料夾是空的）、經歷照片（空的）、老師在 ThetaHealing 官網的公開檔案連結、《練愛大確幸》是哪一項作品。
