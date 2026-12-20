@@ -21,6 +21,7 @@
 | PRD-003 | [第二次修改——學苑品牌主體、需求分流首頁與資訊架構重整](../01_product-requirements/PRD-003_second-revision-academy-ia-restructure.md) | Ready for Implementation | v1.1：品牌主體為「豐盛之翼學苑」、首頁改需求分流 10 段、導覽採方案 C（5 項＋LINE／商城按鈕）、CTA 分流規則、三層動效；分 A–E 五階段（文案對齊 → UIUX 研究 → 缺口建議書 → 實作 → 轉化驗證） |
 | PRD-004 | [故事型互動網站（主題「改變地圖」）](../01_product-requirements/PRD-004_story-driven-interactive-site.md) | 草案，已依指示開工 | 首頁五章、敘事元件、深入 CTA（記住選擇、會變的固定列、LINE 帶話）、量測事件；硬性限制：文案只用 docx、路由不變 |
 | PRD-005 | [部落格後台（CRUD、圖文編輯器、MongoDB 儲存）](../01_product-requirements/PRD-005_blog-admin-cms-mongodb.md) | Ready for Implementation | `/admin` 後台登入與文章 CRUD、Tiptap 編輯器（圖片上傳、YouTube）、v1.1 圖片經 API 壓縮成 ≤ 1 MB 的 WebP 後存 MongoDB（GridFS）、新增 `/blog/[slug]`（PRD-004「路由不變」的明確例外） |
+| PRD-006 | [提案 E 兩頁試行（經典商品頁 × 長篇閱讀）](../01_product-requirements/PRD-006_proposal-e-trial-pages.md) | Ready for Implementation | 心靈引渡人、希塔基礎 DNA、服務總覽、課程總覽改用設計稿第十八版；9 個目標（G1–G9）與評估框架；上線前客戶確認 8 項 |
 | PRD-007 | [換上正式 Logo，加入首次載入的 Logo 動畫](../01_product-requirements/PRD-007_official-logo-and-loading-animation.md) | Ready for Implementation | 客戶提供的「Keila HEALING」Logo 換掉頁首、頁尾、手機選單、後台的金翼小標誌；首次載入播約 1.35 秒的純 CSS Logo 動畫（同分頁只播一次、減少動態效果不顯示） |
 
 ## 02_architecture-and-rules
@@ -50,6 +51,7 @@
 | PLN-006 | [其他分頁的提案與優化](../04_execution-plans/PLN-006_inner-pages-proposal-and-optimisation.md) | Done（待驗收） | 目標與完成定義；批次 P0–P6 的追蹤表；每頁一個 HTML 提案再實作，最後交付體驗評估 RPT-002 與驗收 ACC-006 |
 | PLN-007 | [部落格後台實作計畫](../04_execution-plans/PLN-007_blog-admin-cms-plan.md) | Done（待驗收） | 技術選擇（Tiptap、mongodb 驅動、GridFS、簽章 cookie）、批次 A–F、檔案位置、環境變數、風險 |
 | PLN-008 | [三修：依確認稿 v5 附件完成最後一輪文案替換](../04_execution-plans/PLN-008_third-revision-final-copy.md) | Done（待驗收） | 紅字／刪除線處理、六個批次、未處理項目與原因、風險 |
+| PLN-009 | [提案 E（經典商品頁 × 長篇閱讀）開發文件與開工評估](../04_execution-plans/PLN-009_proposal-e-commerce-detail-pages.md) | In Progress（兩頁試行已實作，見 PRD-006、ACC-009） | 與現行詳細頁的差異、資料模型（購買、信任證據、見證分級）、元件、批次 A–H、待客戶項目（上線前 6 項）、風險；結論：值得開始，但只做兩頁試行，附開工條件與停損點 |
 | PLN-010 | [換上正式 Logo 與首次載入動畫](../04_execution-plans/PLN-010_official-logo-and-loading-animation.md) | Done（待驗收） | Logo 原檔清理（白橢圓改遮罩、裁切）、五個 Logo 位置、載入動畫做法與風險 |
 
 ## 05_audits-and-reports
@@ -70,6 +72,8 @@
 | RES-003 | [3D 動畫素材與轉化數據研究](../06_research-and-design/RES-003_3d-motion-assets-and-conversion-evidence.md) | Active | 各做法對轉化的證據強度（速度、固定 CTA、動畫、3D）、8 種 3D／動畫素材方案的授權與取捨、落到設計的 7 項決定、來源清單 |
 | RES-004 | [故事型互動網站研究：主題、深入 CTA、漸進元件與視覺素材](../06_research-and-design/RES-004_story-driven-interaction-and-cta-depth-research.md) | Draft | 三個主題候選（建議「改變地圖」）、敘事捲動的易用性證據與規則、六階承諾階梯、量測工具比較、法規邊界、素材缺口 G12–G22 與文案缺口 T10–T14、元件清單、十個研究方向與來源 |
 | RES-005 | [互動敘事網站的設計原則與首頁分鏡（第二版）](../06_research-and-design/RES-005_interactive-storytelling-principles-and-home-storyboard.md) | Active | 動畫分鏡與捲動敘事的原則（含來源）、十二條設計規則、首頁七張 slide 的拍點、文字與主角的預算、Next.js 實作規格 |
+| RES-006 | [整站三介面提案 v3／v3.1：文字減量與流暢瀏覽](../06_research-and-design/RES-006_site-v3-three-directions.md) | Draft | v3：28 頁盤點、17 個參考網站、三方向 A／B／C 與評分；v3.1：依回饋「偏向 nested-card」整合成 D（總覽頁體驗互動＋長文頁 Medium 式閱讀，無巢狀卡片）、Before／D 量測、GSAP 規格、素材；最終版：選定 D、首頁不動，補服務與課程總覽頁，docx「官網介面提案_最終版」；設計稿與 docx 在 `proposals/site-v3/` |
+| RES-007 | [介面提案 E：經典商品頁 × 長篇閱讀（轉換優先）](../06_research-and-design/RES-007_storybook-commerce-proposal.md) | Draft | 詳細頁上半部改成經典商品頁（購買框：方案、次數／人數、金額、立即預約），往下捲是長篇閱讀章節（第三版：專業商業品牌風、圖文並排、閱讀節奏動畫）；預約頁（Boostime）盤點與套票、合報價上官網；Before／D／E 轉換量測；docx「官網介面提案_E_故事書商品頁」；設計稿在 `proposals/site-v3/e-*`；第十五版加上手機版；開發文件見 PLN-009 |
 
 ## 07_acceptance-and-qa
 
@@ -83,6 +87,7 @@
 | ACC-006 | [其他分頁（第二輪）驗收報告](../07_acceptance-and-qa/ACC-006_inner-pages-acceptance.md) | Active（待人工驗收） | 12 種分頁的實測結果、逐頁驗收清單、實機清單、10 項待使用者決定的事、已知不足 |
 | ACC-007 | [部落格後台驗收](../07_acceptance-and-qa/ACC-007_blog-admin-cms-acceptance.md) | Active（待人工驗收） | 登入權限、CRUD、內容清理、圖片上傳與縮圖、前後台畫面的實測結果；上線前人工清單與已知限制 |
 | ACC-008 | [三修最終文案驗收](../07_acceptance-and-qa/ACC-008_third-revision-final-copy-acceptance.md) | Active（待人工驗收） | 30 個代號的完成清單、自動檢查結果、截圖、客戶待確認項目 |
+| ACC-009 | [提案 E 兩頁試行驗收](../07_acceptance-and-qa/ACC-009_proposal-e-trial-acceptance.md) | Active（自動檢查通過，待實機與客戶確認） | PRD-006 G1–G9 自動檢查結果、驗收報告 docx、設計稿對照截圖、待人工驗收與客戶確認項目 |
 | ACC-010 | [正式 Logo 與首次載入動畫驗收](../07_acceptance-and-qa/ACC-010_official-logo-and-loading-animation-acceptance.md) | Active（待人工驗收） | Logo 五個位置、載入動畫逐格與只播一次、減少動態效果、首次繪製與最大內容繪製、桌機與手機截圖 |
 
 ---

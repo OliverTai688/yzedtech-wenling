@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation';
 import OfferingDetail from '../../../src/components/offering/OfferingDetail';
+import CourseCommerce from '../../../src/components/commerce/CourseCommerce';
+import { commerceIds } from '../../../src/content/commerce';
 import { offeringContent } from '../../../src/content/offerings';
 import { certificationCourses, courseBlurbs, offeringMeta, offeringsContent, pageMeta, siteLinks, thetaTrainingCourses, workshopCourses } from '../../../src/data';
 
@@ -35,6 +37,10 @@ export default async function Page({ params }: TrainingDetailPageProps) {
   const course = theta ?? cert ?? workshop;
   if (!course) {
     notFound();
+  }
+  // 提案 E 兩頁試行（PRD-006）：希塔基礎 DNA 改用經典商品頁版面，其他課程維持 OfferingDetail。
+  if (theta && commerceIds.includes(id)) {
+    return <CourseCommerce id={id} />;
   }
   const labels = offeringsContent;
 
