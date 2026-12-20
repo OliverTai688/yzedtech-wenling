@@ -829,3 +829,5 @@
 .dark .dir-e { background: var(--paper); color: var(--ink); }
 /* 形象照改用 <picture>（只載入目前螢幕那一張）：讓 picture 撐滿 figure */
 .dir-e .e-photo picture { display: block; width: 100%; height: 100%; }
+/* 手機底部已有預約列（m-bar）：右下角 LINE 浮動按鈕會蓋到方案選項與按鈕，這兩頁在手機上隱藏（ACC-009） */
+@media (max-width: 767px) { body:has(.dir-e .m-bar) #floating-widgets { display: none; } }
