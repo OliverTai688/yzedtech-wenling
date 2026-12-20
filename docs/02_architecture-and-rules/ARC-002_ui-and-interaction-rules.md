@@ -81,7 +81,10 @@
 
 ## 8. 視覺素材
 
-- 目前全站沒有照片，視覺是自製 SVG 與 CSS。金翼羅盤是替代圖形，正式 Logo 到位後替換（RPT-001 G1）。
+- 目前全站沒有照片，視覺是自製 SVG 與 CSS。
+- **正式 Logo**（2026-12-20，PRD-006）：客戶提供的「Keila HEALING」圓形徽章，用在頁首、頁尾、手機選單、後台，元件是 `KeilaLogo`（引用 `public/brand/keila-logo.svg`）。原檔在 `scripts/logo/keila-original.svg`；改了原檔就重跑 `node scripts/logo/build-keila.mjs`，不要手改產出的 SVG 或 `keilaLogoData.ts`。
+- **載入動畫**（`SiteLoader`）：首次載入約 1.35 秒，純 CSS，不擋內容、不攔點擊，同一分頁只播一次，減少動態效果時不顯示。不要再加長或改成等資源載完才消失。
+- 金翼羅盤原本是 Logo 的替代圖形；正式 Logo 到位後，它只留在首頁故事舞台與裝飾用途（是否改用新 Logo 的花朵待客戶決定，見 PRD-006 §4）。
 - 金翼羅盤（2026-10-06 重繪）由 `scripts/emblem/geometry.mjs` 以數學建構：每側三層羽毛 9／7／5 根、長度比 1：0.618：0.382、單翼長度是羅盤外徑的 1.618 倍。四張圖在 `public/brand/`，風格規範在 [`proposals/emblem/BRIEF.md`](../06_research-and-design/proposals/emblem/BRIEF.md)。
   - 改圖形只改 `geometry.mjs`（形狀）或 `pose.mjs`（收攏姿態），然後依序執行 `build.mjs`、`build-folded.mjs`、`build-exploded.mjs`、`build-mark.mjs`、`build-react.mjs`，最後 `check.mjs`。不要手改 SVG 或 `emblemData.ts`。
   - 大尺寸用 `WingsCompass`（可開合、指針可轉、方位點可亮起），72px 以下用 `WingsMark`。小標誌在 16px 會糊掉，所以瀏覽器分頁的圖示沒有換。

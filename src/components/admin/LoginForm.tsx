@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
-import WingsMark from '../brand/WingsMark';
+import KeilaLogo from '../brand/KeilaLogo';
 import { adminInput } from './styles';
 
 // 後台登入（PRD-005 §3.4）。後台文字只給管理者看，不受「文案只用 docx」的限制。
@@ -36,7 +36,7 @@ export default function LoginForm() {
     <div className="flex min-h-screen items-center justify-center px-4">
       <form onSubmit={onSubmit} className="w-full max-w-sm rounded-[18px] border border-border bg-card p-8 shadow-sm">
         <div className="flex flex-col items-center gap-3 text-center">
-          <WingsMark className="h-12 w-auto" />
+          <KeilaLogo className="h-16 w-auto" />
           <h1 className="font-serif text-xl font-bold text-card-foreground">豐盛之翼學苑・後台</h1>
         </div>
         <label className="mt-8 block text-sm font-semibold text-card-foreground" htmlFor="admin-password">

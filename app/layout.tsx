@@ -6,6 +6,7 @@ import ClientLayoutWrapper from './ClientLayoutWrapper';
 import MotionProvider from '../src/components/motion/MotionProvider';
 import SiteInteractions from '../src/components/SiteInteractions';
 import SiteChrome from '../src/components/SiteChrome';
+import SiteLoader from '../src/components/brand/SiteLoader';
 import { Analytics } from '@vercel/analytics/next';
 import { pageMeta } from '../src/data';
 
@@ -37,12 +38,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // suppressHydrationWarning：下面的行內指令會在 React 接手前替 <html> 加上 js 類別
+    // suppressHydrationWarning：下面的行內指令會在 React 接手前替 <html> 加上 js、kl-seen 類別
     <html lang="zh-Hant-TW" className={`${notoSansTC.variable} ${notoSerifTC.variable}`} suppressHydrationWarning>
       <head>
         {/* 首次繪製前標記「有 JavaScript」：首頁的舞台版面只在有這個類別時套用（RES-005 §4），
-            沒有 JavaScript 時維持一般的直向頁面。 */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+            沒有 JavaScript 時維持一般的直向頁面。
+            同一個分頁第二次以後載入時加上 kl-seen，不再播 Logo 載入動畫（SiteLoader，PRD-006）。 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('kl-seen'))d.classList.add('kl-seen');else sessionStorage.setItem('kl-seen','1')}catch(e){}",
+          }}
+        />
       </head>
       <body className="antialiased min-h-screen bg-background text-foreground">
         {/* 沒有 JavaScript 時，進場動效的元素直接顯示（見 src/components/motion/Reveal.tsx） */}
@@ -50,8 +57,17 @@ export default function RootLayout({
           <style>{'[data-reveal]{opacity:1!important;transform:none!important}'}</style>
         </noscript>
         <MotionProvider>
-          {/* 後台（/admin）不顯示頁首、頁尾與浮動按鈕，見 SiteChrome（PRD-005 §3.1） */}
-          <SiteChrome header={<Header />} footer={<Footer />} widgets={<ClientLayoutWrapper />}>
+          {/* 後台（/admin）不顯示頁首、頁尾與浮動按鈕，見 SiteChrome（PRD-005 §3.1）；載入動畫跟著頁首 */}
+          <SiteChrome
+            header={
+              <>
+                <SiteLoader />
+                <Header />
+              </>
+            }
+            footer={<Footer />}
+            widgets={<ClientLayoutWrapper />}
+          >
             {children}
           </SiteChrome>
         </MotionProvider>
