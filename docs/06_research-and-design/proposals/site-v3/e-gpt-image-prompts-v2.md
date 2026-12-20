@@ -1,5 +1,7 @@
 # 提案 E GPT 生圖提示詞（第二版：讓圖片幫忙賣）
 
+> Superseded by: [`e-gpt-image-prompts-v3.md`](./e-gpt-image-prompts-v3.md)（2026-12-20 改走抽象能量：氣場／漸層／墨水／流體，不放人物）
+
 > 修正 [`e-gpt-image-prompts.md`](./e-gpt-image-prompts.md)（第一版）。第一版生成結果在 `public/images/site-v3/`。
 > 對應：RES-007 §9.4。
 

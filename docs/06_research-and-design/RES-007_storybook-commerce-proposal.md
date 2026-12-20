@@ -154,6 +154,7 @@ E 的解讀：詳細頁的上半部是經典商品頁（左圖、右購買框）
 - 沒有圖時版面照樣成立：圖文並排退回單欄，寬幅圖整塊拿掉。
 - 逐張 GPT 生圖提示詞（26 張，含總風格與使用方式）：[`proposals/site-v3/e-gpt-image-prompts.md`](./proposals/site-v3/e-gpt-image-prompts.md)。老師照片不用 GPT 生。
 - 第二版提示詞：[`proposals/site-v3/e-gpt-image-prompts-v2.md`](./proposals/site-v3/e-gpt-image-prompts-v2.md)。第一版生成結果偏氣氛圖，看不出買到什麼；第二版重生 18 張（商品主圖 15 張＋配圖 3 張），改拍文案寫明的交付內容與進行方式，並加入只拍側臉、背影的人物。
+- 第三版提示詞（目前採用）：[`proposals/site-v3/e-gpt-image-prompts-v3.md`](./proposals/site-v3/e-gpt-image-prompts-v3.md)。改走抽象能量：每個商品一張「能量簽名」，顏色與流動形態依該商品原文關鍵字決定；系列感靠固定背景、媒材、顆粒與一條香檳金光線。整份貼給 GPT 即可一次重生 24 張（產生腳本：`tools/make_prompts_v3.py`）。網站介面配色不變。
 
 ### 9.5 量測（第三版，桌機）
 
