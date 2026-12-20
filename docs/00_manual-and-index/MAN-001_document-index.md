@@ -51,7 +51,7 @@
 | PLN-006 | [其他分頁的提案與優化](../04_execution-plans/PLN-006_inner-pages-proposal-and-optimisation.md) | Done（待驗收） | 目標與完成定義；批次 P0–P6 的追蹤表；每頁一個 HTML 提案再實作，最後交付體驗評估 RPT-002 與驗收 ACC-006 |
 | PLN-007 | [部落格後台實作計畫](../04_execution-plans/PLN-007_blog-admin-cms-plan.md) | Done（待驗收） | 技術選擇（Tiptap、mongodb 驅動、GridFS、簽章 cookie）、批次 A–F、檔案位置、環境變數、風險 |
 | PLN-008 | [三修：依確認稿 v5 附件完成最後一輪文案替換](../04_execution-plans/PLN-008_third-revision-final-copy.md) | Done（待驗收） | 紅字／刪除線處理、六個批次、未處理項目與原因、風險 |
-| PLN-009 | [提案 E（經典商品頁 × 長篇閱讀）開發文件與開工評估](../04_execution-plans/PLN-009_proposal-e-commerce-detail-pages.md) | In Progress（兩頁試行已實作，見 PRD-006、ACC-009） | 與現行詳細頁的差異、資料模型（購買、信任證據、見證分級）、元件、批次 A–H、待客戶項目（上線前 6 項）、風險；結論：值得開始，但只做兩頁試行，附開工條件與停損點 |
+| PLN-009 | [提案 E（經典商品頁 × 長篇閱讀）開發文件與開工評估](../04_execution-plans/PLN-009_proposal-e-commerce-detail-pages.md) | In Progress（兩頁試行已上線，見 PRD-006、ACC-009） | 與現行詳細頁的差異、資料模型（購買、信任證據、見證分級）、元件、批次 A–H、待客戶項目（上線前 6 項）、風險；結論：值得開始，但只做兩頁試行，附開工條件與停損點 |
 | PLN-010 | [換上正式 Logo 與首次載入動畫](../04_execution-plans/PLN-010_official-logo-and-loading-animation.md) | Done（待驗收） | Logo 原檔清理（白橢圓改遮罩、裁切）、五個 Logo 位置、載入動畫做法與風險 |
 
 ## 05_audits-and-reports
@@ -87,7 +87,7 @@
 | ACC-006 | [其他分頁（第二輪）驗收報告](../07_acceptance-and-qa/ACC-006_inner-pages-acceptance.md) | Active（待人工驗收） | 12 種分頁的實測結果、逐頁驗收清單、實機清單、10 項待使用者決定的事、已知不足 |
 | ACC-007 | [部落格後台驗收](../07_acceptance-and-qa/ACC-007_blog-admin-cms-acceptance.md) | Active（待人工驗收） | 登入權限、CRUD、內容清理、圖片上傳與縮圖、前後台畫面的實測結果；上線前人工清單與已知限制 |
 | ACC-008 | [三修最終文案驗收](../07_acceptance-and-qa/ACC-008_third-revision-final-copy-acceptance.md) | Active（待人工驗收） | 30 個代號的完成清單、自動檢查結果、截圖、客戶待確認項目 |
-| ACC-009 | [提案 E 兩頁試行驗收](../07_acceptance-and-qa/ACC-009_proposal-e-trial-acceptance.md) | Active（自動檢查通過，待實機與客戶確認） | PRD-006 G1–G9 自動檢查結果、驗收報告 docx、設計稿對照截圖、待人工驗收與客戶確認項目 |
+| ACC-009 | [提案 E 兩頁試行驗收](../07_acceptance-and-qa/ACC-009_proposal-e-trial-acceptance.md) | Active（已上線；自動檢查與上線後補測通過，待實機、VoiceOver 與客戶確認） | PRD-006 G1–G9 自動檢查結果、上線後補測（慢速 4G、讀屏器樹狀結構、6 項修正）、驗收報告 docx、設計稿對照截圖、待人工驗收與客戶確認項目 |
 | ACC-010 | [正式 Logo 與首次載入動畫驗收](../07_acceptance-and-qa/ACC-010_official-logo-and-loading-animation-acceptance.md) | Active（待人工驗收） | Logo 五個位置、載入動畫逐格與只播一次、減少動態效果、首次繪製與最大內容繪製、桌機與手機截圖 |
 
 ---

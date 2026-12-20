@@ -1,6 +1,6 @@
 # PLN-009：提案 E（經典商品頁 × 長篇閱讀）開發文件與開工評估
 
-**狀態：** In Progress（兩頁試行已實作：批次 A–G，2026-12-20）
+**狀態：** In Progress（兩頁試行已上線：批次 A–G，2026-12-20 部署；待實機、客群測試與客戶確認）
 **日期：** 2026-12-20
 **前置 PRD：** PRD-006（由本文件 §2、§7 拆出，含評估框架）。驗收：ACC-009。
 **相關文件：** RES-007（設計稿十五版的完整紀錄）、RES-006（提案 D）、PLN-006（現行詳細頁）、ARC-002（UI 與文案規則）、PRD-004（路由不變）
@@ -360,3 +360,4 @@ interface OfferingCommerce {
 | 2026-12-20 | 設計稿第十六版：寶箱改一般清單、捲動動畫只留兩種（§9.5 第 2 點）。 |
 | 2026-12-20 | 商城對齊與搬遷評估（§12）。 |
 | 2026-12-20 | 開工：設計稿第十八版做成正式站四頁（批次 A–G）。實作和本文件的差異：①樣式不改寫成 Tailwind，而是把設計稿 CSS 轉成只作用在 `.dir-e` 底下的 `src/components/commerce/commerce.css`（轉換腳本 `screenshots/ACC-009/css.py`），確保和設計稿一致；②元件放在 `src/components/commerce/`（不是 `offering/`），舊元件不動；③頁面行為（燈箱、章節、收合）用一個 `CommerceShell` 事件委派，購買狀態用 React context（`Buy.tsx`），選擇寫進網址；④`booking_click` 沿用 SiteInteractions，連結上帶 data-offering／plan／qty；⑤圖片用 `scripts/offerings/convert-assets.mjs` 轉 WebP（6.2 MB）。修正設計稿課程頁「回到單人變 NT$ 0」的錯誤。ACC-009 自動檢查 G1–G9 全部通過。 |
+| 2026-12-20 | 上線：PR #6、#7 合併到 main 並部署。上線後補測（慢速 4G、讀屏器樹狀結構）修正 6 項：手機詳細頁隱藏 LINE 浮動按鈕、手機照片載入位移（CLS 0.158→0）、平板寬度照片空白、重複的 main、標題跳號、形象照在 `<head>` 預先載入。結果見 ACC-009「上線後補測」。 |
