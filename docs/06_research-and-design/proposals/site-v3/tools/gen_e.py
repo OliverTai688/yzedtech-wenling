@@ -150,21 +150,27 @@ def certm(k, cred):
             f'<span><i>{ic("badge-check")}</i>{esc(cred)}</span><b><i>{ic("files")}</i>{len(m)}</b><i class="zm">{ic("zoom-in")}</i></button>')
 
 
+VOICE = {'p': ('談芯時刻', 0), 't': ('希塔好好玩 YouTube 直播訪談', 0)}  # 服務：潛意識與希塔療癒；課程：成為專職療癒師
+
+
 def cover(oid, src, k, cred):
     """第一屏左側（第七版）：形象照為主（大）、證書為輔（小），並排；下方是她的聲音。不放引言，引言後那段移到信任列下方。"""
-    ms = D['mediaShows'][0]; ep = ms['episodes'][0]
+    show, i = VOICE[k]
+    ms = next(m for m in D['mediaShows'] if m['show'] == show); ep = ms['episodes'][i]
     voice = f'<a class="e-voice" href="{esc(ep["href"])}" target="_blank" rel="noopener"><i class="pl">{ic("play")}</i><span><small>{esc(ms["show"])}</small><b>{esc(ep["title"])}</b></span><i class="ar">{ic("headphones")}</i></a>'
-    stat = f'<p class="e-stat"><b>500+</b><span>{esc(TRUST_EXTRA)}</span></p>' if k == 'p' else ''
+    a, _, b = TRUST_EXTRA.partition('500+')
+    stat = f'<p class="e-stat">{esc(a)}<b>500+</b>{esc(b)}</p>' if k == 'p' else ''
     return f'<div class="e-cover"><div class="e-who">{photo(src, "d")}<div class="side">{stat}{certbig(k, cred)}</div></div>{voice}</div>'
 
 
 def lead_p(oid):
-    return f'<section class="e-intro"><p>{esc(OFF[oid]["lead"][1]["text"])}</p></section>'
+    return f'<section class="e-leadp"><p>{esc(OFF[oid]["lead"][1]["text"])}</p></section>'
 
 
-def miniproof(oid, title_part='見證'):
-    """購買框：決定的地方放一則短見證（原文標題＋署名），點了跳到見證章。"""
-    x = proofs(oid, title_part)[0]
+def miniproof(oid, title_part='見證', pick=0):
+    """購買框：決定的地方放一則短見證（原文標題＋署名），點了跳到見證章。
+    第八版：挑不談具體效果的那一則（越靠近購買，效果宣稱越需要依據）。"""
+    x = proofs(oid, title_part)[pick]
     return f'<a class="e-mproof" href="#proofs"><i>{ic("quote")}</i><span><b>{esc(x["head"])}</b><small>{esc(x["sig"])}</small></span></a>'
 
 
@@ -173,8 +179,8 @@ def facts(items, icons):
     return '<ul class="e-facts">' + ''.join(f'<li><i>{ic(i)}</i><span><b>{esc(kv(x)[0] or "")}</b>{esc(kv(x)[1])}</span></li>' for x, i in zip(items, icons)) + '</ul>'
 
 
-PHOTO_S, PHOTO_C = 'keila-offer-a.jpg', 'keila-offer-d.jpg'  # 雲端素材庫／形象照／Keila：0E8A9194、0E8A9193（煙供，臉與銅杯都清楚），裁成 4:5
-PHOTO_SM, PHOTO_CM = 'keila-bell.jpg', 'keila-offer-c.jpg'  # 手機最上方（橫幅，看得到銅杯）：0E8A9194、0E8A9193
+PHOTO_S, PHOTO_C = 'keila-offer-d.jpg', 'keila-offer-a.jpg'  # 第八版對調：療癒＝閉眼專注（0E8A9193），課程＝看著你的老師（0E8A9194）
+PHOTO_SM, PHOTO_CM = 'keila-offer-c.jpg', 'keila-bell.jpg'  # 手機最上方（橫幅，看得到銅杯）：服務 0E8A9193、課程 0E8A9194
 CERTS = [f'cert-theta-{i}.jpg' for i in range(1, 6)]  # 大圖（燈箱）1400px
 CERTS_M = [f'cert-theta-{i}-m.jpg' for i in range(1, 6)]  # 顯示用 600px
 THP = [f'cert-thp-{i}.jpg' for i in range(1, 4)]  # 雲端素材庫／證書們：希塔療癒師 基礎DNA、進階DNA、深度挖掘（原文「官方認證療癒師 (基礎/進階/深度挖掘/)」）
@@ -202,16 +208,17 @@ LIGHTBOX = (f'<dialog class="e-lb"><img alt="{esc(D["mediaPartners"][2])}"><div 
             f'<button type="button" class="next" aria-label="→">{ic("chevron-right")}</button><button type="button" class="cls" aria-label="×">{ic("x")}</button></div></dialog><script>{LB_JS}</script>')
 
 
-def trust():
+def trust(skip_extra=False):
     """第一屏下方的信任列：資歷（原文）＋媒體節目名稱（原文）。"""
     mp = D['mediaPartners']
     items = [(mp[2], 'badge-check'), (TRUST_EXTRA, 'users-round'), (mp[0], 'book-open'), (mp[1], 'radio')]
+    if skip_extra: items = [x for x in items if x[0] != TRUST_EXTRA]  # 第一屏已經有，不重複
     certs = '<span class="ev certs">' + ''.join(f'<button type="button" data-lb-set="t" data-lb="{n}"><img src="assets/{c}" alt="{esc(mp[2])}" loading="lazy"></button>' for n, c in enumerate(CERTS_M)) + '</span>'
     books = '<span class="ev books">' + ''.join(f'<img src="assets/{b}" alt="{t}" loading="lazy">' for b, t in BOOKS) + '</span>'
-    ev = {0: certs, 2: books}
+    ev = {0: certs, (1 if skip_extra else 2): books}
     lis = ''.join(f'<li><i>{ic(i)}</i><span>{esc(t)}{ev.get(n, "")}</span></li>' for n, (t, i) in enumerate(items))
     shows = ''.join(f'<li>{esc(x["show"])}</li>' for x in D['mediaShows'])
-    return f'<section class="e-trust"><div class="wrap"><div class="eyebrow">{esc(D["mediaIntro"]["label"])}</div><ul class="cred">{lis}</ul><ul class="shows">{shows}</ul></div></section>' + LIGHTBOX
+    return f'<section class="e-trust"><div class="wrap"><div class="eyebrow">{esc(D["mediaIntro"]["label"])}</div><ul class="cred n{len(items)}">{lis}</ul><ul class="shows">{shows}</ul></div></section>' + LIGHTBOX
 
 
 def gallery(code, note):
@@ -245,7 +252,7 @@ def e_service():
 <div class="e-total"><span class="now">{nt(tp)}</span><s class="was"></s><span class="sel">{esc(plans[dflt]['min'])}</span></div>
 <div class="e-ctas"><a class="btn btn-gold e-cta" data-track="outbound_booking">{esc(s['ctaText'])} ↗</a><a class="btn btn-silver">{esc(labels['lineLabel'])}</a></div>
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
-{miniproof(P1)}
+{miniproof(P1, pick=2)}
 </aside>'''
     gal = cover(P1, PHOTO_S, 'p', THP_LABEL)
     secs = o['sections']
@@ -295,7 +302,7 @@ def e_service():
     body = f'''{head()}{bar}<main>
 <nav class="e-crumb rel">{pin(1, '-4px', '-44px')}<a>{esc(labels['serviceBack'])}</a> / <a>{esc(D['serviceTypes'][0]['label'])}</a> / <span>{esc(t1.strip())}</span></nav>
 <section class="e-pdp">{photo(PHOTO_SM, "m")}{certm('p', THP_LABEL)}<div class="e-left">{gal}</div>{buy}</section>
-{trust()}
+{trust(True)}
 {lead_p(P1)}
 <div class="e-story">{chs}</div>
 <section class="e-end"><img src="{OPEN}" alt=""><h2>{esc(end['title'])}</h2><p>{esc(endp)}</p><a class="btn btn-gold e-cta">{esc(s['ctaText'])} ↗</a>{route(end_note)}</section>
@@ -398,14 +405,14 @@ def e_course():
     buy = f'''<aside class="e-buy rel" id="buy">{pin(2, '0', '-44px')}
 <div class="eyebrow">{esc(tc['thetaTrack'])}</div><h1 class="long">{esc(t1.strip())}</h1><div class="sub">{esc(t2.strip())}</div>
 <div class="e-cred"><i>{ic('badge-check')}</i>{esc(tc['credential'])}</div>
-<div class="e-lab">{esc(price_tbl['header'][0])}</div><div class="e-opts grid" role="radiogroup">{var}</div>
-<ul class="e-chests rel">{pin(3, '4px', '-44px')}{chests}</ul>
-<div class="e-ppl">{ppl}</div>
+<div class="e-lab">{esc(price_tbl['header'][0])}</div><div class="e-opts rows" role="radiogroup">{var}</div><button type="button" class="e-optmore" aria-expanded="false"><span>+{len(BOOKING['basicDNA']) - 3}</span><i>{ic('chevron-down')}</i></button>
+<div class="e-ppl rel">{pin(3, '4px', '-44px')}{ppl}</div>
 <div class="e-total"><span class="now">{nt(20000)}</span><s class="was"></s><span class="sel"></span></div>
 <div class="e-inst"><i>{ic('credit-card')}</i>{esc(inst_short)}</div>
 <div class="e-ctas"><a class="btn btn-gold e-cta">{esc(tc['enrollLabel'])} ↗</a><a class="btn btn-silver" href="#ch8">{esc(trial_label)}</a></div>
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
-{miniproof(TB)}
+<ul class="e-chests">{chests}</ul>
+{miniproof(TB, pick=2)}
 {facts(lead_items, ['map-pin', 'clock', 'award', 'infinity'])}
 </aside>'''
     gal = cover(TB, PHOTO_C, 't', tc['credential'])
@@ -472,6 +479,11 @@ def e_course():
 
 COURSE_JS = '''
 const vs = [...document.querySelectorAll('.e-opt')], ps = [...document.querySelectorAll('.e-ppl button')], cs = [...document.querySelectorAll('.e-chests li')];
+// 第八版：報名類型先列 3 個，其餘收在「+3」；選到後面的（例如網址帶 v=4）就自動展開
+const box = document.querySelector('.e-opts.rows'), more = document.querySelector('.e-optmore');
+const expand = () => { box.classList.add('all'); more.hidden = true; };
+if (vs.slice(3).some(v => v.classList.contains('on')) || /[?&]v=[3-9]/.test(location.search)) expand();
+more.addEventListener('click', expand);
 let n = 1, d = 0;
 const fmt = v => 'NT$ ' + Math.round(v).toLocaleString('en-US');
 function update() {
@@ -539,7 +551,7 @@ def tile(oid, n, cta, cta_label, info_label, hov=False, code=None, soon=None):
     peek = '<ul class="peek">' + ''.join(f'<li>{esc(x)}</li>' for x in pn) + '</ul>' if pn else ''
     blurb = blurbs.get(oid) or D['courseBlurbs'].get(oid, '')
     act = f'<a class="btn btn-gold sm">{esc(cta_label)} ↗</a><a class="d-link">{esc(info_label)} →</a>' if not soon else f'<span class="o-soon">{esc(soon[0])}</span><a class="d-link">{esc(soon[1])} ↗</a>'
-    return f'''<li class="e-tile{' hov' if hov else ''}" data-id="{oid}"><div class="img qt"><i class="bar"></i><p>{esc(lead_quote(oid))}</p>{peek}</div>
+    return f'''<li class="e-tile nocover{' hov' if hov else ''}" data-id="{oid}"><span class="no">{n:02d}</span>
 <div class="bd"><b>{esc(t1.strip())}</b><small>{esc(t2.strip())}</small><p>{esc(blurb)}</p><div class="pr">{esc(pr)}</div><div class="act">{act}</div></div></li>'''
 
 
@@ -590,7 +602,7 @@ def e_training():
     ws = ''.join(tile(c['id'], 9, '', tc['enrollLabel'], oc['itemLabel'], code='E-C19') for c in D['workshopCourses'])
     ad = D['healerCertificationAddOn']
     a1, _, a2 = ad['name'].partition('｜')
-    soon = f'<li class="e-tile soon"><div class="img qt dark"><img src="{OPEN}" alt=""></div><div class="bd"><b>{esc(a1)}</b><small>{esc(a2)}</small><p>{esc(ad["objective"])}</p><div class="act"><span class="o-soon">{esc(tc["comingSoon"])}</span><a class="d-link">{esc(tc["notifyLabel"])} ↗</a></div></div></li>'
+    soon = f'<li class="e-tile soon nocover"><span class="no"><img src="{OPEN}" alt=""></span><div class="bd"><b>{esc(a1)}</b><small>{esc(a2)}</small><p>{esc(ad["objective"])}</p><div class="act"><span class="o-soon">{esc(tc["comingSoon"])}</span><a class="d-link">{esc(tc["notifyLabel"])} ↗</a></div></div></li>'
     body = f'''{head()}<main><header class="e-intro rel">{pin(1, '70px', '-44px')}<div class="eyebrow">{esc(tc['title'])}</div><h1>{esc(tc['heading'])}</h1><p>{esc(tc['description'])}</p></header>
 <section class="e-shelf rel">{pin(2, '40px', '-44px')}<h2><small>01</small>{esc(tc['thetaTrack'])}</h2><div class="e-map"><ol>{nodes}</ol><div class="e-cred2"><i>{ic('badge-check')}</i>{esc(tc['credential'])}</div>
 <ul class="e-bundles rel">{pin(3, '-10px', '-44px')}{bund}</ul></div></section>

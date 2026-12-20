@@ -520,8 +520,8 @@ body.dir-e { background: var(--paper); font-family: var(--sans); }
 .e-certbig .zm { width: 30px; height: 30px; padding: 7px; right: 10px; bottom: 10px; }
 .e-certbig figcaption { grid-template-columns: 18px 1fr; font-size: 13px; }
 .e-cover .e-voice { margin-top: 22px; }
-.e-intro { width: min(760px, calc(100% - 48px)); margin: 64px auto 0; }
-.e-intro p { font: 400 18px/2 var(--sans); color: var(--ink-2); }
+.e-leadp { width: min(760px, calc(100% - 48px)); margin: 64px auto 0; }
+.e-leadp p { font: 400 18px/2 var(--sans); color: var(--ink-2); }
 .e-mproof { display: grid; grid-template-columns: 22px 1fr; gap: 10px; margin-top: 18px; padding: 14px 16px; border-left: 3px solid var(--gold); background: var(--soft); color: var(--ink); text-decoration: none; transition: background .25s; }
 .e-mproof:hover { background: #FFF8EC; }
 .e-mproof i { width: 20px; height: 20px; color: var(--gold); }
@@ -539,7 +539,7 @@ body.dir-e { background: var(--paper); font-family: var(--sans); }
   .e-certm .zm { width: 20px; height: 20px; color: var(--ink-3); }
   .e-photo.m { margin-bottom: 0; }
   .e-who .e-certbig { display: none; } .e-who { display: block; }
-  .e-intro { margin-top: 40px; } .e-intro p { font-size: 16px; }
+  .e-leadp { margin-top: 40px; } .e-leadp p { font-size: 16px; }
 }
 .e-cards { column-gap: 56px; }
 .e-card, .e-card:last-child { margin-right: 0; padding-right: 0; border-right: 0; }
@@ -552,3 +552,32 @@ body.dir-e { background: var(--paper); font-family: var(--sans); }
   .e-cards { column-gap: 0; } .e-card + .e-card::before { display: none; }
   .e-who .side { display: none; }
 }
+
+/* ───────── 第八版 ───────── */
+/* 總覽卡片：不用引言當封面，改成編號＋文字卡 */
+.e-tile.nocover { display: flex; flex-direction: column; border-top: 1px solid var(--ink); padding-top: 18px; }
+.e-tile.nocover .no { display: block; font: 600 13px var(--sans); letter-spacing: .12em; color: var(--gold-d); margin-bottom: 10px; }
+.e-tile.nocover .no img { width: 30px; height: auto; display: block; }
+.e-tile.nocover .bd { padding-top: 0; flex: 1; display: flex; flex-direction: column; } .e-tile.nocover .act { margin-top: auto; padding-top: 14px; }
+/* 500+ 只出現一次 */
+.e-stat { font: 500 14px/1.6 var(--sans); color: var(--ink-2); }
+.e-stat b { display: block; margin: 0 0 6px; font: 600 46px/1 var(--serif); color: var(--gold-d); }
+.e-trust .cred.n3 { grid-template-columns: repeat(3, 1fr); }
+/* 課程購買框：報名類型改成一欄的清單，先列 3 個 */
+.e-opts.rows { grid-template-columns: 1fr; gap: 6px; }
+.e-opts.rows .e-opt.slim { grid-template-columns: 18px 1fr auto; align-items: center; padding: 9px 14px; }
+.e-opts.rows .e-opt.slim .pr { justify-self: end; font-size: 15px; }
+.e-opts.rows:not(.all) .e-opt:nth-child(n+4) { display: none; }
+.e-optmore { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; margin-top: 6px; padding: 6px; border: 1px dashed var(--rule); border-radius: 10px; background: none; color: var(--ink-3); font: 600 13px var(--sans); cursor: pointer; }
+.e-optmore i { width: 16px; height: 16px; } .e-optmore:hover { border-color: var(--gold); color: var(--gold-d); }
+.e-buy .e-chests { margin-top: 18px; }
+@media (max-width: 1023px) {
+  .e-photo.m { aspect-ratio: 2 / 1; }
+  .e-trust .cred.n3 { grid-template-columns: 1fr 1fr; }
+  .e-opts.grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) { .e-trust .cred.n3 { grid-template-columns: 1fr; } }
+.e-tile.nocover { border-top: 0; padding-top: 4px; }
+.e-opts.rows .e-opt.slim .dot { grid-row: 1; grid-column: 1; }
+.e-opts.rows .e-opt.slim .nm { grid-row: 1; grid-column: 2; }
+.e-opts.rows .e-opt.slim .pr { grid-row: 1; grid-column: 3; margin: 0; }
