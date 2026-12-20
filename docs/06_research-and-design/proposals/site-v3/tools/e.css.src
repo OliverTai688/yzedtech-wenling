@@ -610,3 +610,12 @@ body.dir-e { background: var(--paper); font-family: var(--sans); }
   .e-wall .nav button { display: none; }
 }
 .e-ch > #proofs { max-width: 1040px; }
+
+/* ───────── 第十一版：購買框指向見證圖 ───────── */
+.e-mproof.pics { grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 10px 14px; }
+.e-mproof.pics .th { display: flex; }
+.e-mproof.pics .th img { display: block; height: 58px; width: auto; border: 1px solid var(--line); background: #FFF; box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
+.e-mproof.pics .th img + img { margin-left: -12px; }
+.e-mproof.pics small { display: inline-flex; align-items: center; gap: 5px; }
+.e-mproof.pics small svg { width: 14px; height: 14px; }
+.e-mproof.pics .go { width: 18px; height: 18px; color: var(--ink-3); }

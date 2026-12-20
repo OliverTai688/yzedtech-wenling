@@ -129,10 +129,8 @@ def proofwall(key, name):
 
 
 def postcards(oid, title_part='見證', wall=None):
-    out = ''
-    for n, x in enumerate(proofs(oid, title_part)):
-        out += f'<figure class="e-card"><span class="stamp">{esc(x["cat"])}</span><div class="hd">{esc(x["head"])}</div><blockquote>{esc(x["quote"])}</blockquote><figcaption>{esc(x["sig"])}</figcaption></figure>'
-    return f'<div id="proofs">{proofwall(*wall) if wall else ""}<div class="e-cards">{out}</div></div>'
+    """第十一版：只留客戶的三合一圖（文案集的見證文字卡拿掉，避免同一章兩組見證）。"""
+    return f'<div id="proofs">{proofwall(*wall)}</div>'
 
 
 def faq(oid):
@@ -181,12 +179,12 @@ def lead_p(oid):
     return f'<section class="e-leadp"><p>{esc(OFF[oid]["lead"][1]["text"])}</p></section>'
 
 
-def miniproof(oid, title_part='見證', pick=0):
-    """購買框：決定的地方放一則短見證（原文標題＋署名），點了跳到見證章。
-    第八版：挑不談具體效果的那一則（越靠近購買，效果宣稱越需要依據）。"""
-    x = proofs(oid, title_part)[pick]
-    return f'<a class="e-mproof" href="#proofs"><i>{ic("quote")}</i><span><b>{esc(x["head"])}</b><small>{esc(x["sig"])}</small></span></a>'
-
+def miniproof(oid, title_part='見證', key=None):
+    """購買框：決定的地方指向見證。第十一版：見證只剩客戶的三合一圖，
+    所以這裡改成三合一圖的小縮圖（整張縮小、不裁切）＋見證章的原文章名＋張數，點了跳到見證章。"""
+    n = PROOF_IMG[key]
+    th = ''.join(f'<img src="assets/proof-{key}-{i:02d}-m.jpg" alt="">' for i in range(1, min(3, n) + 1))
+    return f'<a class="e-mproof pics" href="#proofs"><span class="th">{th}</span><span><b>{esc(sec(oid, title_part)["title"])}</b><small>{ic("files")}{n}</small></span><i class="go">{ic("chevron-down")}</i></a>'
 
 def facts(items, icons):
     """購買框：進行方式等基本資訊，一直顯示（不再滑過才看得到）。"""
@@ -267,7 +265,7 @@ def e_service():
 <div class="e-total"><span class="now">{nt(tp)}</span><s class="was"></s><span class="sel">{esc(plans[dflt]['min'])}</span></div>
 <div class="e-ctas"><a class="btn btn-gold e-cta" data-track="outbound_booking">{esc(s['ctaText'])} ↗</a><a class="btn btn-silver">{esc(labels['lineLabel'])}</a></div>
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
-{miniproof(P1, pick=2)}
+{miniproof(P1, key='soul-healing')}
 </aside>'''
     gal = cover(P1, PHOTO_S, 'p', THP_LABEL)
     secs = o['sections']
@@ -427,7 +425,7 @@ def e_course():
 <div class="e-ctas"><a class="btn btn-gold e-cta">{esc(tc['enrollLabel'])} ↗</a><a class="btn btn-silver" href="#ch8">{esc(trial_label)}</a></div>
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
 <ul class="e-chests">{chests}</ul>
-{miniproof(TB, pick=2)}
+{miniproof(TB, key='basicdna')}
 {facts(lead_items, ['map-pin', 'clock', 'award', 'infinity'])}
 </aside>'''
     gal = cover(TB, PHOTO_C, 't', tc['credential'])
