@@ -1,7 +1,7 @@
-# PLN-009 換上正式 Logo 與首次載入動畫
+# PLN-010 換上正式 Logo 與首次載入動畫
 
-> 對應需求：[PRD-006](../01_product-requirements/PRD-006_official-logo-and-loading-animation.md)。
-> 驗收：[ACC-009](../07_acceptance-and-qa/ACC-009_official-logo-and-loading-animation-acceptance.md)。
+> 對應需求：[PRD-007](../01_product-requirements/PRD-007_official-logo-and-loading-animation.md)。
+> 驗收：[ACC-010](../07_acceptance-and-qa/ACC-010_official-logo-and-loading-animation-acceptance.md)。
 > 日期：2026-12-20。
 
 ## 1. 批次
@@ -12,7 +12,7 @@
 | B | 產生網站用 Logo：白橢圓改遮罩、裁切 viewBox、各部位加 class | `scripts/logo/build-keila.mjs` → `public/brand/keila-logo.svg`、`src/components/brand/keilaLogoData.ts` | ✅ |
 | C | Logo 元件，換掉五個 Logo 位置 | `src/components/brand/KeilaLogo.tsx`、`Header.tsx`、`MobileNav.tsx`、`Footer.tsx`、`admin/AdminShell.tsx`、`admin/LoginForm.tsx` | ✅ |
 | D | 載入動畫 | `src/components/brand/SiteLoader.tsx`、`siteLoader.css`、`app/layout.tsx` | ✅ |
-| E | 檢查與截圖 | ACC-009 | ✅ |
+| E | 檢查與截圖 | ACC-010 | ✅ |
 
 ## 2. 做法
 

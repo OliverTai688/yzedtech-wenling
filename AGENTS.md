@@ -72,7 +72,7 @@ src/
 │   ├── stage/                # 首頁的故事舞台：HomeStage、各張 slide、StageSheet、stage*.css、timelines/（GSAP）
 │   ├── offering/             # 服務與課程詳細頁：OfferingDetail、ContentBlocks
 │   ├── motion/               # Reveal、CountUp、MotionProvider、useScrolled
-│   └── brand/                # KeilaLogo（正式 Logo）、SiteLoader（首次載入動畫，PRD-006）；
+│   └── brand/                # KeilaLogo（正式 Logo）、SiteLoader（首次載入動畫，PRD-007）；
 │                             #   WingsCompass、WingsMark（金翼羅盤，首頁舞台與裝飾用）；
 │                             #   emblemData.ts 由 `node scripts/emblem/build-react.mjs` 產生；
 │                             #   keilaLogoData.ts 由 `node scripts/logo/build-keila.mjs` 產生

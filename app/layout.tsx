@@ -43,7 +43,7 @@ export default function RootLayout({
       <head>
         {/* 首次繪製前標記「有 JavaScript」：首頁的舞台版面只在有這個類別時套用（RES-005 §4），
             沒有 JavaScript 時維持一般的直向頁面。
-            同一個分頁第二次以後載入時加上 kl-seen，不再播 Logo 載入動畫（SiteLoader，PRD-006）。 */}
+            同一個分頁第二次以後載入時加上 kl-seen，不再播 Logo 載入動畫（SiteLoader，PRD-007）。 */}
         <script
           dangerouslySetInnerHTML={{
             __html:

@@ -1,9 +1,9 @@
-# PRD-006：換上正式 Logo，加入首次載入的 Logo 動畫
+# PRD-007：換上正式 Logo，加入首次載入的 Logo 動畫
 
 **版本：** 1.0
 **日期：** 2026-12-20
 **狀態：** Ready for Implementation
-**相關文件：** [RPT-001](../05_audits-and-reports/RPT-001_content-asset-and-motion-gap-proposal.md)（G1 學苑 Logo、M3 載入動效）、[ARC-002](../02_architecture-and-rules/ARC-002_ui-and-interaction-rules.md) §6 §8、[PLN-009](../04_execution-plans/PLN-009_official-logo-and-loading-animation.md)、[ACC-009](../07_acceptance-and-qa/ACC-009_official-logo-and-loading-animation-acceptance.md)
+**相關文件：** [RPT-001](../05_audits-and-reports/RPT-001_content-asset-and-motion-gap-proposal.md)（G1 學苑 Logo、M3 載入動效）、[ARC-002](../02_architecture-and-rules/ARC-002_ui-and-interaction-rules.md) §6 §8、[PLN-010](../04_execution-plans/PLN-010_official-logo-and-loading-animation.md)、[ACC-010](../07_acceptance-and-qa/ACC-010_official-logo-and-loading-animation-acceptance.md)
 
 ---
 
@@ -74,4 +74,4 @@
 - [x] 換掉五個 Logo 位置
 - [x] 載入動畫、只播一次、減少動態效果時不顯示
 - [x] `pnpm lint`、`pnpm build`、`pnpm content:check`
-- [x] 桌機與手機截圖（ACC-009）
+- [x] 桌機與手機截圖（ACC-010）

@@ -1,5 +1,5 @@
 // 由客戶提供的 Logo 原檔（keila-original.svg，Drive「Logo/logo/48631241.svg」）產生網站用的版本。
-// 執行：node scripts/logo/build-keila.mjs（PRD-006）
+// 執行：node scripts/logo/build-keila.mjs（PRD-007）
 //
 // 原檔是 Fabric.js 匯出，有兩個問題要處理，圖形本身不改：
 // 1. 花朵其實有六片花瓣，設計者用兩個「白色實心橢圓」蓋住右側兩片，讓出 Keila 字樣的位置。

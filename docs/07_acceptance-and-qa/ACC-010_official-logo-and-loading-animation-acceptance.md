@@ -1,8 +1,8 @@
-# ACC-009 正式 Logo 與首次載入動畫驗收
+# ACC-010 正式 Logo 與首次載入動畫驗收
 
-> 適用範圍：[PRD-006](../01_product-requirements/PRD-006_official-logo-and-loading-animation.md)、[PLN-009](../04_execution-plans/PLN-009_official-logo-and-loading-animation.md)。
+> 適用範圍：[PRD-007](../01_product-requirements/PRD-007_official-logo-and-loading-animation.md)、[PLN-010](../04_execution-plans/PLN-010_official-logo-and-loading-animation.md)。
 > 測試日期：2026-12-20。環境：本機開發版（互動、逐格）與正式建置（`pnpm build` → `next start`，速度與截圖）。
-> 截圖：`docs/07_acceptance-and-qa/screenshots/ACC-009/`。
+> 截圖：`docs/07_acceptance-and-qa/screenshots/ACC-010/`。
 
 ## 1. 自動檢查
 
@@ -18,7 +18,7 @@
 - [x] 手機選單抽屜 — `mobile-375-drawer.jpg`
 - [x] 頁尾（實測 51×48px）
 - [x] 後台登入頁（實測顯示）；後台頁首同一元件
-- [x] 分頁頁首 — `desktop-about.png`（頁首換了；頁首下方的金翼小標誌是裝飾，依 PRD-006 §4 不換）
+- [x] 分頁頁首 — `desktop-about.png`（頁首換了；頁首下方的金翼小標誌是裝飾，依 PRD-007 §4 不換）
 
 ## 3. 載入動畫
 
@@ -35,4 +35,4 @@
 - [ ] 實機（iPhone Safari、Android Chrome）首次進站各看一次
 - [ ] 慢速 4G 下量一次首次繪製與最大內容繪製（ARC-002 §9 的速度底線）
 - [ ] Logo 字樣是「Keila HEALING」，與品牌主體「豐盛之翼學苑」並列是否符合客戶期待
-- [ ] 金翼羅盤在首頁與分頁的裝飾用途是否保留（PRD-006 §4）
+- [ ] 金翼羅盤在首頁與分頁的裝飾用途是否保留（PRD-007 §4）

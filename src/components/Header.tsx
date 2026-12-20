@@ -10,7 +10,7 @@ import { useScrolled } from './motion/useScrolled';
 import { cn } from '@/lib/utils';
 
 // PRD-003 §4.3 v1.1：Logo｜導覽（文案集的三個分組）｜私訊｜商城。
-// - 品牌區只顯示「豐盛之翼學苑」，Logo 同時是回首頁的連結。Logo 圖形是客戶提供的正式 Logo（PRD-006）。
+// - 品牌區只顯示「豐盛之翼學苑」，Logo 同時是回首頁的連結。Logo 圖形是客戶提供的正式 Logo（PRD-007）。
 // - 「商城」在所有寬度固定可見；私訊按鈕在 lg 以上顯示，手機由抽屜底部與
 //   浮動按鈕承擔。按鈕文字來自 uiLabels（文案集原文）。
 // - 捲動後加陰影（RPT-001 §5.3）。
