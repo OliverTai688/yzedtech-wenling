@@ -581,3 +581,9 @@ body.dir-e { background: var(--paper); font-family: var(--sans); }
 .e-opts.rows .e-opt.slim .dot { grid-row: 1; grid-column: 1; }
 .e-opts.rows .e-opt.slim .nm { grid-row: 1; grid-column: 2; }
 .e-opts.rows .e-opt.slim .pr { grid-row: 1; grid-column: 3; margin: 0; }
+
+/* ───────── 第九版 ───────── */
+.e-voice b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.e-tile.nocover .rule { display: block; width: 32px; height: 2px; background: var(--gold); margin: 6px 0 16px; }
+.e-stat { font: 500 14.5px/1.7 var(--sans); }
+.e-stat b { display: inline; margin: 0 2px; font: 600 34px/1 var(--serif); vertical-align: -3px; }

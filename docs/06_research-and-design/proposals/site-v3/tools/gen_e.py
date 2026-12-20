@@ -150,7 +150,7 @@ def certm(k, cred):
             f'<span><i>{ic("badge-check")}</i>{esc(cred)}</span><b><i>{ic("files")}</i>{len(m)}</b><i class="zm">{ic("zoom-in")}</i></button>')
 
 
-VOICE = {'p': ('談芯時刻', 0), 't': ('希塔好好玩 YouTube 直播訪談', 0)}  # 服務：潛意識與希塔療癒；課程：成為專職療癒師
+VOICE = {'p': ('美麗佳人 Podcast', 0), 't': ('談芯時刻', 0)}  # 第九版：兩集標題都看得到老師的名字。服務：失戀急診：希塔療癒；課程：希塔療癒破除限制信念
 
 
 def cover(oid, src, k, cred):
@@ -551,7 +551,7 @@ def tile(oid, n, cta, cta_label, info_label, hov=False, code=None, soon=None):
     peek = '<ul class="peek">' + ''.join(f'<li>{esc(x)}</li>' for x in pn) + '</ul>' if pn else ''
     blurb = blurbs.get(oid) or D['courseBlurbs'].get(oid, '')
     act = f'<a class="btn btn-gold sm">{esc(cta_label)} ↗</a><a class="d-link">{esc(info_label)} →</a>' if not soon else f'<span class="o-soon">{esc(soon[0])}</span><a class="d-link">{esc(soon[1])} ↗</a>'
-    return f'''<li class="e-tile nocover{' hov' if hov else ''}" data-id="{oid}"><span class="no">{n:02d}</span>
+    return f'''<li class="e-tile nocover{' hov' if hov else ''}" data-id="{oid}"><i class="rule"></i>
 <div class="bd"><b>{esc(t1.strip())}</b><small>{esc(t2.strip())}</small><p>{esc(blurb)}</p><div class="pr">{esc(pr)}</div><div class="act">{act}</div></div></li>'''
 
 
@@ -602,7 +602,7 @@ def e_training():
     ws = ''.join(tile(c['id'], 9, '', tc['enrollLabel'], oc['itemLabel'], code='E-C19') for c in D['workshopCourses'])
     ad = D['healerCertificationAddOn']
     a1, _, a2 = ad['name'].partition('｜')
-    soon = f'<li class="e-tile soon nocover"><span class="no"><img src="{OPEN}" alt=""></span><div class="bd"><b>{esc(a1)}</b><small>{esc(a2)}</small><p>{esc(ad["objective"])}</p><div class="act"><span class="o-soon">{esc(tc["comingSoon"])}</span><a class="d-link">{esc(tc["notifyLabel"])} ↗</a></div></div></li>'
+    soon = f'<li class="e-tile soon nocover"><i class="rule"></i><div class="bd"><b>{esc(a1)}</b><small>{esc(a2)}</small><p>{esc(ad["objective"])}</p><div class="act"><span class="o-soon">{esc(tc["comingSoon"])}</span><a class="d-link">{esc(tc["notifyLabel"])} ↗</a></div></div></li>'
     body = f'''{head()}<main><header class="e-intro rel">{pin(1, '70px', '-44px')}<div class="eyebrow">{esc(tc['title'])}</div><h1>{esc(tc['heading'])}</h1><p>{esc(tc['description'])}</p></header>
 <section class="e-shelf rel">{pin(2, '40px', '-44px')}<h2><small>01</small>{esc(tc['thetaTrack'])}</h2><div class="e-map"><ol>{nodes}</ol><div class="e-cred2"><i>{ic('badge-check')}</i>{esc(tc['credential'])}</div>
 <ul class="e-bundles rel">{pin(3, '-10px', '-44px')}{bund}</ul></div></section>
