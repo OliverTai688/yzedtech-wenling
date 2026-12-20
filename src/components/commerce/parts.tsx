@@ -2,6 +2,7 @@
 // 樣式在 commerce.css。畫面文字一律從 props 傳入（文案集、Boostime 原文、見證資料），元件裡不寫文字。
 import Image, { getImageProps } from 'next/image';
 import type { ReactNode } from 'react';
+import { preload } from 'react-dom';
 import Ic from './Ic';
 import { kv } from '@/lib/offering-select';
 import { imageSizes, testimonialDisclaimer, type Testimonial } from '@/src/content/testimonials-v3';
@@ -143,6 +144,8 @@ export function Photo({ name, cls, alt, sizes }: { name: string; cls: 'd' | 'm';
   const { props } = getImageProps({ src: SRC(name), alt, width: w, height: h, sizes });
   // 和 commerce.css 一致：1023px 以下顯示手機照（.e-photo.m）、隱藏桌機照（.e-photo.d）
   const media = cls === 'm' ? '(max-width: 1023px)' : '(min-width: 1024px)';
+  // 在 <head> 預先載入（依 media 只載這種螢幕的那一張）：照片不必和之後才發現的中文字型分頻寬（慢速 4G 量測，ACC-009）
+  preload(props.src, { as: 'image', imageSrcSet: props.srcSet, imageSizes: props.sizes, fetchPriority: 'high', media });
   return (
     <figure className={`e-photo ${cls}`}>
       <picture>
