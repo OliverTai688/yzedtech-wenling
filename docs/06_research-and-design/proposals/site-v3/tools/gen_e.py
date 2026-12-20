@@ -114,11 +114,25 @@ def route(sentence, icons=('calendar-check', 'credit-card', 'message-circle', 'c
     return f'<div class="e-route"><ol>{steps}</ol><p>{esc(sentence)}</p></div>'
 
 
-def postcards(oid, title_part='見證'):
+# 第十版：客戶交付的見證圖（雲端素材庫／客戶見證圖檔／三合一圖，2026-12-20）。
+# 客戶說明：每張已打馬賽克、底部已附「個人經驗分享，感受因人而異」，請直接使用、不要裁切或改字。
+# 頁面上顯示 640px 寬的縮小版（整張、不裁切），點了用燈箱看 1080px 原圖。
+PROOF_IMG = {'soul-healing': 6, 'basicdna': 2}
+PROOF_H = {f: int(__import__('subprocess').run(['sips', '-g', 'pixelHeight', f'mocks/assets/{f[:-4]}-m.jpg'], capture_output=True, text=True).stdout.split()[-1]) for k, c in PROOF_IMG.items() for f in [f'proof-{k}-{n:02d}.jpg' for n in range(1, c + 1)]}
+
+
+def proofwall(key, name):
+    files = [f'proof-{key}-{n:02d}.jpg' for n in range(1, PROOF_IMG[key] + 1)]
+    items = ''.join(f'<li><button type="button" data-lb-set="v" data-lb="{n}" aria-label="{esc(name)} {n + 1}"><img src="assets/{f[:-4]}-m.jpg" alt="{esc(name)} {n + 1}" width="640" height="{PROOF_H[f]}" loading="lazy"><i>{ic("zoom-in")}</i></button></li>' for n, f in enumerate(files))
+    nav = f'<div class="nav"><span class="ct">{ic("files")}{len(files)}</span><button type="button" class="pv" aria-label="←">{ic("chevron-left")}</button><button type="button" class="nx" aria-label="→">{ic("chevron-right")}</button></div>' if len(files) > 2 else ''
+    return f'<div class="e-wall{" few" if len(files) <= 2 else ""}" data-files=\'{json.dumps(files)}\'><ul>{items}</ul>{nav}</div>'
+
+
+def postcards(oid, title_part='見證', wall=None):
     out = ''
     for n, x in enumerate(proofs(oid, title_part)):
-        out += f'<figure class="e-card"><div class="shot"><i>{ic("image")}</i><small>LINE 截圖｜去識別化，待客戶提供</small></div><span class="stamp">{esc(x["cat"])}</span><div class="hd">{esc(x["head"])}</div><blockquote>{esc(x["quote"])}</blockquote><figcaption>{esc(x["sig"])}</figcaption></figure>'
-    return f'<div class="e-cards" id="proofs">{out}</div>'
+        out += f'<figure class="e-card"><span class="stamp">{esc(x["cat"])}</span><div class="hd">{esc(x["head"])}</div><blockquote>{esc(x["quote"])}</blockquote><figcaption>{esc(x["sig"])}</figcaption></figure>'
+    return f'<div id="proofs">{proofwall(*wall) if wall else ""}<div class="e-cards">{out}</div></div>'
 
 
 def faq(oid):
@@ -195,8 +209,9 @@ LB_JS = """
   const SETS = %s, dlg = document.querySelector('.e-lb'), img = dlg.querySelector('img'), no = dlg.querySelector('.no');
   let k = 0, SRC = SETS.t;
   if (new URLSearchParams(location.search).get('shots') === '0') document.documentElement.classList.add('noshots');
-  const show = n => { k = (n + SRC.length) %% SRC.length; img.src = 'assets/' + SRC[k]; no.textContent = (k + 1) + '／' + SRC.length; };
-  document.addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (b) { SRC = SETS[b.dataset.lbSet || 't']; img.alt = b.getAttribute('aria-label') || img.alt; show(+b.dataset.lb); dlg.showModal(); } });
+  const show = n => { k = (n + SRC.length) %% SRC.length; dlg.scrollTop = 0; img.src = 'assets/' + SRC[k]; no.textContent = (k + 1) + '／' + SRC.length; };
+  addEventListener('DOMContentLoaded', () => { const W = document.querySelector('.e-wall'); if (W && W.querySelector('.nav')) { const ul = W.querySelector('ul'), step = () => ul.querySelector('li').offsetWidth + 20; W.querySelector('.pv').onclick = () => ul.scrollBy({ left: -step(), behavior: 'smooth' }); W.querySelector('.nx').onclick = () => ul.scrollBy({ left: step(), behavior: 'smooth' }); } });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (b) { if (b.dataset.lbSet === 'v') SETS.v = JSON.parse(b.closest('.e-wall').dataset.files); SRC = SETS[b.dataset.lbSet || 't']; dlg.classList.toggle('tall', b.dataset.lbSet === 'v'); dlg.scrollTop = 0; img.alt = b.getAttribute('aria-label') || img.alt; show(+b.dataset.lb); dlg.showModal(); } });
   dlg.querySelector('.prev').onclick = () => show(k - 1);
   dlg.querySelector('.next').onclick = () => show(k + 1);
   dlg.querySelector('.cls').onclick = () => dlg.close();
@@ -284,7 +299,7 @@ def e_service():
     c4 = f'<p class="e-lede">{esc(intro)}</p><div class="e-voyage rel">{pin(8, "-14px", "-44px")}<div class="line"><i class="fill"></i></div><ol>' + ''.join(f'<li><span class="n">{n + 1}</span><b>{esc(x["t"])}</b><p>{esc(x["d"])}</p></li>' for n, x in enumerate(st)) + '</ol></div>'
     prep_h = blocks(P1, '施作', 'h')[0]['text']
     c4 += pair('E-I04', '配圖：安靜的房間、耳機、溫開水與抱枕（配：行前準備）', f'<h3>{esc(prep_h)}</h3>' + reveal_icons(blocks(P1, '施作', 'list')[0]['items'], ['headphones', 'sparkles', 'feather'], 'e-icons three'), flip=True)
-    c5 = postcards(P1)
+    c5 = postcards(P1, wall=('soul-healing', t1.strip()))
     notes = sec(P1, '注意事項')
     # 第四版：注意事項（醫療免責、退費改期、本人意願）獨立成章，放在常見問題前，全部攤開
     c6 = '<ul class="e-checks e-safe">' + ''.join(f'<li><i>{ic(("shield-check", "calendar-check", "user-round")[n % 3])}</i><span>{esc(x)}</span></li>' for n, x in enumerate(notes['blocks'][0]['items'])) + '</ul>'
@@ -448,7 +463,7 @@ def e_course():
         tt, dd = (m_.group(1), m_.group(2)) if m_ else (v, '')
         toc += f'<li tabindex="0" class="f-item"><span class="n">{n + 1:02d}</span><b>{esc(tt)}</b><p>{esc(dd)}</p></li>'
     c4 = f'<p class="e-lede">{esc(blocks(TB, "課綱", "p")[0]["text"])}</p><ol class="e-toc rel">{pin(6, "-8px", "-44px")}{toc}</ol>' + pair('E-I14', '配圖：官方教材、證書與乳香精油（配：交付禮遇與連報加碼禮）', f'<h3>{esc(blocks(TB, "課綱", "h")[0]["text"])}</h3>' + reveal_icons(deliver, ['award', 'book-open', 'leaf', 'infinity', 'play'], 'e-icons five') + f'<h3>{esc(blocks(TB, "課綱", "h")[1]["text"])}</h3>' + reveal_icons(gifts, ['gift', 'gift', 'gift'], 'e-icons three'))
-    c5 = postcards(TB)
+    c5 = postcards(TB, wall=('basicdna', t1.strip()))
     c6 = faq(TB)
     pol = [b for b in info['blocks'] if b['type'] == 'list']
     c7 = '<table class="e-table"><tr>' + ''.join(f'<th>{esc(h)}</th>' for h in price_tbl['header']) + '</tr>' + ''.join('<tr>' + ''.join(f'<td>{esc(c)}</td>' for c in r) + '</tr>' for r in price_tbl['rows']) + f'</table><p class="e-sub">{esc(inst)}</p>'
