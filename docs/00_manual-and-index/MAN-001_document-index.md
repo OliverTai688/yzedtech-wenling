@@ -21,6 +21,7 @@
 | PRD-003 | [第二次修改——學苑品牌主體、需求分流首頁與資訊架構重整](../01_product-requirements/PRD-003_second-revision-academy-ia-restructure.md) | Ready for Implementation | v1.1：品牌主體為「豐盛之翼學苑」、首頁改需求分流 10 段、導覽採方案 C（5 項＋LINE／商城按鈕）、CTA 分流規則、三層動效；分 A–E 五階段（文案對齊 → UIUX 研究 → 缺口建議書 → 實作 → 轉化驗證） |
 | PRD-004 | [故事型互動網站（主題「改變地圖」）](../01_product-requirements/PRD-004_story-driven-interactive-site.md) | 草案，已依指示開工 | 首頁五章、敘事元件、深入 CTA（記住選擇、會變的固定列、LINE 帶話）、量測事件；硬性限制：文案只用 docx、路由不變 |
 | PRD-005 | [部落格後台（CRUD、圖文編輯器、MongoDB 儲存）](../01_product-requirements/PRD-005_blog-admin-cms-mongodb.md) | Ready for Implementation | `/admin` 後台登入與文章 CRUD、Tiptap 編輯器（圖片上傳、YouTube）、v1.1 圖片經 API 壓縮成 ≤ 1 MB 的 WebP 後存 MongoDB（GridFS）、新增 `/blog/[slug]`（PRD-004「路由不變」的明確例外） |
+| PRD-006 | [提案 E 兩頁試行（經典商品頁 × 長篇閱讀）](../01_product-requirements/PRD-006_proposal-e-trial-pages.md) | Ready for Implementation | 心靈引渡人、希塔基礎 DNA、服務總覽、課程總覽改用設計稿第十八版；9 個目標（G1–G9）與評估框架；上線前客戶確認 8 項 |
 
 ## 02_architecture-and-rules
 
@@ -49,7 +50,7 @@
 | PLN-006 | [其他分頁的提案與優化](../04_execution-plans/PLN-006_inner-pages-proposal-and-optimisation.md) | Done（待驗收） | 目標與完成定義；批次 P0–P6 的追蹤表；每頁一個 HTML 提案再實作，最後交付體驗評估 RPT-002 與驗收 ACC-006 |
 | PLN-007 | [部落格後台實作計畫](../04_execution-plans/PLN-007_blog-admin-cms-plan.md) | Done（待驗收） | 技術選擇（Tiptap、mongodb 驅動、GridFS、簽章 cookie）、批次 A–F、檔案位置、環境變數、風險 |
 | PLN-008 | [三修：依確認稿 v5 附件完成最後一輪文案替換](../04_execution-plans/PLN-008_third-revision-final-copy.md) | Done（待驗收） | 紅字／刪除線處理、六個批次、未處理項目與原因、風險 |
-| PLN-009 | [提案 E（經典商品頁 × 長篇閱讀）開發文件與開工評估](../04_execution-plans/PLN-009_proposal-e-commerce-detail-pages.md) | Draft（等待開工決定） | 與現行詳細頁的差異、資料模型（購買、信任證據、見證分級）、元件、批次 A–H、待客戶項目（上線前 6 項）、風險；結論：值得開始，但只做兩頁試行，附開工條件與停損點 |
+| PLN-009 | [提案 E（經典商品頁 × 長篇閱讀）開發文件與開工評估](../04_execution-plans/PLN-009_proposal-e-commerce-detail-pages.md) | In Progress（兩頁試行已實作，見 PRD-006、ACC-009） | 與現行詳細頁的差異、資料模型（購買、信任證據、見證分級）、元件、批次 A–H、待客戶項目（上線前 6 項）、風險；結論：值得開始，但只做兩頁試行，附開工條件與停損點 |
 
 ## 05_audits-and-reports
 
@@ -84,6 +85,7 @@
 | ACC-006 | [其他分頁（第二輪）驗收報告](../07_acceptance-and-qa/ACC-006_inner-pages-acceptance.md) | Active（待人工驗收） | 12 種分頁的實測結果、逐頁驗收清單、實機清單、10 項待使用者決定的事、已知不足 |
 | ACC-007 | [部落格後台驗收](../07_acceptance-and-qa/ACC-007_blog-admin-cms-acceptance.md) | Active（待人工驗收） | 登入權限、CRUD、內容清理、圖片上傳與縮圖、前後台畫面的實測結果；上線前人工清單與已知限制 |
 | ACC-008 | [三修最終文案驗收](../07_acceptance-and-qa/ACC-008_third-revision-final-copy-acceptance.md) | Active（待人工驗收） | 30 個代號的完成清單、自動檢查結果、截圖、客戶待確認項目 |
+| ACC-009 | [提案 E 兩頁試行驗收](../07_acceptance-and-qa/ACC-009_proposal-e-trial-acceptance.md) | Active（自動檢查通過，待實機與客戶確認） | PRD-006 G1–G9 自動檢查結果、驗收報告 docx、設計稿對照截圖、待人工驗收與客戶確認項目 |
 
 ---
 

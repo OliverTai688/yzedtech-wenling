@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation';
 import OfferingDetail from '../../../src/components/offering/OfferingDetail';
+import ServiceCommerce from '../../../src/components/commerce/ServiceCommerce';
+import { commerceIds } from '../../../src/content/commerce';
 import { offeringContent } from '../../../src/content/offerings';
 import { offeringMeta, offeringsContent, pageMeta, serviceBlurbs, services, serviceTypes } from '../../../src/data';
 
@@ -29,6 +31,10 @@ export default async function Page({ params }: ServiceDetailPageProps) {
   const service = services.find((s) => s.id === id);
   if (!service) {
     notFound();
+  }
+  // 提案 E 兩頁試行（PRD-006）：心靈引渡人改用經典商品頁版面，其他服務維持 OfferingDetail。
+  if (commerceIds.includes(id)) {
+    return <ServiceCommerce id={id} />;
   }
   const type = serviceTypes.find((t) => t.serviceIds.includes(id));
 

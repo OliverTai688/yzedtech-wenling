@@ -1,8 +1,8 @@
 # PLN-009：提案 E（經典商品頁 × 長篇閱讀）開發文件與開工評估
 
-**狀態：** Draft（等待開工決定）
+**狀態：** In Progress（兩頁試行已實作：批次 A–G，2026-12-20）
 **日期：** 2026-12-20
-**前置 PRD：** 尚未撰寫。本文件 §2 暫代需求；決定開工後，把 §2 與 §7 拆成 PRD-006。
+**前置 PRD：** PRD-006（由本文件 §2、§7 拆出，含評估框架）。驗收：ACC-009。
 **相關文件：** RES-007（設計稿十五版的完整紀錄）、RES-006（提案 D）、PLN-006（現行詳細頁）、ARC-002（UI 與文案規則）、PRD-004（路由不變）
 
 > 設計稿：`docs/06_research-and-design/proposals/site-v3/e-service.html`、`e-course.html`、`e-services.html`、`e-training.html`（直接用瀏覽器開，加 `?static` 可關掉動畫）。產生方式：`tools/gen_e.py` 讀 `src/content` 的原文，輸出靜態 HTML。
@@ -359,3 +359,4 @@ interface OfferingCommerce {
 | 2026-12-20 | 盤點其他 12 頁素材（§11），更正 §2.3、§7.3、§9.2 的「沒有素材」；依「該領域最專業的官方網站、文字清楚、體驗不過頭」補 §9.5。 |
 | 2026-12-20 | 設計稿第十六版：寶箱改一般清單、捲動動畫只留兩種（§9.5 第 2 點）。 |
 | 2026-12-20 | 商城對齊與搬遷評估（§12）。 |
+| 2026-12-20 | 開工：設計稿第十八版做成正式站四頁（批次 A–G）。實作和本文件的差異：①樣式不改寫成 Tailwind，而是把設計稿 CSS 轉成只作用在 `.dir-e` 底下的 `src/components/commerce/commerce.css`（轉換腳本 `screenshots/ACC-009/css.py`），確保和設計稿一致；②元件放在 `src/components/commerce/`（不是 `offering/`），舊元件不動；③頁面行為（燈箱、章節、收合）用一個 `CommerceShell` 事件委派，購買狀態用 React context（`Buy.tsx`），選擇寫進網址；④`booking_click` 沿用 SiteInteractions，連結上帶 data-offering／plan／qty；⑤圖片用 `scripts/offerings/convert-assets.mjs` 轉 WebP（6.2 MB）。修正設計稿課程頁「回到單人變 NT$ 0」的錯誤。ACC-009 自動檢查 G1–G9 全部通過。 |

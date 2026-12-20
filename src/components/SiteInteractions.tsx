@@ -33,7 +33,9 @@ export default function SiteInteractions() {
         }
         track('line_click', { ...base, prefill });
       } else if (href.startsWith(siteLinks.shop)) {
-        track('booking_click', { ...base, target: href.replace(siteLinks.shop, '') || 'shop' });
+        // 提案 E 的預約按鈕另外帶目前的選擇（PRD-006 G9）
+        const pick = a.dataset.offering ? { offering: a.dataset.offering, plan: a.dataset.plan ?? null, qty: Number(a.dataset.qty) || null } : {};
+        track('booking_click', { ...base, target: href.replace(siteLinks.shop, '') || 'shop', ...pick });
       } else if (href === siteLinks.community || href === siteLinks.lineCommunity) {
         track('community_click', base);
       } else if (a.dataset.track === 'cta') {
