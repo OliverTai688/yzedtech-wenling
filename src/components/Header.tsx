@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { ShoppingBag, MessageCircle } from 'lucide-react';
-import WingsMark from './brand/WingsMark';
+import KeilaLogo from './brand/KeilaLogo';
 import DesktopNav from './DesktopNav';
 import MobileNav from './MobileNav';
 import { siteLinks, uiLabels } from '../data';
@@ -10,7 +10,7 @@ import { useScrolled } from './motion/useScrolled';
 import { cn } from '@/lib/utils';
 
 // PRD-003 §4.3 v1.1：Logo｜導覽（文案集的三個分組）｜私訊｜商城。
-// - 品牌區只顯示「豐盛之翼學苑」，Logo 同時是回首頁的連結。
+// - 品牌區只顯示「豐盛之翼學苑」，Logo 同時是回首頁的連結。Logo 圖形是客戶提供的正式 Logo（PRD-007）。
 // - 「商城」在所有寬度固定可見；私訊按鈕在 lg 以上顯示，手機由抽屜底部與
 //   浮動按鈕承擔。按鈕文字來自 uiLabels（文案集原文）。
 // - 捲動後加陰影（RPT-001 §5.3）。
@@ -30,7 +30,7 @@ export default function Header() {
         <div className="flex justify-between items-center gap-3 py-3">
 
           <Link href="/" className="flex items-center gap-3 group select-none shrink-0 min-h-11" id="brand-logo">
-            <WingsMark className="h-8 w-auto transition-transform duration-300 group-hover:scale-105" />
+            <KeilaLogo priority className="h-11 w-auto transition-transform duration-300 group-hover:scale-105" />
             <span className="text-lg font-bold font-serif text-card-foreground tracking-wider leading-none">
               豐盛之翼學苑
             </span>

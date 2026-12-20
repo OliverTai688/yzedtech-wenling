@@ -1,0 +1,80 @@
+/* 首次載入的 Logo 動畫（PRD-007、SiteLoader.tsx）
+   時間軸（秒）：
+   0.00–0.70  兩道金色外圈畫出來（第二道晚 0.12）
+   0.12–0.97  六片花瓣由花心依序綻放（每片間隔 0.06）
+   0.50–0.85  Keila 字樣淡入，HEALING 隨後
+   0.95–1.35  整個遮罩淡出，Logo 微微放大
+   只動 transform、opacity 與描邊，不影響版面。 */
+
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-background);
+  pointer-events: none;
+  animation: kl-out 0.4s ease-in 0.95s forwards;
+}
+
+/* 同一個分頁看過一次就不再播；減少動態效果時完全不顯示 */
+html.kl-seen .site-loader {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-loader {
+    display: none;
+  }
+}
+
+.site-loader__logo {
+  width: min(44vw, 200px);
+  height: auto;
+  overflow: visible;
+  animation: kl-lift 0.4s ease-in 0.95s forwards;
+}
+
+.site-loader .kl-ring-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: kl-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.site-loader .kl-ring--b .kl-ring-line {
+  animation-delay: 0.12s;
+}
+
+/* 花瓣外層 <g> 位在花朵群組的座標系裡，原點（0 0）就是花心 */
+.site-loader .kl-petal {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  opacity: 0;
+  transform: scale(0.35) rotate(-30deg);
+  animation: kl-bloom 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(0.12s + var(--i) * 0.06s);
+}
+
+.site-loader .kl-word {
+  opacity: 0;
+  transform: translateX(-10px);
+  animation: kl-fade 0.35s ease-out 0.5s forwards;
+}
+.site-loader .kl-sub {
+  opacity: 0;
+  animation: kl-fade 0.3s ease-out 0.62s forwards;
+}
+
+@keyframes kl-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes kl-bloom {
+  to { opacity: 1; transform: none; }
+}
+@keyframes kl-fade {
+  to { opacity: 1; transform: none; }
+}
+@keyframes kl-lift {
+  to { transform: scale(1.04); }
+}
+@keyframes kl-out {
+  to { opacity: 0; visibility: hidden; }
+}
