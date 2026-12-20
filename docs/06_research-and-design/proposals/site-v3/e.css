@@ -689,3 +689,7 @@ details.e-solo > summary > svg { display: none; }
 .e-gifts li i svg, .e-gifts li i { width: 16px; height: 16px; color: var(--gold-d); margin-top: 3px; }
 .e-gifts li b { font-weight: 700; color: var(--ink); margin-right: 6px; }
 .e-optmore[hidden], .e-mmore[hidden], .e-tmore[hidden] { display: none !important; }
+/* 證書縮圖：桌機維持一排（可略縮），手機才換行 */
+.e-trust .ev.certs { flex-wrap: nowrap; }
+.e-trust .ev.certs button { flex: 0 1 44px; min-width: 34px; }
+@media (max-width: 767px) { .e-trust .ev.certs { flex-wrap: wrap; } }
