@@ -13,7 +13,7 @@ from content import *
 OUT = pathlib.Path(__file__).parent / 'mocks'
 ICONS = json.loads((pathlib.Path(__file__).parent / 'icons.json').read_text())
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">'
-GSAP = '<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>'
+GSAP = '<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>'
 EMB, OPEN = 'assets/emblem-mark.svg', 'assets/emblem-open.svg'
 NAV = ['關於豐盛之翼學苑', '療癒與培訓', '見證與實用內容']
 
@@ -377,41 +377,16 @@ if (nav) { const links = [...nav.querySelectorAll('a')], no = nav.querySelector(
     links.forEach((a, j) => a.classList.toggle('on', i === j)); no.textContent = String(i + 1).padStart(2, '0'); em.textContent = links[i].lastChild.textContent; }), { rootMargin: '-40% 0px -55% 0px' });
   document.querySelectorAll('.e-ch').forEach(c => io.observe(c)); }
 if (!STATIC && window.gsap) {
-  gsap.registerPlugin(ScrollTrigger, SplitText);
+  gsap.registerPlugin(ScrollTrigger);
   document.documentElement.classList.add('js-motion');
   const vh = () => innerHeight;
   // ① 閱讀進度線：頁首下方 2px 金線，跟著故事區捲動
   const prog = document.querySelector('.e-progress');
   if (prog) gsap.fromTo(prog, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.e-story', start: 'top 70%', end: 'bottom bottom', scrub: true } });
-  // 寬幅開場圖：慢慢放大進場，捲動時圖片在框內輕微位移（視差 6%）
-  gsap.utils.toArray('.e-open .ph').forEach(f => { gsap.from(f, { clipPath: 'inset(8% 6% 8% 6%)', duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: f, start: 'top 88%', once: true } });
-    gsap.fromTo(f.querySelector('img'), { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } }); });
-  // ② 章節轉場：金線由左畫開 → 插畫像翻頁一樣轉進來 → 章名逐行浮上（遮罩）
-  gsap.utils.toArray('.e-ch').forEach(ch => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: ch, start: 'top 82%', once: true } });
-    tl.from(ch.querySelector('.e-ch-rule'), { scaleX: 0, duration: .6, ease: 'power2.inOut' });
-    tl.from(ch.querySelector('.e-ch-no'), { opacity: 0, y: 8, duration: .4 }, '-=.5');
-  });
-  // ③ 標題與重點句：逐行浮上；不逐字，讀者不用等
-  document.fonts.ready.then(() => {
-    gsap.utils.toArray('.split, .e-end h2').forEach(el => SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true,
-      onSplit: self => gsap.from(self.lines, { yPercent: 105, duration: .7, stagger: .09, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }) }));
-  });
-  // ④ 內文：以段落為單位，在離閱讀位置還有一段距離時就淡入（頁面下緣 6%），眼睛到的時候字已經在
-  const RV = '.e-ch > p, .e-ch > h3, .e-lede, .e-sub, .e-checks li, .e-table tr, .e-qa details, .e-ice, .e-theta, .e-tl .yr, .e-compare .e-col, .e-voyage li, .e-cards figure, .e-path li, .e-pods li, .e-end > p, .e-end .e-route';
-  gsap.set(RV, { opacity: 0, y: 12 });
-  ScrollTrigger.batch(RV, { start: 'top 94%', once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: .5, stagger: .08, ease: 'power2.out', overwrite: true }) });
-  // ⑤ 捲動聚焦：圖示清單、課綱目錄，捲到哪一項就亮哪一項；讀過的保持清楚，下一項先淡
-  gsap.utils.toArray('.f-item').forEach(li => ScrollTrigger.create({ trigger: li, start: 'top 64%', end: 'bottom 64%',
-    onEnter: () => li.classList.add('on', 'read'), onLeave: () => li.classList.remove('on'), onEnterBack: () => li.classList.add('on'), onLeaveBack: () => li.classList.remove('on', 'read') }));
+  // 第十六版：減量。章節轉場、逐行浮上、段落淡入、捲動聚焦、配圖遮罩、冰山與航線都拿掉，
+  // 只留閱讀進度線（功能）與重點句金線（帶視線）；內容從一開始就完整顯示。
   // ⑥ 重點句金線：句子走到畫面中段時，金線從頭畫到尾，帶著視線往下
   gsap.utils.toArray('.e-pull').forEach(q => gsap.fromTo(q, { '--u': '0%' }, { '--u': '100%', ease: 'none', scrollTrigger: { trigger: q, start: 'top 72%', end: 'top 42%', scrub: .6 } }));
-  // 配圖：從遮罩中展開，貼著它的文字一起出現
-  gsap.utils.toArray('.e-pic').forEach(f => gsap.from(f, { clipPath: 'inset(12% 12% 12% 12% round 8px)', opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: f, start: 'top 85%', once: true } }));
-  // 冰山、航線：唯二跟著捲動速度走的畫面（短、不鎖住捲動）
-  const deep = document.querySelector('.e-ice .deep'); if (deep) gsap.from(deep, { opacity: 0, y: 30, duration: 1, scrollTrigger: { trigger: '.e-ice', start: 'top 75%' } });
-  const fill = document.querySelector('.e-voyage .fill');
-  if (fill) gsap.fromTo(fill, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.e-voyage', start: 'top 70%', end: 'bottom 45%', scrub: true } });
 }
 '''
 
@@ -431,7 +406,7 @@ def e_course():
     deliver = blocks(TB, '課綱', 'list')[0]['items']
     var = ''.join(f'<label class="e-opt slim{" on" if n == 0 else ""}" data-p="{p}" data-g="{g}" data-k="{esc(k)}"><input type="radio" name="v"{" checked" if n == 0 else ""}><span class="dot"></span><span class="nm">{esc(k)}</span><span class="pr">{nt(p)}</span></label>' for n, (k, p, g) in enumerate(BOOKING['basicDNA']))
     ppl = ''.join(f'<button class="{"on" if n == 0 else ""}" data-n="{(1, 2, 4)[n]}" data-d="{num(r[1]) or 0}"><b>{esc(r[0])}</b><small>{esc(r[1]) if n else ""}</small></button>' for n, r in enumerate(price_tbl['rows']))
-    chests = ''.join(f'<li tabindex="0" data-g="{n + 1}"><i class="lk">{ic("lock")}</i><i class="op">{ic("gift")}</i><b>{esc(kv(x)[0])}</b><p>{esc(kv(x)[1])}</p></li>' for n, x in enumerate(gifts))
+    chests = ''.join(f'<li data-g="{n + 1}"><i>{ic("gift")}</i><span><b>{esc(kv(x)[0])}</b>{esc(kv(x)[1])}</span></li>' for n, x in enumerate(gifts))
     end = sec(TB, '立即報名')
     end_note = next(b['text'] for b in end['blocks'] if b['type'] == 'p' and b['text'].startswith('('))
     endp = end['blocks'][0]['text']
@@ -446,7 +421,7 @@ def e_course():
 <div class="e-inst"><i>{ic('credit-card')}</i>{esc(inst_short)}</div>
 <div class="e-ctas"><a class="btn btn-gold e-cta">{esc(tc['enrollLabel'])} ↗</a><a class="btn btn-silver" href="#ch8">{esc(trial_label)}</a></div>
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
-<ul class="e-chests">{chests}</ul>
+<ul class="e-gifts" hidden>{chests}</ul>
 {miniproof(TB, key='basicdna', head='理性、感性兼具的療癒師')}
 {facts(lead_items, ['map-pin', 'clock', 'award', 'infinity'])}
 </aside>'''
@@ -513,7 +488,7 @@ def e_course():
 
 
 COURSE_JS = '''
-const vs = [...document.querySelectorAll('.e-opt')], ps = [...document.querySelectorAll('.e-ppl button')], cs = [...document.querySelectorAll('.e-chests li')];
+const vs = [...document.querySelectorAll('.e-opt')], ps = [...document.querySelectorAll('.e-ppl button')], cs = [...document.querySelectorAll('.e-gifts li')], gl = document.querySelector('.e-gifts');
 // 第八版：報名類型先列 3 個，其餘收在「+3」；選到後面的（例如網址帶 v=4）就自動展開
 const box = document.querySelector('.e-opts.rows'), more = document.querySelector('.e-optmore');
 const expand = () => { box.classList.add('all'); more.hidden = true; };
@@ -529,7 +504,7 @@ function update() {
   document.querySelectorAll('.now').forEach(e => e.textContent = fmt((p - dd) * nn));
   document.querySelector('.e-total .was').textContent = dd ? fmt(p * nn) : '';
   document.querySelectorAll('.sel').forEach(e => e.textContent = v.dataset.k + (nn > 1 ? ' ×' + nn : ''));
-  cs.forEach(c => c.classList.toggle('open', +c.dataset.g <= g));
+  cs.forEach(c => c.hidden = +c.dataset.g > g); gl.hidden = !g;
 }
 vs.forEach(o => o.addEventListener('click', () => { vs.forEach(x => x.classList.toggle('on', x === o)); update(); }));
 ps.forEach(b => b.addEventListener('click', () => { ps.forEach(x => x.classList.toggle('on', x === b)); n = +b.dataset.n; d = +b.dataset.d; update(); }));
@@ -617,7 +592,7 @@ const chips = [...document.querySelectorAll('.e-chips button')];
 chips.forEach(c => c.addEventListener('click', () => { chips.forEach(x => x.classList.toggle('on', x === c)); const f = c.dataset.f;
   document.querySelectorAll('.e-tile').forEach(t => t.classList.toggle('dim', !!f && !(t.dataset.need || '').split(' ').includes(f))); }));
 if (Q.has('need')) chips[+Q.get('need')].click();
-if (!STATIC && window.gsap) { gsap.registerPlugin(ScrollTrigger); gsap.utils.toArray('.e-grid, .e-map ol, .e-bundles').forEach(l => gsap.from(l.children, { y: 24, opacity: 0, stagger: .07, duration: .5, scrollTrigger: { trigger: l, start: 'top 82%' } })); }
+
 '''
 
 

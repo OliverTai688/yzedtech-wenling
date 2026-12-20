@@ -8,7 +8,7 @@
 <div class="bd"><b>愛情靈氣證照課程 (鬱金香熱情靈氣導師班)</b><small>療癒愛的創傷 × 吸引靈魂伴侶 × 掌握可立即變現的專業技能</small><p>8 小時完整實戰大綱，療癒心輪創傷、吸引正緣。</p><div class="pr">NT$ 12,520</div><div class="act"><a class="btn btn-gold sm">報名 ↗</a><a class="d-link">了解詳細服務說明 →</a></div></div></li><li class="e-tile nocover" data-id="mermaid-reiki-cert"><i class="rule"></i>
 <div class="bd"><b>人魚靈氣證照課程 (Mermaid Reiki)</b><small>喚醒深海極致魅力 × 臍輪療癒 × 重塑自愛與豐盛</small><p>喚醒深海魅力，重塑自愛與豐盛能量的覺醒之旅。</p><div class="pr">NT$ 12,520</div><div class="act"><a class="btn btn-gold sm">報名 ↗</a><a class="d-link">了解詳細服務說明 →</a></div></div></li></ul></section>
 <section class="e-shelf"><h2><small>03</small>工作坊・直覺力培訓</h2><ul class="e-grid"><li class="e-tile nocover" data-id="workshop"><i class="rule"></i>
-<div class="bd"><b>能量身心靈主題工作坊</b><small>輕量體驗與生活落地實作</small><p>3～4 小時輕量體驗，把能量工具帶回日常生活，零基礎即可上手。</p><div class="pr"></div><div class="act"><a class="btn btn-gold sm">報名 ↗</a><a class="d-link">了解詳細服務說明 →</a></div></div></li><li class="e-tile soon nocover"><i class="rule"></i><div class="bd"><b>直覺力培訓</b><small>喚醒你與生俱來的靈通天賦</small><p>透過系統化的直覺力訓練，你將學會清晰接收、辨識並運用自己的靈通感知，讓直覺成為你人生中最可靠的指引。</p><div class="act"><span class="o-soon">即將推出</span><a class="d-link">搶先登記，開課通知我 ↗</a></div></div></li></ul></section><div style="height:80px"></div></main><footer class="site-foot"><div class="wrap"><span>© 2026 豐盛之翼學苑</span><span>隱私權政策｜服務條款｜免責聲明</span></div></footer><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<div class="bd"><b>能量身心靈主題工作坊</b><small>輕量體驗與生活落地實作</small><p>3～4 小時輕量體驗，把能量工具帶回日常生活，零基礎即可上手。</p><div class="pr"></div><div class="act"><a class="btn btn-gold sm">報名 ↗</a><a class="d-link">了解詳細服務說明 →</a></div></div></li><li class="e-tile soon nocover"><i class="rule"></i><div class="bd"><b>直覺力培訓</b><small>喚醒你與生俱來的靈通天賦</small><p>透過系統化的直覺力訓練，你將學會清晰接收、辨識並運用自己的靈通感知，讓直覺成為你人生中最可靠的指引。</p><div class="act"><span class="o-soon">即將推出</span><a class="d-link">搶先登記，開課通知我 ↗</a></div></div></li></ul></section><div style="height:80px"></div></main><footer class="site-foot"><div class="wrap"><span>© 2026 豐盛之翼學苑</span><span>隱私權政策｜服務條款｜免責聲明</span></div></footer><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script>
 const Q = new URLSearchParams(location.search);
 const STATIC = Q.has('static') || matchMedia('(prefers-reduced-motion: reduce)').matches || /Line\//.test(navigator.userAgent);
@@ -27,41 +27,16 @@ if (nav) { const links = [...nav.querySelectorAll('a')], no = nav.querySelector(
     links.forEach((a, j) => a.classList.toggle('on', i === j)); no.textContent = String(i + 1).padStart(2, '0'); em.textContent = links[i].lastChild.textContent; }), { rootMargin: '-40% 0px -55% 0px' });
   document.querySelectorAll('.e-ch').forEach(c => io.observe(c)); }
 if (!STATIC && window.gsap) {
-  gsap.registerPlugin(ScrollTrigger, SplitText);
+  gsap.registerPlugin(ScrollTrigger);
   document.documentElement.classList.add('js-motion');
   const vh = () => innerHeight;
   // ① 閱讀進度線：頁首下方 2px 金線，跟著故事區捲動
   const prog = document.querySelector('.e-progress');
   if (prog) gsap.fromTo(prog, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.e-story', start: 'top 70%', end: 'bottom bottom', scrub: true } });
-  // 寬幅開場圖：慢慢放大進場，捲動時圖片在框內輕微位移（視差 6%）
-  gsap.utils.toArray('.e-open .ph').forEach(f => { gsap.from(f, { clipPath: 'inset(8% 6% 8% 6%)', duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: f, start: 'top 88%', once: true } });
-    gsap.fromTo(f.querySelector('img'), { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } }); });
-  // ② 章節轉場：金線由左畫開 → 插畫像翻頁一樣轉進來 → 章名逐行浮上（遮罩）
-  gsap.utils.toArray('.e-ch').forEach(ch => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: ch, start: 'top 82%', once: true } });
-    tl.from(ch.querySelector('.e-ch-rule'), { scaleX: 0, duration: .6, ease: 'power2.inOut' });
-    tl.from(ch.querySelector('.e-ch-no'), { opacity: 0, y: 8, duration: .4 }, '-=.5');
-  });
-  // ③ 標題與重點句：逐行浮上；不逐字，讀者不用等
-  document.fonts.ready.then(() => {
-    gsap.utils.toArray('.split, .e-end h2').forEach(el => SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true,
-      onSplit: self => gsap.from(self.lines, { yPercent: 105, duration: .7, stagger: .09, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }) }));
-  });
-  // ④ 內文：以段落為單位，在離閱讀位置還有一段距離時就淡入（頁面下緣 6%），眼睛到的時候字已經在
-  const RV = '.e-ch > p, .e-ch > h3, .e-lede, .e-sub, .e-checks li, .e-table tr, .e-qa details, .e-ice, .e-theta, .e-tl .yr, .e-compare .e-col, .e-voyage li, .e-cards figure, .e-path li, .e-pods li, .e-end > p, .e-end .e-route';
-  gsap.set(RV, { opacity: 0, y: 12 });
-  ScrollTrigger.batch(RV, { start: 'top 94%', once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: .5, stagger: .08, ease: 'power2.out', overwrite: true }) });
-  // ⑤ 捲動聚焦：圖示清單、課綱目錄，捲到哪一項就亮哪一項；讀過的保持清楚，下一項先淡
-  gsap.utils.toArray('.f-item').forEach(li => ScrollTrigger.create({ trigger: li, start: 'top 64%', end: 'bottom 64%',
-    onEnter: () => li.classList.add('on', 'read'), onLeave: () => li.classList.remove('on'), onEnterBack: () => li.classList.add('on'), onLeaveBack: () => li.classList.remove('on', 'read') }));
+  // 第十六版：減量。章節轉場、逐行浮上、段落淡入、捲動聚焦、配圖遮罩、冰山與航線都拿掉，
+  // 只留閱讀進度線（功能）與重點句金線（帶視線）；內容從一開始就完整顯示。
   // ⑥ 重點句金線：句子走到畫面中段時，金線從頭畫到尾，帶著視線往下
   gsap.utils.toArray('.e-pull').forEach(q => gsap.fromTo(q, { '--u': '0%' }, { '--u': '100%', ease: 'none', scrollTrigger: { trigger: q, start: 'top 72%', end: 'top 42%', scrub: .6 } }));
-  // 配圖：從遮罩中展開，貼著它的文字一起出現
-  gsap.utils.toArray('.e-pic').forEach(f => gsap.from(f, { clipPath: 'inset(12% 12% 12% 12% round 8px)', opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: f, start: 'top 85%', once: true } }));
-  // 冰山、航線：唯二跟著捲動速度走的畫面（短、不鎖住捲動）
-  const deep = document.querySelector('.e-ice .deep'); if (deep) gsap.from(deep, { opacity: 0, y: 30, duration: 1, scrollTrigger: { trigger: '.e-ice', start: 'top 75%' } });
-  const fill = document.querySelector('.e-voyage .fill');
-  if (fill) gsap.fromTo(fill, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.e-voyage', start: 'top 70%', end: 'bottom 45%', scrub: true } });
 }
 
 
@@ -69,6 +44,6 @@ const chips = [...document.querySelectorAll('.e-chips button')];
 chips.forEach(c => c.addEventListener('click', () => { chips.forEach(x => x.classList.toggle('on', x === c)); const f = c.dataset.f;
   document.querySelectorAll('.e-tile').forEach(t => t.classList.toggle('dim', !!f && !(t.dataset.need || '').split(' ').includes(f))); }));
 if (Q.has('need')) chips[+Q.get('need')].click();
-if (!STATIC && window.gsap) { gsap.registerPlugin(ScrollTrigger); gsap.utils.toArray('.e-grid, .e-map ol, .e-bundles').forEach(l => gsap.from(l.children, { y: 24, opacity: 0, stagger: .07, duration: .5, scrollTrigger: { trigger: l, start: 'top 82%' } })); }
+
 
 </script></body></html>

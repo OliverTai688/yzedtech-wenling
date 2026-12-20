@@ -677,3 +677,15 @@ details.e-solo > summary > svg { display: none; }
   .e-mmore { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 6px; padding: 12px; border: 1px dashed var(--line); background: transparent; color: var(--ink-3); font: 600 14px var(--sans); }
   .e-mmore svg { width: 16px; height: 16px; }
 }
+
+/* ───────── 第十六版：減量（PLN-009 §9.5） ───────── */
+/* 捲動聚焦拿掉後，清單一律清楚顯示 */
+.js-motion .f-item { opacity: 1; }
+.js-motion .e-list li.f-item.on i, .js-motion .e-list li.f-item i { background: #FFF4D6; color: var(--gold-d); transform: none; }
+/* 加碼禮：不再是上鎖／打開的寶箱，只列出目前報名類型包含的項目 */
+.e-gifts { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 8px; }
+.e-gifts[hidden], .e-gifts li[hidden] { display: none; }
+.e-gifts li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font: 400 13.5px/1.65 var(--sans); color: var(--ink-2); }
+.e-gifts li i svg, .e-gifts li i { width: 16px; height: 16px; color: var(--gold-d); margin-top: 3px; }
+.e-gifts li b { font-weight: 700; color: var(--ink); margin-right: 6px; }
+.e-optmore[hidden], .e-mmore[hidden], .e-tmore[hidden] { display: none !important; }
