@@ -124,12 +124,19 @@ def faq(oid):
     return '<div class="e-qa">' + ''.join(f'<details><summary>{esc(q["q"])}</summary>' + ''.join(f'<p>{esc(a)}</p>' for a in q['a']) + '</details>' for q in qa(oid)) + '</div>'
 
 
-def cover(oid):
-    """第一屏左側：老師的話（原文引言＋引言後一段）＋她的聲音（第一則媒體專訪）。"""
+NAME = '文齡 Keila'  # 原文子字串（媒體頁介紹），作為形象照的替代文字
+
+
+def photo(src, cls):
+    return f'<figure class="e-photo {cls}"><img src="assets/{src}" alt="{NAME}"></figure>'
+
+
+def cover(oid, src):
+    """第一屏左側：老師本人（客戶提供的形象照）＋老師的話（原文引言＋引言後一段）＋她的聲音（第一則媒體專訪）。"""
     lead = OFF[oid]['lead']
     ms = D['mediaShows'][0]; ep = ms['episodes'][0]
     voice = f'<a class="e-voice" href="{esc(ep["href"])}" target="_blank" rel="noopener"><i class="pl">{ic("play")}</i><span><small>{esc(ms["show"])}</small><b>{esc(ep["title"])}</b></span><i class="ar">{ic("headphones")}</i></a>'
-    return f'<div class="e-cover"><i class="bar"></i><p class="q">{esc(lead[0]["text"])}</p><p class="p">{esc(lead[1]["text"])}</p>{voice}</div>'
+    return f'<div class="e-cover">{photo(src, "d")}<i class="bar"></i><p class="q">{esc(lead[0]["text"])}</p><p class="p">{esc(lead[1]["text"])}</p>{voice}</div>'
 
 
 def facts(items, icons):
@@ -137,6 +144,9 @@ def facts(items, icons):
     return '<ul class="e-facts">' + ''.join(f'<li><i>{ic(i)}</i><span><b>{esc(kv(x)[0] or "")}</b>{esc(kv(x)[1])}</span></li>' for x, i in zip(items, icons)) + '</ul>'
 
 
+PHOTO_S, PHOTO_C = 'keila-bell.jpg', 'keila-wand.jpg'  # 雲端素材庫／形象照／Keila：0E8A9194、0E8A9181
+CERTS = [f'cert-theta-{i}.jpg' for i in range(1, 6)]  # 雲端素材庫／證書們：希塔導師 基礎DNA、進階DNA、深度挖掘、神與我、顯化與豐盛
+BOOKS = [('book-7weeks.jpg', '《七週遇見對的人》'), ('book-goodwoman.jpg', '《好女人的情場攻略》')]  # 雲端素材庫／首頁出版品圖
 TRUST_EXTRA = '具備 500+ 人次個案經驗與教學資歷'  # 原文子字串（靈性按摩頁對首席療癒師的介紹）
 
 
@@ -144,7 +154,10 @@ def trust():
     """第一屏下方的信任列：資歷（原文）＋媒體節目名稱（原文）。"""
     mp = D['mediaPartners']
     items = [(mp[2], 'badge-check'), (TRUST_EXTRA, 'users-round'), (mp[0], 'book-open'), (mp[1], 'radio')]
-    lis = ''.join(f'<li><i>{ic(i)}</i><span>{esc(t)}</span></li>' for t, i in items)
+    certs = '<span class="ev certs">' + ''.join(f'<a href="assets/{c}" target="_blank" rel="noopener"><img src="assets/{c}" alt="{esc(mp[2])}" loading="lazy"></a>' for c in CERTS) + '</span>'
+    books = '<span class="ev books">' + ''.join(f'<img src="assets/{b}" alt="{t}" loading="lazy">' for b, t in BOOKS) + '</span>'
+    ev = {0: certs, 2: books}
+    lis = ''.join(f'<li><i>{ic(i)}</i><span>{esc(t)}{ev.get(n, "")}</span></li>' for n, (t, i) in enumerate(items))
     shows = ''.join(f'<li>{esc(x["show"])}</li>' for x in D['mediaShows'])
     return f'<section class="e-trust"><div class="wrap"><div class="eyebrow">{esc(D["mediaIntro"]["label"])}</div><ul class="cred">{lis}</ul><ul class="shows">{shows}</ul></div></section>'
 
@@ -181,7 +194,7 @@ def e_service():
 <div class="e-ctas"><a class="btn btn-gold e-cta" data-track="outbound_booking">{esc(s['ctaText'])} ↗</a><a class="btn btn-silver">{esc(labels['lineLabel'])}</a></div>
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
 </aside>'''
-    gal = cover(P1)
+    gal = cover(P1, PHOTO_S)
     secs = o['sections']
     # 章 1：困擾 → 圖示
     s1 = secs[0]
@@ -228,7 +241,7 @@ def e_service():
     bar = f'<div class="e-sbar"><div class="wrap"><span class="t"><b>{esc(t1.strip())}</b><span class="sel">{esc(plans[dflt]["k"])}・{esc(plans[dflt]["min"])}</span></span>{chnav(titles)}<span class="now">{nt(tp)}</span><a class="btn btn-gold">{esc(s["ctaText"])} ↗</a></div><i class="e-progress"></i></div>'
     body = f'''{head()}{bar}<main>
 <nav class="e-crumb rel">{pin(1, '-4px', '-44px')}<a>{esc(labels['serviceBack'])}</a> / <a>{esc(D['serviceTypes'][0]['label'])}</a> / <span>{esc(t1.strip())}</span></nav>
-<section class="e-pdp"><div class="e-left">{gal}</div>{buy}</section>
+<section class="e-pdp">{photo(PHOTO_S, "m")}<div class="e-left">{gal}</div>{buy}</section>
 {trust()}
 <div class="e-story">{chs}</div>
 <section class="e-end"><img src="{OPEN}" alt=""><h2>{esc(end['title'])}</h2><p>{esc(endp)}</p><a class="btn btn-gold e-cta">{esc(s['ctaText'])} ↗</a>{route(end_note)}</section>
@@ -330,7 +343,7 @@ def e_course():
     trial_label = trial['title'].partition('：')[0]
     buy = f'''<aside class="e-buy rel" id="buy">{pin(2, '0', '-44px')}
 <div class="eyebrow">{esc(tc['thetaTrack'])}</div><h1 class="long">{esc(t1.strip())}</h1><div class="sub">{esc(t2.strip())}</div>
-<div class="e-cred"><i>{ic('badge-check')}</i>{esc(tc['credential'])}</div>
+<div class="e-cred"><i>{ic('badge-check')}</i>{esc(tc['credential'])}<a class="doc" href="assets/{CERTS[0]}" target="_blank" rel="noopener"><img src="assets/{CERTS[0]}" alt="{esc(tc['credential'])}"></a></div>
 <div class="e-lab">{esc(price_tbl['header'][0])}</div><div class="e-opts grid" role="radiogroup">{var}</div>
 <ul class="e-chests rel">{pin(3, '4px', '-44px')}{chests}</ul>
 <div class="e-ppl">{ppl}</div>
@@ -340,7 +353,7 @@ def e_course():
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
 {facts(lead_items, ['map-pin', 'clock', 'award', 'infinity'])}
 </aside>'''
-    gal = cover(TB)
+    gal = cover(TB, PHOTO_C)
     secs = o['sections']
     # 章 1：困擾 + 從業者
     s1 = secs[0]
@@ -392,7 +405,7 @@ def e_course():
     bar = f'<div class="e-sbar"><div class="wrap"><span class="t"><b>{esc(course["name"])}</b><span class="sel">基礎班</span></span>{chnav(titles)}<span class="now">{nt(20000)}</span><a class="btn btn-gold">{esc(tc["enrollLabel"])} ↗</a></div><i class="e-progress"></i></div>'
     body = f'''{head()}{bar}<main>
 <nav class="e-crumb rel">{pin(1, '-4px', '-44px')}<a>{esc(labels['courseBack'])}</a> / <a>{esc(tc['thetaTrack'])}</a> / <span>{esc(course['level'])}</span></nav>
-<section class="e-pdp"><div class="e-left">{gal}</div>{buy}</section>
+<section class="e-pdp">{photo(PHOTO_C, "m")}<div class="e-left">{gal}</div>{buy}</section>
 {trust()}
 <div class="e-story">{chs}</div>
 <section class="e-end"><img src="{OPEN}" alt=""><h2>{esc(end['title'])}</h2><p>{esc(endp)}</p><a class="btn btn-gold e-cta">{esc(tc['enrollLabel'])} ↗</a>{route(end_note)}</section>

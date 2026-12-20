@@ -445,3 +445,29 @@ body.dir-e { background: var(--paper); font-family: var(--sans); }
   .e-pdp { display: flex; flex-direction: column; } .e-pdp .e-buy { order: 1; } .e-pdp .e-left { order: 2; position: static; margin-top: 44px; }
 }
 .e-facts li { padding: 8px 0; font-size: 14px; line-height: 1.65; }
+
+/* ───────── 第五版：客戶素材（形象照、證書、書封） ───────── */
+.e-photo { margin: 0; overflow: hidden; border-radius: var(--r); background: #101B2E; aspect-ratio: 3 / 2; }
+.e-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.e-photo.m { display: none; }
+.e-cover { min-height: 0; padding-top: 0; }
+.e-cover .e-photo { margin-bottom: 30px; }
+.e-cover .q { font-size: clamp(22px, 2.1vw, 29px); }
+.e-cover .p { font-size: 16px; margin-top: 16px; }
+.e-voice { margin-top: 26px; }
+.e-trust .ev { display: flex; gap: 6px; margin-top: 12px; }
+.e-trust .ev.certs a { display: block; width: 44px; border: 1px solid var(--rule); background: #FFF; transition: transform .25s, box-shadow .25s; }
+.e-trust .ev.certs a:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(22, 19, 15, .12); }
+.e-trust .ev.certs img { display: block; width: 100%; aspect-ratio: 640 / 906; }
+.e-trust .ev.books { gap: 10px; }
+.e-trust .ev.books img { height: 78px; width: auto; box-shadow: 0 4px 12px rgba(22, 19, 15, .16); }
+.e-cred { flex-wrap: wrap; }
+.e-cred .doc { margin-left: 10px; display: inline-block; width: 26px; border: 1px solid var(--rule); background: #FFF; vertical-align: middle; }
+.e-cred .doc img { display: block; width: 100%; }
+@media (max-width: 1023px) {
+  .e-photo.m { display: block; order: 0; margin: 0 -24px 22px; border-radius: 0; }
+  .e-cover .e-photo.d { display: none; }
+}
+@media (max-width: 1023px) {
+  .e-photo.m { aspect-ratio: 16 / 10; margin-bottom: -18px; }
+}
