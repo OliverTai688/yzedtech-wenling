@@ -346,3 +346,10 @@ E 的解讀：詳細頁的上半部是經典商品頁（左圖、右購買框）
 **量測**：桌機服務頁 9.6 → 9.1 屏、課程頁 12.6 → 12.1 屏；第一屏的價格與按鈕位置不變。截圖：`screens/e12-*.jpg`。
 
 來源：[公平會薦證廣告規範說明](https://law.ftc.gov.tw/law/LawContent.aspx?id=FL037059)、[FTC Endorsement Guides FAQs](https://www.ftc.gov/system/files/documents/plain-language/pdf-0205-endorsement-guides-faqs_0.pdf)、[GOV.UK：1.4.5 Images of Text](https://alphagov.github.io/guide-to-wcag/sc/1.4.5.html)、[Baymard：Tours and experiences reviews](https://baymard.com/research-articles/tours-and-experiences-reviews)。
+
+### 10.13 第十三版：卡片改用每則自己的原始截圖（2026-12-20）
+
+- 客戶的「原始截圖」資料夾換了一個新的（舊的進了垃圾桶）；從新的下載心靈引渡人 18 張（編號 01～16、18、19，17 號原本就沒有）。
+- 用 OCR 比對文字，把 18 則見證各自對到一張原始截圖，全部唯一對上（比對分數 0.87～1.0，第二名都在 0.26 以下）；順序剛好與三合一圖裡的見證順序一致。對應記在 `tools/data/testimonials.json` 的 `raw` 欄。
+- 心靈引渡人的文字卡：署名左邊放那則的原始截圖小圖（整張縮小、不裁切），點了在燈箱看原圖；燈箱下方照客戶交代標「個人經驗分享，感受因人而異」。燈箱可在第 1 級的 8 張原始截圖間切換。
+- **希塔療癒基礎班還沒換**：資料夾有 7 張（01、02、03、17、18、19、20），但 Chrome 擋下了連續的自動下載，Google Drive 連接器也失效，目前卡片仍用三合一圖當證據。

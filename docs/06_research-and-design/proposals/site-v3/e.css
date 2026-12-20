@@ -638,3 +638,10 @@ body.dir-e { background: var(--paper); font-family: var(--sans); }
 .e-wallbox[open] summary svg:last-child { transform: rotate(180deg); }
 .e-wallbox .e-wall { margin-bottom: 0; }
 .e-wallbox .e-wall .ct { visibility: hidden; }
+
+/* ───────── 第十三版：卡片上的原始截圖 ───────── */
+.e-card.t figcaption { justify-content: flex-start; }
+.e-card.t .src.raw { width: auto; height: 80px; padding: 0; border-radius: 4px; overflow: hidden; background: #FFF; box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
+.e-card.t .src.raw img { display: block; height: 100%; width: auto; }
+.e-lb .disc { display: none; color: rgba(255, 255, 255, .8); font: 500 13px var(--sans); }
+.e-lb.raw .disc { display: inline; margin-left: 8px; }

@@ -131,6 +131,7 @@ def proofwall(key, name):
 TESTI = json.load(open('data/testimonials.json'))  # 第十二版：逐字抄自三合一圖，附風險分級（見檔內說明）
 DISC = '個人經驗分享，感受因人而異'  # 客戶交付說明指定的標示（客戶見證圖檔／說明.txt）
 SHOW = 3  # 先列幾則，其餘收在 +N
+RAWS = {k: [x['raw'] for x in v if x.get('raw') and x['tier'] == 1] for k, v in TESTI.items() if not k.startswith('_')}  # 第十三版：卡片上的原始截圖（燈箱一組）
 
 
 def postcards(oid, title_part='見證', wall=None):
@@ -141,10 +142,11 @@ def postcards(oid, title_part='見證', wall=None):
     items = [x for x in TESTI[key] if x['tier'] == 1]
     cards = ''
     for n, x in enumerate(items):
-        cards += (f'<figure class="e-card t{" more" if n >= SHOW else ""}"><div class="hd">{esc(x["head"])}</div><blockquote>{esc(x["quote"])}</blockquote>'
-                  f'<figcaption>{esc(x["sig"])}<button type="button" class="src" data-lb-set="v" data-lb="{x["img"] - 1}" aria-label="{esc(name)} {x["img"]}">{ic("image")}</button></figcaption></figure>')
+        cards += (f'<figure class="e-card t{" more" if n >= SHOW else ""}"><div class="hd">{esc(x["head"])}</div><blockquote>{esc(x["quote"])}</blockquote>' +
+                  (f'<figcaption><button type="button" class="src raw" data-lb-set="r" data-lb="{RAWS[key].index(x["raw"])}" aria-label="{esc(x["head"])}"><img src="assets/{x["raw"][:-4]}-t.jpg" alt="{esc(x["head"])}" loading="lazy"></button><span>{esc(x["sig"])}</span></figcaption></figure>' if x.get('raw') else
+                   f'<figcaption>{esc(x["sig"])}<button type="button" class="src" data-lb-set="v" data-lb="{x["img"] - 1}" aria-label="{esc(name)} {x["img"]}">{ic("image")}</button></figcaption></figure>'))
     more = f'<button type="button" class="e-tmore">+{len(items) - SHOW}{ic("chevron-down")}</button>' if len(items) > SHOW else ''
-    return (f'<div id="proofs"><div class="e-cards t">{cards}</div>{more}<p class="e-disc">{esc(DISC)}</p>'
+    return (f'<div id="proofs" data-raws=\'{json.dumps(RAWS[key])}\' data-disc="{esc(DISC)}"><div class="e-cards t">{cards}</div>{more}<p class="e-disc">{esc(DISC)}</p>'
             f'<details class="e-wallbox"><summary>{ic("files")}{PROOF_IMG[key]}{ic("chevron-down")}</summary>{proofwall(key, name)}</details></div>')
 
 
@@ -223,7 +225,7 @@ LB_JS = """
   const show = n => { k = (n + SRC.length) %% SRC.length; dlg.scrollTop = 0; img.src = 'assets/' + SRC[k]; no.textContent = (k + 1) + '／' + SRC.length; };
   addEventListener('DOMContentLoaded', () => { const tm = document.querySelector('.e-tmore'); if (tm) tm.onclick = () => { tm.previousElementSibling.classList.add('all'); tm.hidden = true; };
   const W = document.querySelector('.e-wall'); if (W && W.querySelector('.nav')) { const ul = W.querySelector('ul'), step = () => ul.querySelector('li').offsetWidth + 20; W.querySelector('.pv').onclick = () => ul.scrollBy({ left: -step(), behavior: 'smooth' }); W.querySelector('.nx').onclick = () => ul.scrollBy({ left: step(), behavior: 'smooth' }); } });
-  document.addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (b) { if (b.dataset.lbSet === 'v') SETS.v = JSON.parse(document.querySelector('.e-wall').dataset.files); SRC = SETS[b.dataset.lbSet || 't']; dlg.classList.toggle('tall', b.dataset.lbSet === 'v'); dlg.scrollTop = 0; img.alt = b.getAttribute('aria-label') || img.alt; show(+b.dataset.lb); dlg.showModal(); } });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (b) { if (b.dataset.lbSet === 'v') SETS.v = JSON.parse(document.querySelector('.e-wall').dataset.files); if (b.dataset.lbSet === 'r') SETS.r = JSON.parse(document.getElementById('proofs').dataset.raws); dlg.classList.toggle('raw', b.dataset.lbSet === 'r'); const dc = dlg.querySelector('.disc'); if (dc) dc.textContent = b.dataset.lbSet === 'r' ? document.getElementById('proofs').dataset.disc : ''; SRC = SETS[b.dataset.lbSet || 't']; dlg.classList.toggle('tall', b.dataset.lbSet === 'v'); dlg.scrollTop = 0; img.alt = b.getAttribute('aria-label') || img.alt; show(+b.dataset.lb); dlg.showModal(); } });
   dlg.querySelector('.prev').onclick = () => show(k - 1);
   dlg.querySelector('.next').onclick = () => show(k + 1);
   dlg.querySelector('.cls').onclick = () => dlg.close();
@@ -231,7 +233,7 @@ LB_JS = """
   dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(k - 1); if (e.key === 'ArrowRight') show(k + 1); });
 })();
 """ % json.dumps({k: v[1] for k, v in SETS.items()})
-LIGHTBOX = (f'<dialog class="e-lb"><img alt="{esc(D["mediaPartners"][2])}"><div class="bar"><button type="button" class="prev" aria-label="←">{ic("chevron-left")}</button><span class="no"></span>'
+LIGHTBOX = (f'<dialog class="e-lb"><img alt="{esc(D["mediaPartners"][2])}"><div class="bar"><button type="button" class="prev" aria-label="←">{ic("chevron-left")}</button><span class="no"></span><small class="disc"></small>'
             f'<button type="button" class="next" aria-label="→">{ic("chevron-right")}</button><button type="button" class="cls" aria-label="×">{ic("x")}</button></div></dialog><script>{LB_JS}</script>')
 
 
