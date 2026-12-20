@@ -118,7 +118,7 @@ def postcards(oid, title_part='見證'):
     out = ''
     for n, x in enumerate(proofs(oid, title_part)):
         out += f'<figure class="e-card"><div class="shot"><i>{ic("image")}</i><small>LINE 截圖｜去識別化，待客戶提供</small></div><span class="stamp">{esc(x["cat"])}</span><div class="hd">{esc(x["head"])}</div><blockquote>{esc(x["quote"])}</blockquote><figcaption>{esc(x["sig"])}</figcaption></figure>'
-    return f'<div class="e-cards">{out}</div>'
+    return f'<div class="e-cards" id="proofs">{out}</div>'
 
 
 def faq(oid):
@@ -132,14 +132,40 @@ def photo(src, cls):
     return f'<figure class="e-photo {cls}"><img src="assets/{src}" alt="{NAME}"></figure>'
 
 
-def cover(oid, src, cred):
-    """第一屏左側（第六版）：老師本人（煙供形象照）＋看得清楚的導師證書，並排；接著引言後那一段與她的聲音。不放引言。"""
-    lead = OFF[oid]['lead']
+THP_LABEL = '具備美國官方認證希塔療癒師資格'  # 原文（心靈引渡人頁對首席療癒師的介紹）
+
+
+def certbig(k, cred):
+    """第一屏：一份看得清楚的證書（比照片小），右上角標出這一組共幾份，點了放大、可左右切換。"""
+    m, n = SETS[k]
+    return (f'<figure class="e-certbig {"land" if k == "p" else ""}"><button type="button" data-lb-set="{k}" data-lb="0" aria-label="{esc(cred)}"><span class="stack"><img src="assets/{m[0]}" alt="{esc(cred)}"></span>'
+            f'<span class="cnt"><i>{ic("files")}</i>{len(m)}</span><i class="zm">{ic("zoom-in")}</i></button>'
+            f'<figcaption><i>{ic("badge-check")}</i><span>{esc(cred)}</span></figcaption></figure>')
+
+
+def certm(k, cred):
+    """手機：形象照下方一張橫的證書卡（縮圖＋資歷＋份數），點了放大。"""
+    m, n = SETS[k]
+    return (f'<button type="button" class="e-certm" data-lb-set="{k}" data-lb="0"><img src="assets/{m[0]}" alt="{esc(cred)}">'
+            f'<span><i>{ic("badge-check")}</i>{esc(cred)}</span><b><i>{ic("files")}</i>{len(m)}</b><i class="zm">{ic("zoom-in")}</i></button>')
+
+
+def cover(oid, src, k, cred):
+    """第一屏左側（第七版）：形象照為主（大）、證書為輔（小），並排；下方是她的聲音。不放引言，引言後那段移到信任列下方。"""
     ms = D['mediaShows'][0]; ep = ms['episodes'][0]
     voice = f'<a class="e-voice" href="{esc(ep["href"])}" target="_blank" rel="noopener"><i class="pl">{ic("play")}</i><span><small>{esc(ms["show"])}</small><b>{esc(ep["title"])}</b></span><i class="ar">{ic("headphones")}</i></a>'
-    cert = (f'<figure class="e-certbig"><button type="button" data-lb="0" aria-label="{esc(cred)}"><span class="stack"><img src="assets/{CERTS_M[0]}" alt="{esc(cred)}"></span><i class="zm">{ic("zoom-in")}</i></button>'
-            f'<figcaption><i>{ic("badge-check")}</i><span>{esc(cred)}</span><b>1<small>／{len(CERTS)}</small></b></figcaption></figure>')
-    return f'<div class="e-cover"><div class="e-who">{photo(src, "d")}{cert}</div><p class="p">{esc(lead[1]["text"])}</p>{voice}</div>'
+    stat = f'<p class="e-stat"><b>500+</b><span>{esc(TRUST_EXTRA)}</span></p>' if k == 'p' else ''
+    return f'<div class="e-cover"><div class="e-who">{photo(src, "d")}<div class="side">{stat}{certbig(k, cred)}</div></div>{voice}</div>'
+
+
+def lead_p(oid):
+    return f'<section class="e-intro"><p>{esc(OFF[oid]["lead"][1]["text"])}</p></section>'
+
+
+def miniproof(oid, title_part='見證'):
+    """購買框：決定的地方放一則短見證（原文標題＋署名），點了跳到見證章。"""
+    x = proofs(oid, title_part)[0]
+    return f'<a class="e-mproof" href="#proofs"><i>{ic("quote")}</i><span><b>{esc(x["head"])}</b><small>{esc(x["sig"])}</small></span></a>'
 
 
 def facts(items, icons):
@@ -147,27 +173,31 @@ def facts(items, icons):
     return '<ul class="e-facts">' + ''.join(f'<li><i>{ic(i)}</i><span><b>{esc(kv(x)[0] or "")}</b>{esc(kv(x)[1])}</span></li>' for x, i in zip(items, icons)) + '</ul>'
 
 
-PHOTO_S, PHOTO_C = 'keila-offer-a.jpg', 'keila-offer-b.jpg'  # 雲端素材庫／形象照／Keila：0E8A9194、0E8A9190（煙供，看得到銅杯），裁成 4:5
+PHOTO_S, PHOTO_C = 'keila-offer-a.jpg', 'keila-offer-d.jpg'  # 雲端素材庫／形象照／Keila：0E8A9194、0E8A9193（煙供，臉與銅杯都清楚），裁成 4:5
 PHOTO_SM, PHOTO_CM = 'keila-bell.jpg', 'keila-offer-c.jpg'  # 手機最上方（橫幅，看得到銅杯）：0E8A9194、0E8A9193
 CERTS = [f'cert-theta-{i}.jpg' for i in range(1, 6)]  # 大圖（燈箱）1400px
-CERTS_M = [f'cert-theta-{i}-m.jpg' for i in range(1, 6)]  # 顯示用 600px  # 雲端素材庫／證書們：希塔導師 基礎DNA、進階DNA、深度挖掘、神與我、顯化與豐盛
+CERTS_M = [f'cert-theta-{i}-m.jpg' for i in range(1, 6)]  # 顯示用 600px
+THP = [f'cert-thp-{i}.jpg' for i in range(1, 4)]  # 雲端素材庫／證書們：希塔療癒師 基礎DNA、進階DNA、深度挖掘（原文「官方認證療癒師 (基礎/進階/深度挖掘/)」）
+THP_M = [f'cert-thp-{i}-m.jpg' for i in range(1, 4)]
+SETS = {'t': (CERTS_M, CERTS), 'p': (THP_M, THP)}  # 導師證書、療癒師證書  # 雲端素材庫／證書們：希塔導師 基礎DNA、進階DNA、深度挖掘、神與我、顯化與豐盛
 BOOKS = [('book-7weeks.jpg', '《七週遇見對的人》'), ('book-goodwoman.jpg', '《好女人的情場攻略》')]  # 雲端素材庫／首頁出版品圖
 TRUST_EXTRA = '具備 500+ 人次個案經驗與教學資歷'  # 原文子字串（靈性按摩頁對首席療癒師的介紹）
 
 
 LB_JS = """
 (() => {
-  const SRC = %s, dlg = document.querySelector('.e-lb'), img = dlg.querySelector('img'), no = dlg.querySelector('.no');
-  let k = 0;
+  const SETS = %s, dlg = document.querySelector('.e-lb'), img = dlg.querySelector('img'), no = dlg.querySelector('.no');
+  let k = 0, SRC = SETS.t;
+  if (new URLSearchParams(location.search).get('shots') === '0') document.documentElement.classList.add('noshots');
   const show = n => { k = (n + SRC.length) %% SRC.length; img.src = 'assets/' + SRC[k]; no.textContent = (k + 1) + '／' + SRC.length; };
-  document.addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (b) { show(+b.dataset.lb); dlg.showModal(); } });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (b) { SRC = SETS[b.dataset.lbSet || 't']; img.alt = b.getAttribute('aria-label') || img.alt; show(+b.dataset.lb); dlg.showModal(); } });
   dlg.querySelector('.prev').onclick = () => show(k - 1);
   dlg.querySelector('.next').onclick = () => show(k + 1);
   dlg.querySelector('.cls').onclick = () => dlg.close();
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(k - 1); if (e.key === 'ArrowRight') show(k + 1); });
 })();
-""" % json.dumps(CERTS)
+""" % json.dumps({k: v[1] for k, v in SETS.items()})
 LIGHTBOX = (f'<dialog class="e-lb"><img alt="{esc(D["mediaPartners"][2])}"><div class="bar"><button type="button" class="prev" aria-label="←">{ic("chevron-left")}</button><span class="no"></span>'
             f'<button type="button" class="next" aria-label="→">{ic("chevron-right")}</button><button type="button" class="cls" aria-label="×">{ic("x")}</button></div></dialog><script>{LB_JS}</script>')
 
@@ -176,7 +206,7 @@ def trust():
     """第一屏下方的信任列：資歷（原文）＋媒體節目名稱（原文）。"""
     mp = D['mediaPartners']
     items = [(mp[2], 'badge-check'), (TRUST_EXTRA, 'users-round'), (mp[0], 'book-open'), (mp[1], 'radio')]
-    certs = '<span class="ev certs">' + ''.join(f'<button type="button" data-lb="{n}"><img src="assets/{c}" alt="{esc(mp[2])}" loading="lazy"></button>' for n, c in enumerate(CERTS_M)) + '</span>'
+    certs = '<span class="ev certs">' + ''.join(f'<button type="button" data-lb-set="t" data-lb="{n}"><img src="assets/{c}" alt="{esc(mp[2])}" loading="lazy"></button>' for n, c in enumerate(CERTS_M)) + '</span>'
     books = '<span class="ev books">' + ''.join(f'<img src="assets/{b}" alt="{t}" loading="lazy">' for b, t in BOOKS) + '</span>'
     ev = {0: certs, 2: books}
     lis = ''.join(f'<li><i>{ic(i)}</i><span>{esc(t)}{ev.get(n, "")}</span></li>' for n, (t, i) in enumerate(items))
@@ -215,8 +245,9 @@ def e_service():
 <div class="e-total"><span class="now">{nt(tp)}</span><s class="was"></s><span class="sel">{esc(plans[dflt]['min'])}</span></div>
 <div class="e-ctas"><a class="btn btn-gold e-cta" data-track="outbound_booking">{esc(s['ctaText'])} ↗</a><a class="btn btn-silver">{esc(labels['lineLabel'])}</a></div>
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
+{miniproof(P1)}
 </aside>'''
-    gal = cover(P1, PHOTO_S, D['mediaPartners'][2])
+    gal = cover(P1, PHOTO_S, 'p', THP_LABEL)
     secs = o['sections']
     # 章 1：困擾 → 圖示
     s1 = secs[0]
@@ -263,8 +294,9 @@ def e_service():
     bar = f'<div class="e-sbar"><div class="wrap"><span class="t"><b>{esc(t1.strip())}</b><span class="sel">{esc(plans[dflt]["k"])}・{esc(plans[dflt]["min"])}</span></span>{chnav(titles)}<span class="now">{nt(tp)}</span><a class="btn btn-gold">{esc(s["ctaText"])} ↗</a></div><i class="e-progress"></i></div>'
     body = f'''{head()}{bar}<main>
 <nav class="e-crumb rel">{pin(1, '-4px', '-44px')}<a>{esc(labels['serviceBack'])}</a> / <a>{esc(D['serviceTypes'][0]['label'])}</a> / <span>{esc(t1.strip())}</span></nav>
-<section class="e-pdp">{photo(PHOTO_SM, "m")}<div class="e-left">{gal}</div>{buy}</section>
+<section class="e-pdp">{photo(PHOTO_SM, "m")}{certm('p', THP_LABEL)}<div class="e-left">{gal}</div>{buy}</section>
 {trust()}
+{lead_p(P1)}
 <div class="e-story">{chs}</div>
 <section class="e-end"><img src="{OPEN}" alt=""><h2>{esc(end['title'])}</h2><p>{esc(endp)}</p><a class="btn btn-gold e-cta">{esc(s['ctaText'])} ↗</a>{route(end_note)}</section>
 </main>
@@ -373,9 +405,10 @@ def e_course():
 <div class="e-inst"><i>{ic('credit-card')}</i>{esc(inst_short)}</div>
 <div class="e-ctas"><a class="btn btn-gold e-cta">{esc(tc['enrollLabel'])} ↗</a><a class="btn btn-silver" href="#ch8">{esc(trial_label)}</a></div>
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
+{miniproof(TB)}
 {facts(lead_items, ['map-pin', 'clock', 'award', 'infinity'])}
 </aside>'''
-    gal = cover(TB, PHOTO_C, tc['credential'])
+    gal = cover(TB, PHOTO_C, 't', tc['credential'])
     secs = o['sections']
     # 章 1：困擾 + 從業者
     s1 = secs[0]
@@ -427,8 +460,9 @@ def e_course():
     bar = f'<div class="e-sbar"><div class="wrap"><span class="t"><b>{esc(course["name"])}</b><span class="sel">基礎班</span></span>{chnav(titles)}<span class="now">{nt(20000)}</span><a class="btn btn-gold">{esc(tc["enrollLabel"])} ↗</a></div><i class="e-progress"></i></div>'
     body = f'''{head()}{bar}<main>
 <nav class="e-crumb rel">{pin(1, '-4px', '-44px')}<a>{esc(labels['courseBack'])}</a> / <a>{esc(tc['thetaTrack'])}</a> / <span>{esc(course['level'])}</span></nav>
-<section class="e-pdp">{photo(PHOTO_CM, "m")}<div class="e-left">{gal}</div>{buy}</section>
+<section class="e-pdp">{photo(PHOTO_CM, "m")}{certm('t', tc['credential'])}<div class="e-left">{gal}</div>{buy}</section>
 {trust()}
+{lead_p(TB)}
 <div class="e-story">{chs}</div>
 <section class="e-end"><img src="{OPEN}" alt=""><h2>{esc(end['title'])}</h2><p>{esc(endp)}</p><a class="btn btn-gold e-cta">{esc(tc['enrollLabel'])} ↗</a>{route(end_note)}</section>
 </main>
