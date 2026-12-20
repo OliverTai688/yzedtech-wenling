@@ -1,4 +1,6 @@
 # 版本 E：「故事書 × 經典商品頁」
+# 第四版（無圖）：不用任何生成圖片。第一屏左側換成老師的話（原文引言）＋她的聲音（媒體專訪），第一屏下方是信任列；
+# 注意事項獨立成章、移到常見問題前；總覽卡片的封面也換成引言。
 # 上半部是經典商品頁（左圖、右購買框：選方案 → 選次數／人數 → 金額 → 立即預約），讓訪客在第一屏就能完成選擇；
 # 往下捲是故事書章節（書籤進度、圖示＋滑過展開、冰山、航線、明信片見證），回答「為什麼要買、適不適合我」。
 # 購買目前跳轉到預約系統（booking.wenling.tw，Boostime），購買框做成可替換元件，日後換成站內購物車只改這一處。
@@ -31,7 +33,7 @@ PLATE = {'pain': ('E-P01', '迴圈裡打轉的小船'), 'principle': ('E-P02', '
 
 def pair(code, note, inner, flip=False):
     """圖文並排：插圖貼著它所配的那段原文；圖在捲動時停住，文字往下走。"""
-    return f'<div class="e-pair{" flip" if flip else ""}"><figure class="e-pic">{ph(code, note)}</figure><div class="e-pair-t">{inner}</div></div>'
+    return f'<div class="e-solo">{inner}</div>'
 
 
 def ic(n):
@@ -96,7 +98,7 @@ def reveal_icons(items, icons, cls='e-icons', on=None):
 
 
 def chapter(n, title, inner, art=None, pinhtml='', icon='bookmark'):
-    a = f'<figure class="e-open">{ph(art[0], art[1], "wide")}</figure>' if art else ''
+    a = ''  # 第四版：不用寬幅開場圖
     return f'<section class="e-ch rel" id="ch{n}" data-ch="{n}">{pinhtml}{a}<i class="e-ch-rule"></i><header class="e-ch-hd"><div><div class="e-ch-no"><i>{ic(icon)}</i>{n:02d}</div><h2 class="split">{esc(title)}</h2></div></header>{inner}</section>'
 
 
@@ -120,6 +122,31 @@ def postcards(oid, title_part='見證'):
 
 def faq(oid):
     return '<div class="e-qa">' + ''.join(f'<details><summary>{esc(q["q"])}</summary>' + ''.join(f'<p>{esc(a)}</p>' for a in q['a']) + '</details>' for q in qa(oid)) + '</div>'
+
+
+def cover(oid):
+    """第一屏左側：老師的話（原文引言＋引言後一段）＋她的聲音（第一則媒體專訪）。"""
+    lead = OFF[oid]['lead']
+    ms = D['mediaShows'][0]; ep = ms['episodes'][0]
+    voice = f'<a class="e-voice" href="{esc(ep["href"])}" target="_blank" rel="noopener"><i class="pl">{ic("play")}</i><span><small>{esc(ms["show"])}</small><b>{esc(ep["title"])}</b></span><i class="ar">{ic("headphones")}</i></a>'
+    return f'<div class="e-cover"><i class="bar"></i><p class="q">{esc(lead[0]["text"])}</p><p class="p">{esc(lead[1]["text"])}</p>{voice}</div>'
+
+
+def facts(items, icons):
+    """購買框：進行方式等基本資訊，一直顯示（不再滑過才看得到）。"""
+    return '<ul class="e-facts">' + ''.join(f'<li><i>{ic(i)}</i><span><b>{esc(kv(x)[0] or "")}</b>{esc(kv(x)[1])}</span></li>' for x, i in zip(items, icons)) + '</ul>'
+
+
+TRUST_EXTRA = '具備 500+ 人次個案經驗與教學資歷'  # 原文子字串（靈性按摩頁對首席療癒師的介紹）
+
+
+def trust():
+    """第一屏下方的信任列：資歷（原文）＋媒體節目名稱（原文）。"""
+    mp = D['mediaPartners']
+    items = [(mp[2], 'badge-check'), (TRUST_EXTRA, 'users-round'), (mp[0], 'book-open'), (mp[1], 'radio')]
+    lis = ''.join(f'<li><i>{ic(i)}</i><span>{esc(t)}</span></li>' for t, i in items)
+    shows = ''.join(f'<li>{esc(x["show"])}</li>' for x in D['mediaShows'])
+    return f'<section class="e-trust"><div class="wrap"><div class="eyebrow">{esc(D["mediaIntro"]["label"])}</div><ul class="cred">{lis}</ul><ul class="shows">{shows}</ul></div></section>'
 
 
 def gallery(code, note):
@@ -147,14 +174,14 @@ def e_service():
     guar = blocks(P1, '方案', 'list')[0]['items']
     buy = f'''<aside class="e-buy rel" id="buy">{pin(2, '0', '-44px')}
 <div class="eyebrow">{esc(D['serviceTypes'][0]['label'])}</div><h1>{esc(t1.strip())}</h1><div class="sub">{esc(t2.strip())}</div>
+{facts(lead_items, ['headphones', 'user-round', 'file-text'])}
 <div class="e-lab">{esc(labels['groups']['plans'])}</div><div class="e-opts" role="radiogroup">{opts}</div>
 <div class="e-qty rel">{pin(3, '-6px', '-44px')}{qty}</div>
 <div class="e-total"><span class="now">{nt(tp)}</span><s class="was"></s><span class="sel">{esc(plans[dflt]['min'])}</span></div>
 <div class="e-ctas"><a class="btn btn-gold e-cta" data-track="outbound_booking">{esc(s['ctaText'])} ↗</a><a class="btn btn-silver">{esc(labels['lineLabel'])}</a></div>
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
-{reveal_icons(lead_items, ['video', 'user-round', 'file-text'], 'e-icons mini', on=-1)}
 </aside>'''
-    gal = gallery(MAIN[P1], '商品主圖：渡口晨光、小船與金色航線（4:3，總覽封面沿用）')
+    gal = cover(P1)
     secs = o['sections']
     # 章 1：困擾 → 圖示
     s1 = secs[0]
@@ -185,21 +212,24 @@ def e_service():
     prep_h = blocks(P1, '施作', 'h')[0]['text']
     c4 += pair('E-I04', '配圖：安靜的房間、耳機、溫開水與抱枕（配：行前準備）', f'<h3>{esc(prep_h)}</h3>' + reveal_icons(blocks(P1, '施作', 'list')[0]['items'], ['headphones', 'sparkles', 'feather'], 'e-icons three'), flip=True)
     c5 = postcards(P1)
-    c6 = faq(P1)
     notes = sec(P1, '注意事項')
-    c6 += f'<div class="e-qa"><details><summary>{esc(notes["title"])}</summary><ul class="e-checks">' + ''.join(f'<li>{esc(x)}</li>' for x in notes['blocks'][0]['items']) + '</ul></details></div>'
-    titles = [secs[i]['title'] for i in range(6)]
+    # 第四版：注意事項（醫療免責、退費改期、本人意願）獨立成章，放在常見問題前，全部攤開
+    c6 = '<ul class="e-checks e-safe">' + ''.join(f'<li><i>{ic(("shield-check", "calendar-check", "user-round")[n % 3])}</i><span>{esc(x)}</span></li>' for n, x in enumerate(notes['blocks'][0]['items'])) + '</ul>'
+    c7 = faq(P1)
+    titles = [secs[i]['title'] for i in range(5)] + [notes['title'], secs[5]['title']]
     chs = chapter(1, titles[0], c1, None, pin(5, '20px', '-44px'), 'compass') + \
         chapter(2, titles[1], c2, ('E-F01', '寬幅開場圖 21:9：平靜湖面，水面下透出光'), '', 'mountain') + \
         chapter(3, titles[2], c3, None, '', 'gift') + \
         chapter(4, titles[3], c4, ('E-F02', '寬幅開場圖 21:9：晨光中的渡口'), '', 'ship') + \
         chapter(5, titles[4], c5, None, '', 'feather') + \
-        chapter(6, titles[5], c6, None, '', 'book-open')
+        chapter(6, titles[5], c6, None, '', 'shield-check') + \
+        chapter(7, titles[6], c7, None, '', 'book-open')
     endp = next(b['text'] for b in end['blocks'] if b['type'] == 'p')
     bar = f'<div class="e-sbar"><div class="wrap"><span class="t"><b>{esc(t1.strip())}</b><span class="sel">{esc(plans[dflt]["k"])}・{esc(plans[dflt]["min"])}</span></span>{chnav(titles)}<span class="now">{nt(tp)}</span><a class="btn btn-gold">{esc(s["ctaText"])} ↗</a></div><i class="e-progress"></i></div>'
     body = f'''{head()}{bar}<main>
 <nav class="e-crumb rel">{pin(1, '-4px', '-44px')}<a>{esc(labels['serviceBack'])}</a> / <a>{esc(D['serviceTypes'][0]['label'])}</a> / <span>{esc(t1.strip())}</span></nav>
-<section class="e-pdp"><div class="e-left">{gal}<p class="e-quote">{esc(quote)}</p></div>{buy}</section>
+<section class="e-pdp"><div class="e-left">{gal}</div>{buy}</section>
+{trust()}
 <div class="e-story">{chs}</div>
 <section class="e-end"><img src="{OPEN}" alt=""><h2>{esc(end['title'])}</h2><p>{esc(endp)}</p><a class="btn btn-gold e-cta">{esc(s['ctaText'])} ↗</a>{route(end_note)}</section>
 </main>
@@ -308,9 +338,9 @@ def e_course():
 <div class="e-inst"><i>{ic('credit-card')}</i>{esc(inst_short)}</div>
 <div class="e-ctas"><a class="btn btn-gold e-cta">{esc(tc['enrollLabel'])} ↗</a><a class="btn btn-silver" href="#ch8">{esc(trial_label)}</a></div>
 <div class="rel">{pin(4, '6px', '-44px')}{route(end_note)}</div>
-{reveal_icons(lead_items, ['map-pin', 'clock', 'award', 'infinity'], 'e-icons mini', on=-1)}
+{facts(lead_items, ['map-pin', 'clock', 'award', 'infinity'])}
 </aside>'''
-    gal = gallery(MAIN[TB], '商品主圖：晨光教室、小班圍坐（4:3，總覽封面沿用）')
+    gal = cover(TB)
     secs = o['sections']
     # 章 1：困擾 + 從業者
     s1 = secs[0]
@@ -362,7 +392,8 @@ def e_course():
     bar = f'<div class="e-sbar"><div class="wrap"><span class="t"><b>{esc(course["name"])}</b><span class="sel">基礎班</span></span>{chnav(titles)}<span class="now">{nt(20000)}</span><a class="btn btn-gold">{esc(tc["enrollLabel"])} ↗</a></div><i class="e-progress"></i></div>'
     body = f'''{head()}{bar}<main>
 <nav class="e-crumb rel">{pin(1, '-4px', '-44px')}<a>{esc(labels['courseBack'])}</a> / <a>{esc(tc['thetaTrack'])}</a> / <span>{esc(course['level'])}</span></nav>
-<section class="e-pdp"><div class="e-left">{gal}<p class="e-quote">{esc(quote)}</p></div>{buy}</section>
+<section class="e-pdp"><div class="e-left">{gal}</div>{buy}</section>
+{trust()}
 <div class="e-story">{chs}</div>
 <section class="e-end"><img src="{OPEN}" alt=""><h2>{esc(end['title'])}</h2><p>{esc(endp)}</p><a class="btn btn-gold e-cta">{esc(tc['enrollLabel'])} ↗</a>{route(end_note)}</section>
 </main>
@@ -421,6 +452,17 @@ def plan_names(oid):
     return []
 
 
+def lead_quote(oid):
+    """引言可能跨好幾段：從第一段接到以」結尾的那一段為止（原文逐段相接）。"""
+    if oid not in OFF: return ''
+    out = []
+    for b in OFF[oid]['lead']:
+        if b['type'] != 'p': break
+        out.append(b['text'])
+        if b['text'].rstrip().endswith('」'): break
+    return ''.join(out) if out and out[0].startswith('「') and out[-1].rstrip().endswith('」') else ''
+
+
 def tile(oid, n, cta, cta_label, info_label, hov=False, code=None, soon=None):
     t1, _, t2 = OFF[oid]['title'].partition('｜') if oid in OFF else (oid, '', '')
     pr = (price_range(oid, first_only=oid not in blurbs)) if oid in OFF else ''
@@ -428,7 +470,7 @@ def tile(oid, n, cta, cta_label, info_label, hov=False, code=None, soon=None):
     peek = '<ul class="peek">' + ''.join(f'<li>{esc(x)}</li>' for x in pn) + '</ul>' if pn else ''
     blurb = blurbs.get(oid) or D['courseBlurbs'].get(oid, '')
     act = f'<a class="btn btn-gold sm">{esc(cta_label)} ↗</a><a class="d-link">{esc(info_label)} →</a>' if not soon else f'<span class="o-soon">{esc(soon[0])}</span><a class="d-link">{esc(soon[1])} ↗</a>'
-    return f'''<li class="e-tile{' hov' if hov else ''}" data-id="{oid}"><div class="img">{ph(MAIN.get(oid, code or f"E-C{n:02d}"), "沿用商品主圖")}{peek}</div>
+    return f'''<li class="e-tile{' hov' if hov else ''}" data-id="{oid}"><div class="img qt"><i class="bar"></i><p>{esc(lead_quote(oid))}</p>{peek}</div>
 <div class="bd"><b>{esc(t1.strip())}</b><small>{esc(t2.strip())}</small><p>{esc(blurb)}</p><div class="pr">{esc(pr)}</div><div class="act">{act}</div></div></li>'''
 
 
@@ -479,7 +521,7 @@ def e_training():
     ws = ''.join(tile(c['id'], 9, '', tc['enrollLabel'], oc['itemLabel'], code='E-C19') for c in D['workshopCourses'])
     ad = D['healerCertificationAddOn']
     a1, _, a2 = ad['name'].partition('｜')
-    soon = f'<li class="e-tile soon"><div class="img">{ph("E-M15", "即將推出封面", "dark")}</div><div class="bd"><b>{esc(a1)}</b><small>{esc(a2)}</small><p>{esc(ad["objective"])}</p><div class="act"><span class="o-soon">{esc(tc["comingSoon"])}</span><a class="d-link">{esc(tc["notifyLabel"])} ↗</a></div></div></li>'
+    soon = f'<li class="e-tile soon"><div class="img qt dark"><img src="{OPEN}" alt=""></div><div class="bd"><b>{esc(a1)}</b><small>{esc(a2)}</small><p>{esc(ad["objective"])}</p><div class="act"><span class="o-soon">{esc(tc["comingSoon"])}</span><a class="d-link">{esc(tc["notifyLabel"])} ↗</a></div></div></li>'
     body = f'''{head()}<main><header class="e-intro rel">{pin(1, '70px', '-44px')}<div class="eyebrow">{esc(tc['title'])}</div><h1>{esc(tc['heading'])}</h1><p>{esc(tc['description'])}</p></header>
 <section class="e-shelf rel">{pin(2, '40px', '-44px')}<h2><small>01</small>{esc(tc['thetaTrack'])}</h2><div class="e-map"><ol>{nodes}</ol><div class="e-cred2"><i>{ic('badge-check')}</i>{esc(tc['credential'])}</div>
 <ul class="e-bundles rel">{pin(3, '-10px', '-44px')}{bund}</ul></div></section>
