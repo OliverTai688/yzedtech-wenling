@@ -693,3 +693,16 @@ details.e-solo > summary > svg { display: none; }
 .e-trust .ev.certs { flex-wrap: nowrap; }
 .e-trust .ev.certs button { flex: 0 1 44px; min-width: 34px; }
 @media (max-width: 767px) { .e-trust .ev.certs { flex-wrap: wrap; } }
+
+/* ───────── 第十七版：按鈕混合版（RES-007 §10.18） ─────────
+   參考 Luma：圓角 12px、高 44px、字重 500、沒有漸層與陰影。
+   全站金色按鈕用淡金；只有決策點（購買框、頂部購買列、手機底部列）的預約按鈕用實心平金 #9C6A22、白字。 */
+.btn{border-radius:12px!important;box-shadow:none!important;font-weight:500!important;filter:none!important;letter-spacing:.02em}
+.e-ctas .btn{min-height:44px!important;font-size:15px!important}
+.e-end .btn{min-height:46px!important}
+.m-bar .btn{min-height:40px!important;font-size:15px!important}
+.e-col .btn{min-height:38px!important}
+.btn-gold{background:#F3E6CC!important;color:#7A5216!important;border:1px solid rgba(156,106,34,.28)!important}
+.btn-silver{background:transparent!important;border:1px solid rgba(21,21,21,.12)!important;color:rgba(21,21,21,.75)!important}
+.e-buy .btn-gold,.m-bar .btn-gold,.e-sbar .btn-gold{background:#9C6A22!important;color:#fff!important;border:1px solid #9C6A22!important}
+.e-buy .btn-gold:hover,.m-bar .btn-gold:hover,.e-sbar .btn-gold:hover{background:#8A5D1D!important}
