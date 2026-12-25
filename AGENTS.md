@@ -26,10 +26,11 @@ pnpm build            # 正式建置
 pnpm start            # 啟動正式建置後的伺服器
 pnpm lint             # next lint
 pnpm clean            # 清除 .next / dist / server.js
+pnpm test             # 基本測試（不連外、不碰真的資料庫；程式有改過會先自動建置）
 pnpm content:check    # 防呆掃描（example.com／已下架課程 identifier／失真背景敘述／品牌誤植／舊 LINE 連結）
 ```
 
-目前沒有設定測試框架（無 unit/integration test）。修改程式碼後，至少要能通過 `pnpm lint` 與 `pnpm build`。
+`pnpm test` 用 Node 內建的 `node --test`，測的是正式建置後的網站（`tests/`，PRD-008 §3.2）；資料庫是本機的假資料庫，不會讀到 `.env.local`。它和 `pnpm dev` 共用 `.next`，執行前先停掉開發伺服器。修改程式碼後，`pnpm lint`、`pnpm build`、`pnpm test`、`pnpm content:check` 都要通過；新增頁面或流程時一併補測試。
 
 ---
 
@@ -43,6 +44,8 @@ pnpm content:check    # 防呆掃描（example.com／已下架課程 identifier�
 - **部落格後台**：`mongodb`（官方驅動、GridFS）、Tiptap 3（`@tiptap/*`，編輯器；伺服器以 `@tiptap/html`＋`happy-dom` 產生 HTML）、`sharp`（上傳圖片壓縮成 ≤ 1 MB 的 WebP）
 - **量測**：`@vercel/analytics`，只透過 `lib/track.ts` 呼叫（自訂事件需 Vercel Pro 方案）
 - 未使用的 `express`、`dotenv`、`tsx`、`@google/genai` 已於 2026-10-05 移除。新增相依前先確認用途並在 PRD/ARC 文件中說明。
+- `shadcn` 是產生元件用的指令工具，網站沒有引用，已於 2026-12-25 移除（PRD-008）。要加新元件時執行 `pnpm dlx shadcn@latest add <元件>`，不要裝進專案。
+- 已知漏洞：`pnpm audit --prod` 要維持 0。`next`、`sharp`、`mongodb`、`happy-dom`、`@tiptap/*` 固定版號，升級時一起換（`happy-dom` 的大版號要照 `@tiptap/html` 的規定）。`package.json` 的 `pnpm.overrides` 把 Next.js 內附的 `postcss` 換成有修正的版本；這個寫法只有 pnpm 9、10 看得懂，改用 11 以上要搬到 `pnpm-workspace.yaml`。
 
 ---
 
@@ -57,7 +60,7 @@ app/                        # Next.js App Router 路由（路由不可任意增�
 ├── about/ story/ media/ testimonials/ resources/ contact/ legal/
 ├── blog/page.tsx, blog/[slug]/page.tsx   # 文章來自 MongoDB（PRD-005）
 ├── admin/                  # 部落格後台（登入、文章列表、編輯器），不顯示網站頁首頁尾
-└── api/admin/*, api/blog/images/[id]    # 後台 API 與圖片輸出
+└── api/admin/*, api/blog/images/[id]    # 後台 API 與圖片輸出（底下的 share.jpg 是轉傳預覽用的 JPEG）
 ├── services/page.tsx, services/[id]/page.tsx
 └── training/page.tsx, training/[id]/page.tsx
 
@@ -81,13 +84,16 @@ src/
 └── types.ts
 
 components/ui/                # shadcn 元件：button、navigation-menu、separator、sheet
-lib/                          # utils、track（量測出口）、need（記住選擇）、chapter（目前章節）
+lib/                          # utils、track（量測出口）、need（記住選擇）、chapter（目前章節）、share（轉傳預覽）
 │                             # db/（MongoDB 連線）、blog/（文章存取、驗證、HTML 產生）、admin/（登入 cookie 與檢查）
 middleware.ts                 # 擋未登入的 /admin 與 /api/admin
 scripts/                      # docx-to-copy-deck.py、build-offering-content.py、content-check.sh
 │                             # emblem/：金翼羅盤的幾何模組與四張 SVG 的產生腳本（規範見 proposals/emblem/BRIEF.md）
+│                             # share/：產生 public/share/ 的轉傳預覽圖
+tests/                        # pnpm test：site.test.mjs；helpers/ 是假資料庫與啟動網站的工具
 public/brand/                 # keila-logo.svg（正式 Logo，由 scripts/logo/build-keila.mjs 產生）；
 │                             #   金翼羅盤 SVG：emblem-open／folded／exploded／mark（由 scripts/emblem 產生）；都不要手改
+public/share/                 # 轉傳預覽圖（1200×630 JPEG）；換圖時檔名也要換，聊天軟體會記住同一個網址的舊圖
 docs/                         # 專案文件庫（見第 6 節）
 ```
 
@@ -103,9 +109,9 @@ Path alias：`@/*` → repo 根目錄（見 `tsconfig.json`）。
 - 文案來源是本機的 `docs/網站文案集.md`（不上傳）。客戶給新版 docx 時，用 `python3 scripts/docx-to-copy-deck.py <docx> docs/網站文案集.md` 轉檔，才能保留內嵌超連結。
 - 元件放在 `src/components/`，檔名與元件名稱一致，使用 PascalCase。
 - 樣式以 Tailwind CSS 為主；動畫使用 `motion`。UI、動效與互動規則見 `ARC-002`。
-- 新頁面照現有模式：`app/<route>/page.tsx`（server component）＋ 視需要拆出 `<Route>ClientPage.tsx`（client component）。
+- 新頁面照現有模式：`app/<route>/page.tsx`（server component）＋ 視需要拆出 `<Route>ClientPage.tsx`（client component）。轉傳預覽會自動用該頁的標題、描述和全站的圖；要用自己的圖見 `lib/share.ts`。
 - 修改或新增功能前，先確認是否需要建立 PRD／執行計畫（見下方文件流程）。
-- 提交前執行 `pnpm lint` 與 `pnpm build`，確保沒有型別或建置錯誤。
+- 提交前執行 `pnpm lint`、`pnpm build`、`pnpm test`，確保沒有型別、建置或測試錯誤。
 
 ---
 

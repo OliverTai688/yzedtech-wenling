@@ -24,6 +24,17 @@ export function estimateReadMinutes(doc: JSONContent) {
   return Math.max(1, Math.round(chars / 400));
 }
 
+/** 文章第一段的原文，沒有填摘要時給轉傳預覽用（PRD-008 §3.3）。聊天軟體只顯示兩三行，太長的截短 */
+export function firstParagraph(doc: JSONContent) {
+  for (const block of doc.content ?? []) {
+    let text = '';
+    if (block.type === 'paragraph') walk(block, (node) => (text += node.type === 'hardBreak' ? ' ' : (node.text ?? '')));
+    const letters = [...text.trim()]; // 拆成一個一個字，表情符號才不會被切成一半
+    if (letters.length) return letters.length > 120 ? `${letters.slice(0, 119).join('')}…` : letters.join('');
+  }
+  return undefined;
+}
+
 /** 文章用到的 GridFS 圖片 id（內文圖片＋封面），刪除文章時用來清圖 */
 export function collectImageIds(doc: JSONContent, coverImageId: string | null) {
   const ids = new Set<string>();

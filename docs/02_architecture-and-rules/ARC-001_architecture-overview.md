@@ -50,7 +50,7 @@ assets/                       # 靜態資源
 | 資料 | `lib/blog/repo.ts` | `blogPosts` collection（slug 唯一）；圖片在 GridFS bucket `blogImages` |
 | 內容 | `lib/blog/extensions.ts`、`validate.ts`、`render.ts` | 編輯器與伺服器共用同一組 Tiptap 擴充；伺服器清理 JSON（節點、連結、圖片、YouTube 白名單）後產生 HTML |
 | 登入 | `middleware.ts`、`lib/admin/session.ts`、`lib/admin/guard.ts` | 單一管理密碼＋HMAC 簽章 cookie；middleware 與每個 API／頁面各檢查一次；寫入 API 限同源 |
-| API | `app/api/admin/*`、`app/api/blog/images/[id]` | 後台 CRUD 與上傳；上傳的圖一律經 `lib/blog/compress.ts`（sharp）壓成 ≤ 1 MB 的 WebP 並移除 EXIF 才存；圖片公開輸出，瀏覽器快取 1 小時、Vercel CDN 1 天（刪除的圖最晚一天後失效） |
+| API | `app/api/admin/*`、`app/api/blog/images/[id]` | 後台 CRUD 與上傳；上傳的圖一律經 `lib/blog/compress.ts`（sharp）壓成 ≤ 1 MB 的 WebP 並移除 EXIF 才存；圖片公開輸出，瀏覽器快取 1 小時、Vercel CDN 1 天（刪除的圖最晚一天後失效）；網址後面加 `/share.jpg` 是同一張圖的 1200×630 JPEG，給轉傳預覽用（PRD-008） |
 | 畫面 | `app/admin/**`、`src/components/admin/**`；前台 `app/blog/**`、`src/components/blog/**` | 後台不顯示頁首頁尾（`SiteChrome`）；前台靜態快取，儲存時 `revalidatePath` |
 
 環境變數：`MONGODB_URI`、`MONGODB_DB`、`ADMIN_PASSWORD`、`ADMIN_SESSION_SECRET`（見 `.env.example`）。
@@ -81,7 +81,14 @@ assets/                       # 靜態資源
 
 `@/*` 對應 repo 根目錄（非 `src/`），import 時請留意這與許多其他 Next.js 專案「`@/*` 對應 `src/*`」的慣例不同。
 
-## 9. 型別與 Lint
+## 9. 型別、Lint 與測試
 
 - TypeScript `strict: false`（見 `tsconfig.json`），新增程式碼仍建議盡量寫出明確型別，不要依賴寬鬆設定省略型別。
 - `pnpm lint` 為 `next lint`，提交前必須跑過。
+- `pnpm test`（PRD-008 §3.2）：Node 內建的 `node --test`，啟動正式建置後的網站（`next start`）來測，不加測試套件。資料庫由 `tests/helpers/fake-mongo.mjs` 在本機模擬 MongoDB 的通訊格式，所以連線程式與驅動都是真的；它只認得網站用到的查詢，遇到沒寫過的會直接報錯，屆時在那裡補上。
+
+## 10. 轉傳預覽（PRD-008 §3.3）
+
+- `app/layout.tsx` 設定全站共用的圖片與正式網址（`lib/share.ts`）；各頁沒有自己設定 `openGraph` 時，Next.js 會用該頁的 `title`、`description` 加上全站的圖。
+- 頁面自己設定 `openGraph` 會整組取代全站的設定，所以要帶上 `shareFields()`。
+- 網址的主機名稱在建置時由 Vercel 的環境變數決定，沒有就用 `yzedtech-wenling.vercel.app`。

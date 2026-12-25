@@ -1,5 +1,5 @@
 import 'server-only';
-import sharp from 'sharp';
+import sharp, { type OutputInfo } from 'sharp';
 
 // 上傳圖片的伺服器端壓縮（PRD-005 §3.3）：每張圖都在存進 MongoDB 之前重新編碼成 WebP，並保證 ≤ 1 MB。
 // 做法：長邊先縮到 2000px，從高畫質往下試；畫質降到底仍超過，就把尺寸再縮小 25% 重來。
@@ -25,7 +25,7 @@ export async function compressImage(input: Buffer, sourceType: string): Promise<
   const open = () => sharp(input, { animated, limitInputPixels: 100_000_000 });
 
   let edge = START_EDGE;
-  let last: { data: Buffer; info: sharp.OutputInfo } | null = null;
+  let last: { data: Buffer; info: OutputInfo } | null = null;
 
   while (edge >= MIN_EDGE) {
     for (const quality of QUALITIES) {
@@ -49,4 +49,16 @@ export async function compressImage(input: Buffer, sourceType: string): Promise<
   }
 
   throw new Error(`無法把圖片壓到 1 MB 以內（最後一次 ${last?.data.byteLength ?? 0} bytes）`);
+}
+
+/** 轉傳預覽圖（PRD-008 §3.3）：1200×630 的 JPEG。圖片太高時，下面裁得比上面多，人像才不會被切到頭 */
+export async function toShareJpeg(input: Buffer) {
+  const { width, height } = await sharp(input).metadata();
+  const cut = Math.max(0, height - Math.round((width * 630) / 1200));
+  return sharp(input)
+    .extract({ left: 0, top: Math.round(cut / 4), width, height: height - cut })
+    .resize(1200, 630) // 太寬的圖左右置中裁切
+    .flatten({ background: '#ffffff' }) // JPEG 沒有透明
+    .jpeg({ quality: 82 })
+    .toBuffer();
 }
