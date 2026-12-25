@@ -9,6 +9,7 @@
     "start": "next start",
     "clean": "rm -rf .next dist server.js",
     "lint": "next lint",
+    "test": "node --test --test-reporter=spec tests/*.test.mjs",
     "content:check": "bash scripts/content-check.sh"
   },
   "dependencies": {
