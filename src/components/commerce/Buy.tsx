@@ -128,12 +128,25 @@ export function Sel({ as = 'span', className = 'sel' }: { as?: 'span' | 'small';
   return <T className={className}>{sel}</T>;
 }
 
-/** 預約連結：帶上目前的選擇，給量測用 */
+/** 預約連結：帶上目前的選擇，給量測用。連到預約頁（Boostime）時加上 booking=true，
+ *  打開後直接是預約面板，不用再按一次「立即預約」（2026-12-20 客戶要求）。
+ *  Boostime 的網址只能打開面板，方案與數量無法從網址預先選好（只支援 booking、period_uuid、promotion_link_id）。 */
+export function withBookingPanel(href: string) {
+  try {
+    const u = new URL(href);
+    if (u.hostname !== 'booking.wenling.tw') return href;
+    u.searchParams.set('booking', 'true');
+    return u.toString();
+  } catch {
+    return href;
+  }
+}
+
 export function BookLink({ href, label, from, className = 'btn btn-gold' }: { href: string; label: string; from: string; className?: string }) {
   const { m } = useBuy();
   const q = useQuote();
   return (
-    <a className={className} href={href} target="_blank" rel="noopener" data-track-from={from} data-offering={m.id} data-plan={q.plan} data-qty={q.qty}>
+    <a className={className} href={withBookingPanel(href)} target="_blank" rel="noopener" data-track-from={from} data-offering={m.id} data-plan={q.plan} data-qty={q.qty}>
       {label} ↗
     </a>
   );

@@ -713,3 +713,85 @@ html.js .pager:not([data-auto]) .pager__slide > * {
   outline-offset: 2px;
 }
 .blog-prose.ProseMirror [data-youtube-video] iframe { pointer-events: none; }
+
+/* 站內播放 Podcast（2026-12-20）：播放鍵、往外的箭頭、進度條。用在媒體專訪、首頁媒體與詳細頁的節目卡。 */
+.ep-play {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: #f3e6cc;
+  color: #7a5216;
+  border: 1px solid rgba(156, 106, 34, 0.28);
+  transition: background-color 0.2s;
+}
+.ep-play:hover,
+.ep-play[aria-pressed='true'] {
+  background: #9c6a22;
+  color: #fff;
+}
+.ep-out {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  color: var(--color-muted-foreground);
+}
+.ep-out:hover {
+  color: #7a5216;
+}
+.ep-play:focus-visible,
+.ep-out:focus-visible,
+.ep-prog input:focus-visible {
+  outline: 2px solid #8a5415;
+  outline-offset: 2px;
+}
+.ep-prog {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+.ep-prog input {
+  flex: 1;
+  min-width: 0;
+  height: 1.5rem;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.ep-prog input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #9c6a22 var(--p, 0%), rgba(156, 106, 34, 0.2) var(--p, 0%));
+}
+.ep-prog input::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #9c6a22 var(--p, 0%), rgba(156, 106, 34, 0.2) var(--p, 0%));
+}
+.ep-prog input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 999px;
+  background: #9c6a22;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(156, 106, 34, 0.4);
+}
+.ep-prog input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #9c6a22;
+  border: 2px solid #fff;
+}
+.ep-prog__t {
+  flex: none;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted-foreground);
+}

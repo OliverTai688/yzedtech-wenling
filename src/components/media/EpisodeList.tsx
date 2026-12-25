@@ -1,8 +1,9 @@
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { pagesContent } from '../../data';
+import EpisodePlayRow from './EpisodePlayRow';
 import type { MediaEpisode, MediaShow } from '../../types';
 
-// 媒體專訪的單集清單（PLN-006 P4）。每一集是一個往外的文字連結（.btn-text），沒有連結的只列標題與「連結待更新」。
+// 媒體專訪的單集清單（PLN-006 P4）。有音檔的單集在站內播放（EpisodePlayRow）；其餘是往外的文字連結（.btn-text），沒有連結的只列標題與「連結待更新」。
 export const rowsClass = 'divide-y divide-border/70 border-y border-border/70';
 
 // top：標題上面的小字（精選清單放節目名稱，節目內放單集的附註）
@@ -13,6 +14,7 @@ export function EpisodeRow({ episode, top }: { episode: MediaEpisode; top?: stri
       <span className="font-medium leading-normal text-card-foreground">{episode.title}</span>
     </span>
   );
+  if (episode.href && episode.audio) return <EpisodePlayRow title={episode.title} top={top} href={episode.href} audio={episode.audio} />;
   // .btn-text 不在 Tailwind 的 layer 裡，要改它的排列得加上 !
   return episode.href ? (
     <a
