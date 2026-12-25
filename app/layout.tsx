@@ -1,6 +1,5 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Noto_Sans_TC, Noto_Serif_TC } from 'next/font/google';
 import Header from '../src/components/Header';
 import Footer from '../src/components/Footer';
 import ClientLayoutWrapper from './ClientLayoutWrapper';
@@ -9,22 +8,9 @@ import SiteInteractions from '../src/components/SiteInteractions';
 import SiteChrome from '../src/components/SiteChrome';
 import SiteLoader from '../src/components/brand/SiteLoader';
 import { Analytics } from '@vercel/analytics/next';
+import { notoSansTC, notoSerifTC } from '../lib/fonts';
 import { metadataBase, shareFields } from '../lib/share';
 import { pageMeta } from '../src/data';
-
-// 不指定 weight＝使用可變字型：一組 @font-face 涵蓋所有粗細。
-// 原本兩套字各載 5 種粗細，光字型樣式表就有 2 × 515KB 且會擋住首次繪製（ACC-003 §5）。
-const notoSansTC = Noto_Sans_TC({
-  subsets: ['latin'],
-  variable: '--font-noto-sans',
-  display: 'swap',
-});
-
-const notoSerifTC = Noto_Serif_TC({
-  subsets: ['latin'],
-  variable: '--font-noto-serif',
-  display: 'swap',
-});
 
 // <title> 與 description 是文案集原文，集中在 src/data.ts 的 pageMeta；openGraph 是轉傳預覽（lib/share.ts）。
 export const metadata: Metadata = {

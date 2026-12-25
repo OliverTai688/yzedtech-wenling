@@ -34,7 +34,7 @@ function runNext(args, mongoUri) {
   return { child, output };
 }
 
-const SOURCES = ['app', 'components', 'lib', 'public', 'src', 'middleware.ts', 'next.config.js', 'package.json', 'pnpm-lock.yaml', 'postcss.config.mjs', 'tsconfig.json'];
+const SOURCES = ['app', 'components', 'lib', 'pages', 'public', 'src', 'middleware.ts', 'next.config.js', 'package.json', 'pnpm-lock.yaml', 'postcss.config.mjs', 'tsconfig.json'];
 
 function lastModified(file) {
   const stat = fs.statSync(file);
@@ -42,11 +42,14 @@ function lastModified(file) {
   return Math.max(stat.mtimeMs, ...fs.readdirSync(file).map((name) => lastModified(path.join(file, name))));
 }
 
-/** 沒有建置過，或程式比上次建置新，就先建置（不連資料庫） */
+/** 連不上的資料庫：埠 1 沒有任何服務。只等 0.3 秒，不用等驅動預設的 30 秒 */
+export const unreachableDb = 'mongodb://127.0.0.1:1/?serverSelectionTimeoutMS=300';
+
+/** 沒有建置過，或程式比上次建置新，就先建置。故意給一個連不上的資料庫：這時建置也要成功（BUG-001） */
 export async function ensureBuild() {
   const built = fs.statSync(path.join(root, '.next/BUILD_ID'), { throwIfNoEntry: false })?.mtimeMs ?? 0;
   if (built > Math.max(...SOURCES.map((name) => lastModified(path.join(root, name))))) return;
-  const { child, output } = runNext(['build'], '');
+  const { child, output } = runNext(['build'], unreachableDb);
   const [code] = await once(child, 'exit');
   if (code !== 0) throw new Error(`建置失敗：\n${output.text}`);
 }
@@ -77,6 +80,15 @@ export async function startSite(mongoUri) {
   }
   await close();
   throw new Error(`網站沒有啟動：\n${output.text}`);
+}
+
+/**
+ * 讀一頁時帶上這個標頭，網站會馬上重新產生它，等產生完才回應，不必等 5 分鐘的更新時間。
+ * Next.js 自己的 res.revalidate() 也是這樣做；權杖每次建置都不同，要從建置結果裡讀。
+ */
+export function regenerateHeaders() {
+  const { preview } = JSON.parse(fs.readFileSync(path.join(root, '.next/prerender-manifest.json'), 'utf8'));
+  return { 'x-prerender-revalidate': preview.previewModeId };
 }
 
 // ── 讀網頁 ──────────────────────────────────────────────────────────────

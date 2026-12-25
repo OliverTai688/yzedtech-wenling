@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { after, before, describe, test } from 'node:test';
 import sharp from 'sharp';
 import { startFakeMongo } from './helpers/fake-mongo.mjs';
-import { adminPassword, ensureBuild, linksOf, metaOf, startSite, titleOf } from './helpers/site.mjs';
+import { adminPassword, ensureBuild, linksOf, metaOf, regenerateHeaders, startSite, titleOf, unreachableDb } from './helpers/site.mjs';
 
 const BRAND = '豐盛之翼學苑';
 const BOOKING = 'https://booking.wenling.tw/activities/';
@@ -17,7 +17,8 @@ let site;
 before(async () => {
   await ensureBuild();
   db = await startFakeMongo();
-  site = await startSite(db.uri);
+  // 測斷線時每次讀取只等 1 秒，不用等驅動預設的 30 秒
+  site = await startSite(`${db.uri}&serverSelectionTimeoutMS=1000`);
 }, { timeout: 300_000 });
 
 after(async () => {
@@ -33,6 +34,13 @@ async function visit(path, options = {}) {
 
 /** 這一頁上符合條件的連結，去掉重複與 ? 後面的參數 */
 const uniqueLinks = (html, prefix) => [...new Set(linksOf(html).filter((href) => href.startsWith(prefix)).map((href) => href.split('?')[0]))];
+
+/** 404 與 500 頁不能是死路：主要內容要有回首頁和看服務的連結，頁首選單的不算 */
+function assertWayOut(html, page) {
+  const links = linksOf(html.slice(html.indexOf('<main'), html.indexOf('</main>')));
+  assert.ok(links.some((href) => href === '/' || href.startsWith('/#')), `${page} 頁沒有回首頁的連結`);
+  assert.ok(links.includes('/services'), `${page} 頁沒有看服務的連結`);
+}
 
 /** 所有服務與課程的詳細頁，從兩個總覽頁上的連結收集 */
 async function detailPages() {
@@ -60,10 +68,7 @@ describe('主要頁面', () => {
     const { status, html } = await visit('/no-such-page');
     assert.equal(status, 404);
     assert.ok(titleOf(html), '404 頁沒有標題');
-    // 只看頁面主要內容，頁首選單的連結不算
-    const links = linksOf(html.slice(html.indexOf('<main'), html.indexOf('</main>')));
-    assert.ok(links.some((href) => href === '/' || href.startsWith('/#')), '404 頁沒有回首頁的連結');
-    assert.ok(links.includes('/services'), '404 頁沒有看服務的連結');
+    assertWayOut(html, '404');
     for (const path of ['/services/no-such', '/training/no-such', '/blog/no-such']) {
       assert.equal((await visit(path)).status, 404, path);
     }
@@ -180,10 +185,21 @@ describe('後台', () => {
 describe('部落格（假資料庫）', () => {
   let cookie;
   const posts = {};
+  const paragraph = (text) => ({ type: 'paragraph', content: [{ type: 'text', text }] });
 
   async function admin(method, path, body) {
     const response = await fetch(`${site.url}/api/admin${path}`, { method, headers: { origin: site.url, cookie }, body: body && !(body instanceof FormData) ? JSON.stringify(body) : body });
     return { status: response.status, ...(await response.json()) };
+  }
+
+  /** 資料庫斷線時做的事。做完一定恢復連線，不影響後面的測試 */
+  async function whileOffline(run) {
+    await db.close();
+    try {
+      await run();
+    } finally {
+      await db.open();
+    }
   }
 
   before(async () => {
@@ -192,7 +208,6 @@ describe('部落格（假資料庫）', () => {
     form.append('file', new File([fs.readFileSync(new URL('../public/images/offerings/keila-bell.webp', import.meta.url))], 'cover.webp', { type: 'image/webp' }));
     const cover = await admin('POST', '/uploads', form);
     assert.equal(cover.status, 201);
-    const paragraph = (text) => ({ type: 'paragraph', content: [{ type: 'text', text }] });
     const drafts = {
       full: { title: '測試文章一', slug: 'test-full', summary: '測試摘要', coverImageId: cover.id, status: 'published', publishedAt: '2026-01-02', content: { type: 'doc', content: [paragraph('第一段')] } },
       plain: { title: '測試文章二', slug: 'test-plain', status: 'published', publishedAt: '2026-01-01', content: { type: 'doc', content: [paragraph('沒有摘要的第一段'), paragraph('第二段')] } },
@@ -233,6 +248,34 @@ describe('部落格（假資料庫）', () => {
     assert.equal((await visit('/blog/test-draft')).status, 404, '知道網址就看得到草稿');
   });
 
+  test('資料庫斷線時，原本看得到的文章和列表照樣看得到', async () => {
+    const paths = ['/blog', '/blog/test-full'];
+    for (const path of paths) assert.match((await visit(path)).html, /測試文章一/, path);
+    await whileOffline(async () => {
+      for (const path of paths) {
+        await visit(path, { headers: regenerateHeaders() });
+        const { status, html } = await visit(path);
+        assert.equal(status, 200, `重新產生失敗後，${path} 打不開`);
+        assert.match(html, /測試文章一/, `重新產生失敗後，${path} 的文章不見了`);
+      }
+      for (const name of ['listPublishedPosts', 'getPublishedPostBySlug']) assert.ok(site.output.text.includes(`${name} failed`), `沒有真的測到連線失敗：${name}`);
+    });
+  });
+
+  test('第一次打開一篇文章時資料庫剛好斷線：先看到中文的錯誤頁，恢復後就是那篇文章', async () => {
+    const created = await admin('POST', '/posts', { title: '測試文章三', slug: 'test-unseen', status: 'published', content: { type: 'doc', content: [paragraph('還沒有人看過')] } });
+    posts.unseen = created.post;
+    await whileOffline(async () => {
+      const { status, html } = await visit('/blog/test-unseen');
+      assert.equal(status, 500, '連不上時不知道有沒有這篇文章，不能說是 404');
+      assert.match(html, /<html[^>]* lang="zh-Hant-TW"/, '看到的不是網站自己的錯誤頁');
+      assertWayOut(html, '500');
+    });
+    const { status, html } = await visit('/blog/test-unseen');
+    assert.equal(status, 200, '恢復連線後還是打不開');
+    assert.match(html, /還沒有人看過/);
+  });
+
   test('刪掉的文章，前台就看不到', async () => {
     for (const post of Object.values(posts)) assert.equal((await admin('DELETE', `/posts/${post.id}`)).status, 200);
     assert.equal((await visit('/blog/test-full')).status, 404);
@@ -241,12 +284,12 @@ describe('部落格（假資料庫）', () => {
 });
 
 test('資料庫連不上時，部落格和其他頁照樣打得開', async () => {
-  // 埠 1 沒有任何服務，連線一定失敗
-  const offline = await startSite('mongodb://127.0.0.1:1/?serverSelectionTimeoutMS=300');
+  const offline = await startSite(unreachableDb);
   try {
     const status = async (path) => (await fetch(offline.url + path)).status;
-    // 每次用新的網址：問過的網址會先拿上次存下來的結果回答，就測不到連線失敗
-    assert.equal(await status(`/blog/offline-${Date.now()}`), 404);
+    // 每次用新的網址：問過的網址會先拿上次存下來的結果回答，就測不到連線失敗。
+    // 沒有產生過的文章頁沒有內容可以給，回 500，不能當成沒有這篇文章（404）
+    assert.equal(await status(`/blog/offline-${Date.now()}`), 500);
     assert.match(offline.output.text, /getPublishedPostBySlug failed/, '沒有真的測到連線失敗');
     assert.equal(await status('/blog'), 200);
     assert.equal(await status('/'), 200);
