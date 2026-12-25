@@ -23,6 +23,7 @@
 | PRD-005 | [部落格後台（CRUD、圖文編輯器、MongoDB 儲存）](../01_product-requirements/PRD-005_blog-admin-cms-mongodb.md) | Ready for Implementation | `/admin` 後台登入與文章 CRUD、Tiptap 編輯器（圖片上傳、YouTube）、v1.1 圖片經 API 壓縮成 ≤ 1 MB 的 WebP 後存 MongoDB（GridFS）、新增 `/blog/[slug]`（PRD-004「路由不變」的明確例外） |
 | PRD-006 | [提案 E 兩頁試行（經典商品頁 × 長篇閱讀）](../01_product-requirements/PRD-006_proposal-e-trial-pages.md) | Ready for Implementation | 心靈引渡人、希塔基礎 DNA、服務總覽、課程總覽改用設計稿第十八版；9 個目標（G1–G9）與評估框架；上線前客戶確認 8 項 |
 | PRD-007 | [換上正式 Logo，加入首次載入的 Logo 動畫](../01_product-requirements/PRD-007_official-logo-and-loading-animation.md) | Ready for Implementation | 客戶提供的「Keila HEALING」Logo 換掉頁首、頁尾、手機選單、後台的金翼小標誌；首次載入播約 1.35 秒的純 CSS Logo 動畫（同分頁只播一次、減少動態效果不顯示） |
+| PRD-008 | [升級到沒有已知漏洞的版本、補基本測試、轉傳預覽圖](../01_product-requirements/PRD-008_security-upgrade-tests-share-preview.md) | Ready for Implementation | Next.js 15.5.31 與其他套件升級、`pnpm test`（不連外、不碰真的資料庫）、每頁的轉傳圖片與標題；訪客看到的版面、文案、價格、動畫都不變 |
 
 ## 02_architecture-and-rules
 
@@ -53,6 +54,7 @@
 | PLN-008 | [三修：依確認稿 v5 附件完成最後一輪文案替換](../04_execution-plans/PLN-008_third-revision-final-copy.md) | Done（待驗收） | 紅字／刪除線處理、六個批次、未處理項目與原因、風險 |
 | PLN-009 | [提案 E（經典商品頁 × 長篇閱讀）開發文件與開工評估](../04_execution-plans/PLN-009_proposal-e-commerce-detail-pages.md) | In Progress（兩頁試行已上線，見 PRD-006、ACC-009） | 與現行詳細頁的差異、資料模型（購買、信任證據、見證分級）、元件、批次 A–H、待客戶項目（上線前 6 項）、風險；結論：值得開始，但只做兩頁試行，附開工條件與停損點 |
 | PLN-010 | [換上正式 Logo 與首次載入動畫](../04_execution-plans/PLN-010_official-logo-and-loading-animation.md) | Done（待驗收） | Logo 原檔清理（白橢圓改遮罩、裁切）、五個 Logo 位置、載入動畫做法與風險 |
+| PLN-011 | [升級、基本測試、轉傳預覽圖實作計畫](../04_execution-plans/PLN-011_security-upgrade-tests-share-preview.md) | In Progress | 批次 A–E、升級前後比對的做法、假資料庫的理由、風險與處理 |
 
 ## 05_audits-and-reports
 
