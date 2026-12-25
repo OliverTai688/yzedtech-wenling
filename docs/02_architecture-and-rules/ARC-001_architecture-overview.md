@@ -13,13 +13,15 @@ wenling-web 是一個 Next.js 15（App Router）品牌官網，頁面內容來�
 
 ```text
 app/                        # Next.js App Router 路由（每個路由一個資料夾 + page.tsx）
-├── layout.tsx               # Root layout：Noto Sans/Serif TC 字體、Header/Footer、ClientLayoutWrapper
+├── layout.tsx               # Root layout：Noto Sans/Serif TC 字體（`lib/fonts.ts`）、Header/Footer、ClientLayoutWrapper
 ├── page.tsx / HomeClientPage.tsx
 ├── ClientLayoutWrapper.tsx
 ├── not-found.tsx
 ├── globals.css
 └── about/ blog/ contact/ faq/ legal/ resources/ services/ testimonials/
     （各自為 page.tsx，部分搭配 <Route>ClientPage.tsx 拆出 client component）
+
+pages/                      # 只有 500 錯誤頁（500.tsx）和它的外框；新頁面一律放 app/
 
 src/
 ├── components/               # 版面區塊元件（PascalCase 命名，對應區塊功能）
@@ -54,6 +56,15 @@ assets/                       # 靜態資源
 | 畫面 | `app/admin/**`、`src/components/admin/**`；前台 `app/blog/**`、`src/components/blog/**` | 後台不顯示頁首頁尾（`SiteChrome`）；前台靜態快取，儲存時 `revalidatePath` |
 
 環境變數：`MONGODB_URI`、`MONGODB_DB`、`ADMIN_PASSWORD`、`ADMIN_SESSION_SECRET`（見 `.env.example`）。
+
+**資料庫連不上時**（BUG-001）：前台的讀取函式一律丟出錯誤，不能回傳空的結果，否則空的列表和 404 會被存起來，蓋掉原本看得到的文章。
+
+| 情況 | 訪客看到 |
+| --- | --- |
+| 列表或文章頁已經產生過 | 上一次的內容；約 30 秒後再試著更新 |
+| 文章頁還沒產生過，或後台剛存檔、舊內容已清掉 | 中文的 500 頁（`pages/500.tsx`），最多等 8 秒；不會存下來，恢復後就正常 |
+| 建置時 | 列表先當成沒有文章，部署照樣成功；上線後的下一次更新補回來 |
+| 沒有設定 `MONGODB_URI` | 當成沒有文章，文章頁是 404 |
 
 ## 5. 樣式與動畫
 

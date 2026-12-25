@@ -64,6 +64,7 @@
 | AUD-002 | [第二次修改需求書＋新版文案集 vs. 現行網站落差稽核](../05_audits-and-reports/AUD-002_second-revision-requirements-and-copy-v2-audit.md) | Active | 需求書（2026-09-19）與文案集 v2（2026-10-04）對現行網站的逐頁落差、v1→v2 文案變動、需求書與文案集衝突、查無出處內容、圖文素材缺口初盤 |
 | RPT-001 | [圖文與動效缺口建議書](../05_audits-and-reports/RPT-001_content-asset-and-motion-gap-proposal.md) | Active | 圖像 11 項、文案與確認 19 項、動效 5 項、設定 3 項的缺口與優先級；動效三層系統與逐區塊規格；不等素材可先做的工作；客戶回覆表 |
 | RPT-002 | [整體網站體驗評估：框架、評分、缺口與下一步](../05_audits-and-reports/RPT-002_site-experience-evaluation-and-next-steps.md) | Active | 八個面向的評估框架與評分（任務旅程、可用性、可信度、閱讀負擔、無障礙、效能、量測、搜尋分享）；缺口 K1–K15；下一步四個階段 E1–E4 |
+| BUG-001 | [資料庫連不上時，已發布的文章變成 404、列表變成空的](../05_audits-and-reports/BUG-001_blog-disappears-when-database-is-unreachable.md) | 已修正（待驗收） | 原因、修法、中文的 500 錯誤頁、確認方式與還有的限制 |
 
 ## 06_research-and-design
 
