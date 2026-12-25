@@ -64,6 +64,9 @@ app/                        # Next.js App Router 路由（路由不可任意增�
 ├── services/page.tsx, services/[id]/page.tsx
 └── training/page.tsx, training/[id]/page.tsx
 
+pages/                      # 只有 500 錯誤頁（500.tsx）和它的外框：快取的頁面產生失敗時，Next.js 只認這裡（BUG-001）。
+                            #   新頁面一律放 app/
+
 src/
 ├── components/               # 版面區塊元件（PascalCase）
 │   ├── Header / DesktopNav / MobileNav / Footer / CtaBand / StickyCtaBar / PageHeader
@@ -84,7 +87,7 @@ src/
 └── types.ts
 
 components/ui/                # shadcn 元件：button、navigation-menu、separator、sheet
-lib/                          # utils、track（量測出口）、need（記住選擇）、chapter（目前章節）、share（轉傳預覽）
+lib/                          # utils、track（量測出口）、need（記住選擇）、chapter（目前章節）、share（轉傳預覽）、fonts（字體）
 │                             # db/（MongoDB 連線）、blog/（文章存取、驗證、HTML 產生）、admin/（登入 cookie 與檢查）
 middleware.ts                 # 擋未登入的 /admin 與 /api/admin
 scripts/                      # docx-to-copy-deck.py、build-offering-content.py、content-check.sh

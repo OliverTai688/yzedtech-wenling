@@ -10,4 +10,5 @@
 ## 既有文件
 
 - [`AUD-001_official-copy-vs-current-site-audit.md`](./AUD-001_official-copy-vs-current-site-audit.md) — 官方文案集 vs. 現有網站內容稽核。
+- [`BUG-001_blog-disappears-when-database-is-unreachable.md`](./BUG-001_blog-disappears-when-database-is-unreachable.md) — 資料庫連不上時文章變成 404 的原因、修法與確認方式。
 - [`RPT-002_site-experience-evaluation-and-next-steps.md`](./RPT-002_site-experience-evaluation-and-next-steps.md) — 整體網站體驗評估：框架、評分、缺口與下一步。

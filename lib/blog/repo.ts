@@ -1,4 +1,5 @@
 import 'server-only';
+import { PHASE_PRODUCTION_BUILD } from 'next/constants';
 import { ObjectId, type Collection, type Filter, type WithId } from 'mongodb';
 import type { JSONContent } from '@tiptap/core';
 import { getDb, getImageBucket, isDbConfigured } from '../db/mongo';
@@ -6,8 +7,8 @@ import { collectImageIds, estimateReadMinutes, renderPostHtml } from './render';
 import { OBJECT_ID } from './validate';
 import type { BlogPostDetail, BlogPostInput, BlogPostSummary, PostStatus } from './types';
 
-// 部落格文章的資料存取（PRD-005 §3.3）。前台只用 listPublishedPosts／getPublishedPostBySlug，
-// 讀取失敗時回傳空結果而不是讓頁面壞掉；後台的函式失敗就丟出錯誤，由 API 回應 500。
+// 部落格文章的資料存取（PRD-005 §3.3）。前台只用 listPublishedPosts／getPublishedPostBySlug。
+// 所有函式讀取失敗時都丟出錯誤：前台由 Next.js 保留上一次產生的頁面（見「前台」一節），後台由 API 回應 500。
 
 interface PostDoc {
   slug: string;
@@ -68,30 +69,58 @@ function toDetail(doc: WithId<PostDoc>): BlogPostDetail {
 }
 
 // ── 前台 ────────────────────────────────────────────────────────────────
+// 「沒有文章」和「連不上資料庫」要分開（BUG-001）：沒有文章（或沒有設定資料庫）回傳空陣列、null；
+// 連不上就丟出錯誤，Next.js 會繼續給上一次產生的頁面，稍後再試。
+// 連不上時如果也回傳空的結果，空的列表和 404 會被當成新內容存起來，蓋掉原本看得到的文章。
+
+// 前台最多等 8 秒，驅動程式預設的 30 秒訪客等不了。等不到之後的 3 秒內直接當作連不上，不再重等：
+// 產生失敗時 Next.js 會馬上再問一次，站內點連結的話瀏覽器還會整頁再問一次，每次都等會變成 30 秒。
+const READ_LIMIT_MS = 8000;
+const NO_RETRY_MS = 3000;
+let gaveUpAt = 0;
+
+async function read<T>(name: string, query: () => Promise<T>): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  try {
+    if (Date.now() < gaveUpAt + NO_RETRY_MS) throw new Error('the database did not answer a moment ago');
+    const limit = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        gaveUpAt = Date.now();
+        reject(new Error(`the database did not answer in ${READ_LIMIT_MS} ms`));
+      }, READ_LIMIT_MS);
+    });
+    return await Promise.race([query(), limit]);
+  } catch (error) {
+    throw new Error(`[blog] ${name} failed`, { cause: error });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 export async function listPublishedPosts(): Promise<BlogPostSummary[]> {
   if (!isDbConfigured()) return [];
   try {
-    const docs = await (await posts())
-      .find({ status: 'published' }, { projection: summaryProjection })
-      .sort({ publishedAt: -1 })
-      .toArray();
-    return docs.map(toSummary);
+    return await read('listPublishedPosts', async () => {
+      const docs = await (await posts())
+        .find({ status: 'published' }, { projection: summaryProjection })
+        .sort({ publishedAt: -1 })
+        .toArray();
+      return docs.map(toSummary);
+    });
   } catch (error) {
-    console.error('[blog] listPublishedPosts failed', error);
+    // 建置時沒有上一次的頁面可以保留，丟出錯誤會讓整個部署失敗；先當成沒有文章，上線後的下一次更新會補回來
+    if (process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD) throw error;
+    console.error(error);
     return [];
   }
 }
 
 export async function getPublishedPostBySlug(slug: string): Promise<BlogPostDetail | null> {
   if (!isDbConfigured()) return null;
-  try {
+  return read('getPublishedPostBySlug', async () => {
     const doc = await (await posts()).findOne({ slug, status: 'published' });
     return doc ? toDetail(doc) : null;
-  } catch (error) {
-    console.error('[blog] getPublishedPostBySlug failed', error);
-    return null;
-  }
+  });
 }
 
 // ── 後台 ────────────────────────────────────────────────────────────────

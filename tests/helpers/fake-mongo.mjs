@@ -38,7 +38,7 @@ function sorted(docs, sort = {}) {
   });
 }
 
-/** 啟動假資料庫，回傳連線字串 uri 與關閉用的 close() */
+/** 啟動假資料庫，回傳連線字串 uri、close() 與 open()。close() 也用來模擬斷線：資料還在，open() 之後可以再連 */
 export async function startFakeMongo() {
   const collections = {}; // { 集合名稱: [文件] }
   const table = (name) => (collections[name] ??= []);
@@ -163,10 +163,13 @@ export async function startFakeMongo() {
       }
     });
   });
-  await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
+  const listen = (port) => new Promise((resolve, reject) => server.once('error', reject).listen(port, '127.0.0.1', resolve));
+  await listen(0);
+  const { port } = server.address();
 
   return {
-    uri: `mongodb://127.0.0.1:${server.address().port}/?directConnection=true`,
+    uri: `mongodb://127.0.0.1:${port}/?directConnection=true`,
+    open: () => listen(port),
     async close() {
       for (const socket of sockets) socket.destroy();
       await new Promise((resolve) => server.close(resolve));
