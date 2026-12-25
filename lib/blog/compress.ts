@@ -1,5 +1,5 @@
 import 'server-only';
-import sharp from 'sharp';
+import sharp, { type OutputInfo } from 'sharp';
 
 // 上傳圖片的伺服器端壓縮（PRD-005 §3.3）：每張圖都在存進 MongoDB 之前重新編碼成 WebP，並保證 ≤ 1 MB。
 // 做法：長邊先縮到 2000px，從高畫質往下試；畫質降到底仍超過，就把尺寸再縮小 25% 重來。
@@ -25,7 +25,7 @@ export async function compressImage(input: Buffer, sourceType: string): Promise<
   const open = () => sharp(input, { animated, limitInputPixels: 100_000_000 });
 
   let edge = START_EDGE;
-  let last: { data: Buffer; info: sharp.OutputInfo } | null = null;
+  let last: { data: Buffer; info: OutputInfo } | null = null;
 
   while (edge >= MIN_EDGE) {
     for (const quality of QUALITIES) {

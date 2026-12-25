@@ -43,6 +43,8 @@ pnpm content:check    # 防呆掃描（example.com／已下架課程 identifier�
 - **部落格後台**：`mongodb`（官方驅動、GridFS）、Tiptap 3（`@tiptap/*`，編輯器；伺服器以 `@tiptap/html`＋`happy-dom` 產生 HTML）、`sharp`（上傳圖片壓縮成 ≤ 1 MB 的 WebP）
 - **量測**：`@vercel/analytics`，只透過 `lib/track.ts` 呼叫（自訂事件需 Vercel Pro 方案）
 - 未使用的 `express`、`dotenv`、`tsx`、`@google/genai` 已於 2026-10-05 移除。新增相依前先確認用途並在 PRD/ARC 文件中說明。
+- `shadcn` 是產生元件用的指令工具，網站沒有引用，已於 2026-12-25 移除（PRD-008）。要加新元件時執行 `pnpm dlx shadcn@latest add <元件>`，不要裝進專案。
+- 已知漏洞：`pnpm audit --prod` 要維持 0。`next`、`sharp`、`mongodb`、`happy-dom`、`@tiptap/*` 固定版號，升級時一起換（`happy-dom` 的大版號要照 `@tiptap/html` 的規定）。`package.json` 的 `pnpm.overrides` 把 Next.js 內附的 `postcss` 換成有修正的版本；這個寫法只有 pnpm 9、10 看得懂，改用 11 以上要搬到 `pnpm-workspace.yaml`。
 
 ---
 
