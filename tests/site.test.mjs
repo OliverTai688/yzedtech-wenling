@@ -3,8 +3,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { after, before, describe, test } from 'node:test';
+import sharp from 'sharp';
 import { startFakeMongo } from './helpers/fake-mongo.mjs';
-import { adminPassword, ensureBuild, linksOf, startSite, titleOf } from './helpers/site.mjs';
+import { adminPassword, ensureBuild, linksOf, metaOf, startSite, titleOf } from './helpers/site.mjs';
 
 const BRAND = '豐盛之翼學苑';
 const BOOKING = 'https://booking.wenling.tw/activities/';
@@ -107,6 +108,39 @@ describe('預約流程', () => {
   });
 });
 
+/** 一頁的轉傳預覽（PRD-008 §3.3）。三樣都要有，而且圖片要真的打得開 */
+async function sharePreview(path) {
+  // 用 LINE 來抓網頁時的名稱去讀，讀到的就是 LINE 看到的
+  const { status, html } = await visit(path, { headers: { 'user-agent': 'facebookexternalhit/1.1;line-poker/1.0' } });
+  assert.equal(status, 200, path);
+  const head = html.slice(0, html.indexOf('</head>'));
+  const preview = { title: metaOf(head, 'og:title'), text: metaOf(head, 'og:description'), image: metaOf(head, 'og:image') };
+  for (const [name, value] of Object.entries(preview)) assert.ok(value, `${path} 的預覽沒有 ${name}`);
+
+  // 圖片要寫完整網址；測試時換成本機的網站，不連到外面
+  assert.match(preview.image, /^https:\/\//, path);
+  const image = await fetch(site.url + new URL(preview.image).pathname);
+  assert.equal(image.status, 200, `${path} 的圖打不開：${preview.image}`);
+  assert.equal(image.headers.get('content-type'), 'image/jpeg', preview.image);
+  const { format, width, height } = await sharp(Buffer.from(await image.arrayBuffer())).metadata();
+  assert.deepEqual([format, width, height], ['jpeg', 1200, 630], preview.image);
+  return { ...preview, pageTitle: titleOf(head) };
+}
+
+describe('轉傳預覽', () => {
+  test('每一頁貼到聊天群組都有圖片、標題、一句話，而且圖片打得開', async () => {
+    for (const path of [...PAGES, ...(await detailPages())]) {
+      const { title, pageTitle } = await sharePreview(path);
+      assert.equal(title, pageTitle, `${path} 的預覽標題不是這一頁的標題`);
+    }
+  });
+
+  test('有老師照片的兩頁用自己的照片，不是全站共用的圖', async () => {
+    const images = await Promise.all(['/', '/services/personal-1on1', '/training/theta-basic'].map(async (path) => (await sharePreview(path)).image));
+    assert.equal(new Set(images).size, 3, images.join('\n'));
+  });
+});
+
 /** 登入後台，回傳 cookie；密碼錯誤時回傳空字串 */
 async function login(password) {
   const { headers } = await visit('/api/admin/login', { method: 'POST', body: JSON.stringify({ password }) });
@@ -182,6 +216,16 @@ describe('部落格（假資料庫）', () => {
     const image = await visit(`/api/blog/images/${posts.full.coverImageId}`);
     assert.equal(image.status, 200);
     assert.equal(image.headers.get('content-type'), 'image/webp');
+  });
+
+  test('文章的轉傳預覽：有封面和摘要就用，沒有就用全站的圖和文章第一段', async () => {
+    const full = await sharePreview('/blog/test-full');
+    assert.deepEqual([full.title, full.text], ['測試文章一', '測試摘要']);
+    assert.ok(full.image.endsWith(`/api/blog/images/${posts.full.coverImageId}/share.jpg`), full.image);
+    const plain = await sharePreview('/blog/test-plain');
+    assert.deepEqual([plain.title, plain.text], ['測試文章二', '沒有摘要的第一段']);
+    assert.equal(plain.image, (await sharePreview('/')).image);
+    assert.equal((await visit(`/api/blog/images/${'0'.repeat(24)}/share.jpg`)).status, 404);
   });
 
   test('草稿不會出現在前台', async () => {

@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import OfferingDetail from '../../../src/components/offering/OfferingDetail';
 import ServiceCommerce from '../../../src/components/commerce/ServiceCommerce';
+import { offeringShare } from '../../../lib/share';
 import { commerceIds } from '../../../src/content/commerce';
 import { offeringContent } from '../../../src/content/offerings';
 import { offeringMeta, offeringsContent, pageMeta, serviceBlurbs, services, serviceTypes } from '../../../src/data';
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: ServiceDetailPageProps) {
   if (!service) {
     return pageMeta.home;
   }
-  return offeringMeta(offeringContent[id]?.title ?? service.name, serviceBlurbs[id]);
+  return { ...offeringMeta(offeringContent[id]?.title ?? service.name, serviceBlurbs[id]), ...offeringShare(id) };
 }
 
 // 服務詳細頁（PLN-006 P3；提案見 proposals/pages-v2/service-detail/PAGE.md）。名稱與按鈕文字來自

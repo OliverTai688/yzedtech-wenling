@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import OfferingDetail from '../../../src/components/offering/OfferingDetail';
 import CourseCommerce from '../../../src/components/commerce/CourseCommerce';
+import { offeringShare } from '../../../lib/share';
 import { commerceIds } from '../../../src/content/commerce';
 import { offeringContent } from '../../../src/content/offerings';
 import { certificationCourses, courseBlurbs, offeringMeta, offeringsContent, pageMeta, siteLinks, thetaTrainingCourses, workshopCourses } from '../../../src/data';
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: TrainingDetailPageProps) {
   if (!course) {
     return pageMeta.home;
   }
-  return offeringMeta(offeringContent[id]?.title ?? course.name, courseBlurbs[id]);
+  return { ...offeringMeta(offeringContent[id]?.title ?? course.name, courseBlurbs[id]), ...offeringShare(id) };
 }
 
 // 課程詳細頁（PLN-006 P3；提案見 proposals/pages-v2/course-detail/PAGE.md）。與服務詳細頁共用 OfferingDetail；

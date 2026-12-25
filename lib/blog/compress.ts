@@ -50,3 +50,15 @@ export async function compressImage(input: Buffer, sourceType: string): Promise<
 
   throw new Error(`無法把圖片壓到 1 MB 以內（最後一次 ${last?.data.byteLength ?? 0} bytes）`);
 }
+
+/** 轉傳預覽圖（PRD-008 §3.3）：1200×630 的 JPEG。圖片太高時，下面裁得比上面多，人像才不會被切到頭 */
+export async function toShareJpeg(input: Buffer) {
+  const { width, height } = await sharp(input).metadata();
+  const cut = Math.max(0, height - Math.round((width * 630) / 1200));
+  return sharp(input)
+    .extract({ left: 0, top: Math.round(cut / 4), width, height: height - cut })
+    .resize(1200, 630) // 太寬的圖左右置中裁切
+    .flatten({ background: '#ffffff' }) // JPEG 沒有透明
+    .jpeg({ quality: 82 })
+    .toBuffer();
+}

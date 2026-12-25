@@ -1,4 +1,5 @@
 import './globals.css';
+import type { Metadata } from 'next';
 import { Noto_Sans_TC, Noto_Serif_TC } from 'next/font/google';
 import Header from '../src/components/Header';
 import Footer from '../src/components/Footer';
@@ -8,6 +9,7 @@ import SiteInteractions from '../src/components/SiteInteractions';
 import SiteChrome from '../src/components/SiteChrome';
 import SiteLoader from '../src/components/brand/SiteLoader';
 import { Analytics } from '@vercel/analytics/next';
+import { metadataBase, shareFields } from '../lib/share';
 import { pageMeta } from '../src/data';
 
 // 不指定 weight＝使用可變字型：一組 @font-face 涵蓋所有粗細。
@@ -24,8 +26,12 @@ const notoSerifTC = Noto_Serif_TC({
   display: 'swap',
 });
 
-// <title> 與 description 是文案集原文，集中在 src/data.ts 的 pageMeta。
-export const metadata = pageMeta.home;
+// <title> 與 description 是文案集原文，集中在 src/data.ts 的 pageMeta；openGraph 是轉傳預覽（lib/share.ts）。
+export const metadata: Metadata = {
+  ...pageMeta.home,
+  metadataBase,
+  openGraph: { type: 'website', ...shareFields() },
+};
 
 export const viewport = {
   width: 'device-width',

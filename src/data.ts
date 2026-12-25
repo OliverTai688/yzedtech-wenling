@@ -1118,7 +1118,7 @@ export const pagesContent = {
 // 各頁的 <title> 與 meta description。title 是 docx 的頁名或標題，加上「｜豐盛之翼學苑」；
 // description 是該頁在 docx 裡的一句原文（行號見各筆）。沒有合適原文的頁面不設 description，
 // 沿用全站預設（home）。服務與課程詳細頁用 serviceBlurbs／courseBlurbs，見 offeringMeta。
-const BRAND = '豐盛之翼學苑';
+export const BRAND = '豐盛之翼學苑';
 const metaTitle = (heading: string) => `${heading}｜${BRAND}`;
 export const pageMeta = {
   // 第 111、113 行
