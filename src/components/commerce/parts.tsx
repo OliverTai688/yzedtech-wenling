@@ -4,6 +4,7 @@ import Image, { getImageProps } from 'next/image';
 import type { ReactNode } from 'react';
 import { preload } from 'react-dom';
 import Ic from './Ic';
+import VoicePlayer from './VoicePlayer';
 import { kv } from '@/lib/offering-select';
 import { imageSizes, testimonialDisclaimer, type Testimonial } from '@/src/content/testimonials-v3';
 import { books, certSets, caseStat } from '@/src/content/evidence';
@@ -230,7 +231,9 @@ export function Cover({ photo, alt, set, cred, voice, stat }: { photo: string; a
           <CertBig set={set} cred={cred} />
         </div>
       </div>
-      {ms && ep && (
+      {ms && ep && (ep.audio ? (
+        <VoicePlayer show={ms.show} title={ep.title} href={ep.href ?? ep.audio} audio={ep.audio} />
+      ) : (
         <a className="e-voice" href={ep.href} target="_blank" rel="noopener">
           <i className="pl">
             <Ic n="play" />
@@ -243,7 +246,7 @@ export function Cover({ photo, alt, set, cred, voice, stat }: { photo: string; a
             <Ic n="headphones" />
           </i>
         </a>
-      )}
+      ))}
     </div>
   );
 }

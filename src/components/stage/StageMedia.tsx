@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Mic, Video } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import StageEpisode from './StageEpisode';
 import WingsMark from '../brand/WingsMark';
 import { homeContent, mediaIntro, mediaPublications, mediaShows } from '../../data';
 
@@ -47,23 +48,11 @@ export default function StageMedia() {
       </div>
       <div className="st-sec__text st-media__more" data-rvg>
         <ul className="st-eps" data-rv>
-          {featured.map(({ show, episode }) => {
-            const Icon = show.kind === 'podcast' ? Mic : Video;
-            return (
-              <li key={episode.title}>
-                <a href={episode.href} target="_blank" rel="noopener noreferrer" className="st-ep">
-                  <span className="st-ep__ic" aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <span className="st-ep__tx">
-                    <span className="st-ep__show">{show.show}</span>
-                    <span className="st-ep__t">{episode.title}</span>
-                  </span>
-                  <ArrowUpRight className="st-ep__go" aria-hidden="true" />
-                </a>
-              </li>
-            );
-          })}
+          {featured.map(({ show, episode }) => (
+            <li key={episode.title}>
+              <StageEpisode show={show.show} kind={show.kind} title={episode.title} href={episode.href!} audio={episode.audio} />
+            </li>
+          ))}
         </ul>
         <div className="st-sec__act" data-rv>
           <Link href="/media" className="btn-outline text-base">

@@ -87,3 +87,9 @@
     & .st-media__stage { position: sticky; top: var(--st-hdr); height: var(--st-sh); align-content: center; }
   }
 }
+/* 站內播放的單集（StageEpisode）：圓形播放鍵＋往外的箭頭 */
+.st-ep--play { align-items: flex-start; }
+.st-ep__btn { cursor: pointer; padding: 0; }
+.st-ep__btn:focus-visible, .st-ep__out:focus-visible { outline: 2px solid #8A5415; outline-offset: 2px; }
+.st-ep__out { display: grid; place-items: center; width: 36px; height: 36px; margin: -6px -10px 0 0; border-radius: 50%; }
+.st-ep--play.is-on .st-ep__t { color: var(--st-gold-edge); }

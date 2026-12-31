@@ -835,3 +835,12 @@
 @media (max-width: 1023px) { .dir-e .e-pdp > .e-photo.m { align-self: stretch; } }
 /* 方案名稱改成 h3（標題層級不跳號，ACC-009）：蓋過章節的 .e-ch h3，維持原本 h4 的外觀 */
 .dir-e .e-ch .e-col h3 { font: 700 20px var(--sans); letter-spacing: normal; line-height: normal; color: var(--ink); margin: 2px 0 10px; }
+/* 站內播放（VoicePlayer）：圓形按鈕播放／暫停，耳機圖示連到節目原頁 */
+.dir-e .e-voice.is-player .pl { border: 0; cursor: pointer; transition: background .2s; }
+.dir-e .e-voice.is-player .pl:hover, .dir-e .e-voice.is-on .pl { background: var(--gold-d); }
+.dir-e .e-voice.is-player .pl:focus-visible, .dir-e .e-voice.is-player .ar:focus-visible { outline: 2px solid #8A5415; outline-offset: 3px; }
+.dir-e .e-voice.is-player .ar { display: grid; place-items: center; width: 36px; height: 36px; margin: -7px; border-radius: 50%; }
+.dir-e .e-voice.is-player .ar:hover { color: var(--gold-d); }
+.dir-e .e-voice.is-on { border-color: var(--gold); background: #FFF8EC; }
+.dir-e .e-voice .ep-prog { margin-top: 6px; }
+.dir-e .e-voice.is-player { grid-template-columns: 52px minmax(0, 1fr) 22px; }
